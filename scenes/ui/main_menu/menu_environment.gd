@@ -1,14 +1,17 @@
 extends Node3D
 
+const NigelMotion = preload("res://scenes/characters/nigel/nigel_motion.gd")
 const DuckAudio = preload("res://scenes/wildlife/duck_audio.gd")
 
 @export_range(0.0, 0.06, 0.001) var drift: float = 0.022
 @export_range(0.55, 0.75, 0.01) var subject_anchor: float = 0.68
-@export_range(0.1, 0.6, 0.01) var waddle_speed: float = 0.26
+@export_range(0.1, 0.6, 0.01) var waddle_speed: float = NigelMotion.Stride.MENU_SPEED
 @onready var camera: Camera3D = $Camera
-@onready var duck: MallardModel = $Nigel
+@onready var duck: NigelMotion = $Nigel
 @onready var quack: AudioStreamPlayer3D = $Nigel/Quack
 @onready var _home: Vector3 = camera.position
+enum Motion { REST, FACE_STOP, WALK, FACE_CAMERA }
+var _motion: Motion = Motion.REST
 var _stops: Array[Vector3] = []
 var _index: int = 0
 var _time: float = 0
@@ -29,7 +32,6 @@ func _ready() -> void:
 	for stop: Node3D in $Stops.get_children():
 		_stops.append(stop.position)
 	_index = 1 if _stops.size() > 1 else 0
-	duck.configure_size(0.66)
 	quack.stream = DuckAudio.make_sound(0.31)
 	get_viewport().size_changed.connect(_compose)
 	_compose()
@@ -88,28 +90,39 @@ func _process(delta: float) -> void:
 	camera.position = _home + Vector3(sin(_time * 0.26), 0.45 * sin(_time * 0.35), 0) * movement
 	$Scenery/tree3/Bough.rotation.z = movement * sin(_time * 0.74)
 	$Scenery/tree4/Crown.rotation.z = movement * sin(_time * 0.58)
-	_wait -= delta
 	_call -= delta
-	var walking: bool = _wait <= 0.0 and not _stops.is_empty()
-	if walking:
-		var offset: Vector3 = _stops[_index] - duck.position
-		var distance: float = minf(offset.length(), waddle_speed * delta)
-		if offset.length_squared() > 0.000001:
-			var yaw: float = atan2(-offset.x, -offset.z)
-			duck.rotation.y = rotate_toward(duck.rotation.y, yaw, delta * 4.0)
-			if absf(angle_difference(duck.rotation.y, yaw)) < 0.6:
-				duck.position += offset.normalized() * distance
-				duck.stride(distance / duck.scale.x)
-		else:
+	var reduced: bool = Preferences.values["reduced"] != 0
+	if _call <= 0.0 and _motion == Motion.REST:
+		if not reduced:
+			duck.play(&"curious_tilt")
+		quack.play()
+		_call = randf_range(20, 50)
+	if reduced:
+		return
+	duck.advance(delta)
+	if _motion == Motion.REST:
+		_wait -= delta
+		if _wait <= 0.0 and not _stops.is_empty():
+			var offset: Vector3 = _stops[_index] - duck.position
+			_turn(atan2(offset.x, offset.z), Motion.FACE_STOP)
+		return
+	duck.transform = duck.stride.pose
+	if not duck.stride.finished:
+		return
+	match _motion:
+		Motion.FACE_STOP:
+			_motion = Motion.WALK
+			duck.travel(PackedVector3Array([duck.position, _stops[_index]]), duck.rotation.y, waddle_speed, 1.0)
+		Motion.WALK:
+			_turn(1.95 - PI, Motion.FACE_CAMERA)
+		Motion.FACE_CAMERA:
+			_motion = Motion.REST
 			_wait = randf_range(4.0, 10.0)
 			_index = (_index + 1) % _stops.size()
-			duck.aim = Vector3(randf_range(0.09, 0.42), randf_range(-0.42, 0.4), randf_range(-0.2, 0.2))
-	else:
-		duck.rotation.y = rotate_toward(duck.rotation.y, 1.95, delta * 1.9)
-		if _call <= 0:
-			duck.quack()
-			quack.play()
-			_call = randf_range(20, 50)
-		if _wait < 2.0:
-			duck.aim = Vector3(0.48, -0.42, 0.16)
-	duck.pose(delta, walking)
+			duck.play(&"idle")
+
+
+func _turn(yaw: float, state: Motion) -> void:
+	_motion = state
+	var angle: float = angle_difference(duck.rotation.y, yaw)
+	duck.travel(PackedVector3Array([duck.position]), duck.rotation.y, 0.32, 1.1, angle)

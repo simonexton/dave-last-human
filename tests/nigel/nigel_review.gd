@@ -1,5 +1,6 @@
 extends Node3D
 
+const Stride = preload("res://scenes/characters/nigel/nigel_stride.gd")
 const CLIPS: Array[StringName] = [
 	&"idle", &"waddle_test", &"waddle_walk", &"hurry", &"drink",
 	&"curious_tilt", &"startled_lookup", &"judgement_stare", &"tail_wiggle", &"wing_ruffle"
@@ -8,12 +9,14 @@ const SPEEDS: Dictionary[StringName, float] = {&"waddle_test": 0.064, &"waddle_w
 const VIEWS: Array[String] = ["Gameplay  4.5 m", "Rear ¾", "Close", "With Dave"]
 const SIP := 10
 const DASH := 11
+const CALIBRATE := 12
 
 @onready var nigel: Node3D = $Nigel
 @onready var dave: Node3D = $Dave
 @onready var basin: Node3D = $Basin
 @onready var camera: Camera3D = $Camera
 @onready var player: AnimationPlayer = $Nigel/Visual/AnimationPlayer
+@onready var rig: Skeleton3D = $Nigel/Visual/Nigel_Rig/Skeleton3D
 @onready var controls: VBoxContainer = $Overlay/Controls
 @onready var readout: Label = $Overlay/Readout
 
@@ -25,6 +28,9 @@ var travel_button: Button
 var remaining: float
 var step: int
 var holding: bool
+var stride: Stride
+var target_speed: float = Stride.APPROACH_SPEED
+var playback: float = Stride.APPROACH_RATE
 
 
 func _ready() -> void:
@@ -37,7 +43,10 @@ func _ready() -> void:
 func select(index: int) -> void:
 	selected = index
 	step = 0
-	nigel.position = Vector3.ZERO
+	if stride:
+		stride.release(rig)
+		stride = null
+	nigel.transform = Transform3D.IDENTITY
 	basin.visible = index == SIP or index == CLIPS.find(&"drink")
 	var stare: bool = index == CLIPS.find(&"judgement_stare")
 	# The held head turn is 26 degrees towards local +X.
@@ -45,13 +54,17 @@ func select(index: int) -> void:
 	dave.rotation.y = 0.44 if stare else -2.35
 	if stare:
 		view = 3
-	elif index == SIP:
+	elif index == SIP or index == CALIBRATE:
 		view = 2
 	elif view == 3:
 		view = 0
 	for i: int in buttons.size():
 		buttons[i].theme_type_variation = &"Pine" if i == index else &"Choice"
-	if index == SIP or index == DASH:
+	if index == CALIBRATE:
+		_play(&"idle")
+		var lane: PackedVector3Array = PackedVector3Array([Vector3.ZERO, Vector3.BACK * 2.0])
+		stride = Stride.new(lane, 0.0, target_speed, player, rig, playback)
+	elif index == SIP or index == DASH:
 		_play(&"idle", 0.75)
 		player.seek(78.0 / 24.0, true)
 	else:
@@ -99,6 +112,14 @@ func _next() -> void:
 # One clock controls playback and travel. Replacing the selection abandons
 # the entire sequence, including any remaining swallow hold.
 func _process(delta: float) -> void:
+	if stride:
+		if stride.finished:
+			player.advance(delta)
+		else:
+			stride.advance(delta, player, rig)
+			nigel.transform = stride.pose
+		_frame()
+		return
 	var left: float = delta
 	while left > 0.0:
 		var dt: float = minf(remaining, left)
@@ -141,6 +162,11 @@ func _frame() -> void:
 	camera.position = target + offset
 	camera.look_at(target)
 	var clip: StringName = player.assigned_animation
+	if stride:
+		var speed: float = 0.0 if stride.finished else stride.speed
+		readout.text = "CALIBRATION    %s    %.3f m/s    %.2f×    •    %s\n↑↓ Speed %.2f m/s    ←→ Rate %.2f×    M Menu    L Approach    R Replay" % [
+			clip, speed, player.get_playing_speed(), VIEWS[view], target_speed, playback]
+		return
 	var mode: String = "Loop" if player.get_animation(clip).loop_mode != Animation.LOOP_NONE else "Once"
 	var time: float = player.current_animation_position
 	if holding:
@@ -171,7 +197,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if not key or not key.pressed or key.echo:
 		return
+	if stride and key.keycode in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]:
+		match key.keycode:
+			KEY_UP: target_speed = minf(1.15, target_speed + 0.05)
+			KEY_DOWN: target_speed = maxf(0.05, target_speed - 0.05)
+			KEY_LEFT: playback = maxf(0.8, playback - 0.05)
+			KEY_RIGHT: playback = minf(1.35, playback + 0.05)
+		_replay()
+		return
 	match key.keycode:
+		KEY_L: _calibrate()
+		KEY_M: _calibrate(true)
 		KEY_0: select(9)
 		KEY_R: _replay()
 		KEY_C: _cycle_camera()
@@ -183,12 +219,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				select(key.keycode - KEY_1)
 
 
+func _calibrate(menu: bool = false) -> void:
+	target_speed = Stride.MENU_SPEED if menu else Stride.APPROACH_SPEED
+	playback = 1.0 if menu else Stride.APPROACH_RATE
+	select(CALIBRATE)
+
+
 func _button(row: HBoxContainer, caption: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = caption
 	button.focus_mode = Control.FOCUS_NONE
 	button.theme_type_variation = &"Choice"
-	button.custom_minimum_size.x = 171
+	button.custom_minimum_size.x = 142 if row.get_index() == 2 else 171
 	button.pressed.connect(action)
 	row.add_child(button)
 	return button
@@ -211,6 +253,7 @@ func _build_controls() -> void:
 		else:
 			buttons.append(_button(row, "D   Drink demo", select.bind(SIP)))
 			buttons.append(_button(row, "H   Hurry demo", select.bind(DASH)))
+			buttons.append(_button(row, "L   Calibrate", _calibrate))
 			travel_button = _button(row, "T   Travel on", _toggle_travel)
 			_button(row, "C   Camera", _cycle_camera)
 			_button(row, "R   Replay", _replay)

@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/characters/nigel/nigel_motion.gd" id="motion"]
 [ext_resource type="Script" path="res://scenes/ui/main_menu/menu_environment.gd" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/characters/dave/dave_v2.tscn" id="dave"]
-[ext_resource type="PackedScene" path="res://scenes/wildlife/mallard_model.tscn" id="duck"]
+[ext_resource type="PackedScene" path="res://scenes/characters/nigel/nigel_v2.tscn" id="duck"]
 [ext_resource type="Script" path="res://scenes/ui/main_menu/countryside_audio.gd" id="audio"]
 [ext_resource type="PackedScene" path="res://scenes/campervan/campervan.tscn" id="campervan"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
@@ -76,8 +77,9 @@ position = Vector3(0.75, 0, 0)
 rotation = Vector3(0, 2.9, 0)
 
 [node name="Nigel" parent="." instance=ExtResource("duck")]
+script = ExtResource("motion")
 position = Vector3(1.43, 0, -0.16)
-rotation = Vector3(0, 2.0, 0)
+rotation = Vector3(0, -1.14159265, 0)
 
 [node name="Stops" type="Node3D" parent="."]
 

@@ -66,8 +66,11 @@ position = Vector3(-1.6, 0, -17)
 [node name="Corner" type="Marker3D" parent="DuckEncounter/Route"]
 position = Vector3(0.75, 0, -16.95)
 
+[node name="GreenEdge" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(0.827, 0.007, -16.58)
+
 [node name="Gap" type="Marker3D" parent="DuckEncounter/Route"]
-position = Vector3(1, 0, -15.75)
+position = Vector3(1, 0.007, -15.75)
 
 [node name="Green" type="Marker3D" parent="DuckEncounter/Route"]
 position = Vector3(1.85, 0.007, -10.5)
@@ -80,6 +83,9 @@ position = Vector3(2.22, 0.007, -4.92)
 
 [node name="Approach" type="Marker3D" parent="DuckEncounter/Route"]
 position = Vector3(1.84, 0.007, -4.37)
+
+[node name="ApronEdge" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(1.125, 0.015, -4.65644)
 
 [node name="Drink" type="Marker3D" parent="DuckEncounter/Route"]
 position = Vector3(0.7137, 0.015, -4.8212)

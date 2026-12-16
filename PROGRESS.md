@@ -21,7 +21,9 @@ Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await revi
 - **2.2 Characters planned.** Dave, Nigel and Professor Arthur Pemberton established. Eight other residents and optional stories proposed.
 - **2.3 Level design planned.** Proposed 500×500 m layout B connects eight walkable districts without shortcuts. Opening greybox unbuilt. Check camera clearance, terrain seams and Nigel’s trough alignment.
 - **Stage 2.4 Art direction complete.** Six plates approved. Primary benchmark is Village Green.
-- **2.5.6c approved. 2.5.7a awaits review.** F6 `tests/nigel/nigel_review.tscn` previews ten Nigel V2 clips, Dave and a test-only basin. Gameplay/menu retain placeholder Nigel.
+- **Nigel 2.5.6c and 2.5.7a approved.** The player accepted 2.5.7b appearance, scale and low basin. Independent V2 instances in the menu and first pump encounter.
+- **2.5.7b.1 awaiting player review.** Godot places the feet along the curved route, blends starts and stops, and steps through turns. F6 `tests/nigel/nigel_review.tscn` keeps all ten originals and adds L for approach calibration and M for menu pace.
+- **2.5.7b.2 awaiting player review.** Adjustable third-person camera arm, 2.5–5.5 m in 0.1 m steps, default 3.5 m at 65°. Settings previews while paused. +/= and − or numpad equivalents adjust and save during exploration. Collision shortening leaves the preference intact.
 
 ## Current Architecture
 
@@ -33,14 +35,15 @@ One player serves both views. `InteractionRay` resolves prompts and presses usin
 
 Resources define tools and steps. Each `Repairable` owns progress. Pump operation extends `Interactable`.
 
-`first_operated(pump_id)` triggers Nigel’s encounter. Its controller coordinates subtitles.
+`first_operated(pump_id)` triggers Nigel’s encounter after the separate pump test. PumpWater fills the low basin during operation. The encounter controls dialogue and progression independently of the drink, swallow pause and tail flick.
 
 ## Known Issues and Technical Debt
 
 - Temporary logo and standing Dave await final artwork, deckchair and tea.
 - Repair progress, trough fill and Nigel last for the current session. Save/load remains planned.
 - Previously inaudible pump sounds now route through SFX to Master. Verify all six on speakers.
-- The drinking pose and final marker depend on the current trough dimensions and water height.
+- Keep the Drink marker aligned with the side basin’s origin and the surface 300 mm above the apron. Sampled immersion is 3.635 mm on frame 32. Recheck after placement changes.
+- Nigel now walks at 0.26 m/s and runs at 1.05 m/s using the hurry body motion at 1.25×. The approach takes 17.7 s including pauses. Sampled planted slip stayed under 0.005 mm per 60 Hz frame. Check thigh deformation, weight transfer and footfalls visually, especially on turns. Placement assumes the authored ground heights.
 - Feet may slide. Dave’s grip needs refinement. Tools follow the hand but fingers do not close around handles. Camera obstruction shapes are approximate.
 
 ## Pending Playtesting
@@ -49,4 +52,4 @@ Check menu framing, focus, fullscreen, VSync, ambient levels, HUD readability, h
 
 ## Next Planned Phase
 
-Await player review and owner approval before integration.
+Stop at 2.5.7b.2 for F5 player approval. Check framing of Dave and Nigel, the paused preview and recovery after obstacles and repairs. Nigel’s locomotion review remains open.

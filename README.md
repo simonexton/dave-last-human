@@ -12,6 +12,7 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | --- | --- |
 | WASD | Walk |
 | Mouse | Look |
+| + or = / − | Move the third-person camera closer / farther. Hold to repeat. Numpad + and − also work. |
 | Shift (hold) | Sprint |
 | Space | Jump |
 | V | Development toggle for testing either exploration view while idle |
@@ -28,7 +29,9 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 
 Explore and inspect in third person. A marker and prompt appear beside a reachable target. Tactile repairs use first person. Look away to pause cleaning, or walk more than 3 metres from the selected surface to leave repair mode. Dave keeps his tool and confirmed progress. The exit distance combines InteractionRay's reach and Perspective's exit tolerance.
 
-CameraPivot controls orbit distance, pitch, sensitivity, shoulder offset, entry and exit times and obstruction recovery. The camera probes World and Camera Obstacles (layer 5). Dave fades only as the camera approaches his body. His listener stays at eye height. First-person exploration selected with V retains the first-person view after repairs and the central crosshair.
+**Settings → Controls → Camera distance** adjusts the third-person arm from 2.5 to 5.5 m in 0.1 m steps. The default is 3.5 m with a 65° field of view. Pause during third-person exploration to preview the slider. Apply saves, Cancel discards the preview and Restore Defaults selects 3.5 m along with the other defaults. Keyboard adjustments save automatically. The temporary readout shows your preferred distance even when an obstacle pushes the camera closer.
+
+CameraPivot controls pitch, sensitivity, shoulder offset, entry and exit times and obstruction recovery. The camera probes World and Camera Obstacles (layer 5). Dave fades only as the camera approaches his body. His listener stays at eye height. First-person exploration selected with V retains the first-person view after repairs and the central crosshair.
 
 The animated primitive model lives under characters/dave. The earlier standalone GLB remains a visual reference. Each tool resource has third-person hand offsets independent of the first-person presentation.
 
@@ -42,9 +45,11 @@ The pump's Interactable exposes stroke angle, duration and Dave's observation. I
 
 After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and left-click to inspect him.
 
-Nigel's Visual Scale defaults to 0.8. Set it to 1.0 in his scene to restore his original size and drinking stance.
+The menu and village use separate instances of the 550 mm Nigel V2. The low stone basin fills from the main trough during operation. Nigel drinks, pauses and flicks his tail. Use F6 on `tests/nigel/nigel_review.tscn` for isolated playback. Press D for the drink, H for hurry and C to change views.
 
 Edit the timing and route markers under DuckEncounter in Main. Keep the last approach aligned with the trough's short side. The duck's Audio players expose individual volumes and optional replacement streams.
+
+For locomotion calibration press **L** in Nigel’s F6 review to try the pump approach or **M** for the menu walk. Use **↑/↓** for target speed and **←/→** for playback rate. Each change restarts the two-metre lane. **R** replays and **C** cycles cameras. The top line shows actual speed, clip and playback. **1–0** return to the original clips. Calibration changes stay in the review scene.
 
 ### Editing repairs
 

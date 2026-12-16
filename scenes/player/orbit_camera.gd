@@ -2,8 +2,11 @@ class_name OrbitCamera
 extends Node3D
 
 signal arm_changed(length: float)
+signal distance_adjusted(metres: float)
 
-@export_range(1.0, 8.0, 0.1) var distance: float = 4.5
+const REPEAT_DELAY: float = 0.3
+const REPEAT_INTERVAL: float = 0.065
+
 @export_range(0.7, 2.0, 0.05) var target_height: float = 1.3
 @export_range(45.0, 100.0) var orbit_fov: float = 65.0
 @export_range(-1.0, 1.0, 0.05) var shoulder_offset: float = 0.35
@@ -22,6 +25,10 @@ signal arm_changed(length: float)
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 var third_person: bool = false
 var transitioning: bool = false
+var distance: float
+var _target_distance: float
+var _held_step: int = 0
+var _repeat: float = 0.0
 var _eye_height: float
 var _first_fov: float
 var _fraction: float = 0.0
@@ -34,6 +41,9 @@ var _duration: float
 
 
 func configure(height: float, fov: float, third: bool) -> void:
+	Preferences.camera_distance_previewed.connect(_preview_distance)
+	_preview_distance(Preferences.values["camera_distance"] * 0.1)
+	distance = _target_distance
 	_eye_height = height
 	_first_fov = fov
 	var sphere: SphereShape3D = SphereShape3D.new()
@@ -47,6 +57,47 @@ func configure(height: float, fov: float, third: bool) -> void:
 	rotation.x = deg_to_rad(initial_pitch) if third else 0.0
 	position.y = target_height if third else height
 	camera.fov = orbit_fov if third else fov
+
+
+func _preview_distance(metres: float) -> void:
+	_target_distance = metres
+
+
+func _can_adjust() -> bool:
+	return third_person and not transitioning and not get_tree().paused and not SceneFade.busy \
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not _can_adjust():
+		return
+	if event.is_action_pressed(&"camera_closer"):
+		_held_step = -1
+	elif event.is_action_pressed(&"camera_farther"):
+		_held_step = 1
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	_repeat = REPEAT_DELAY
+	_adjust()
+
+
+func _adjust() -> void:
+	Preferences.adjust_camera(_held_step)
+	distance_adjusted.emit(_target_distance)
+
+
+func _repeat_adjustment(delta: float) -> void:
+	if _held_step == 0:
+		return
+	var action: StringName = &"camera_closer" if _held_step < 0 else &"camera_farther"
+	if not _can_adjust() or not Input.is_action_pressed(action):
+		_held_step = 0
+		return
+	_repeat -= delta
+	if _repeat <= 0.0:
+		_repeat += REPEAT_INTERVAL
+		_adjust()
 
 
 func look(motion: Vector2, sensitivity: float) -> void:
@@ -77,6 +128,12 @@ func change_view(third: bool, angles: Vector2, repair: bool = false) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_repeat_adjustment(delta)
+	if get_tree().paused:
+		# Only the arm previews settings. Freeze rotation and perspective changes.
+		if third_person and not transitioning and distance != _target_distance:
+			_position_arm(delta, 1.0)
+		return
 	if transitioning:
 		var goal: float = 1.0 if third_person else 0.0
 		_fraction = move_toward(_fraction, goal, delta / _duration)
@@ -94,9 +151,18 @@ func _physics_process(delta: float) -> void:
 	position.y = lerpf(_eye_height, target_height, weight)
 	camera.fov = lerpf(_first_fov, orbit_fov, weight)
 	if weight == 0.0:
+		distance = _target_distance
 		camera.position = Vector3.ZERO
 		arm_changed.emit(0.0)
 		return
+	_position_arm(delta, weight)
+
+
+func _position_arm(delta: float, weight: float) -> void:
+	if Preferences.values["reduced"] or absf(distance - _target_distance) < 0.001:
+		distance = _target_distance
+	else:
+		distance = lerpf(distance, _target_distance, 1.0 - exp(-16.0 * delta))
 	# Sweep the near plane back from Dave. Retract immediately and ease back out.
 	var arm: Vector3 = Vector3(shoulder_offset, 0, distance) * weight
 	_probe.transform = Transform3D(Basis.IDENTITY, global_position)

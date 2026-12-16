@@ -12,6 +12,9 @@ const SIZES: Array[String] = ["Small", "Medium", "Large"]
 @onready var actions: HBoxContainer = $Stack/Actions
 var draft: Dictionary[String, int] = {}
 var fields: Dictionary[String, Control] = {}
+var _preview_end: Timer = Timer.new()
+var _dragging: bool = false
+var _can_preview: bool = false
 
 
 func _ready() -> void:
@@ -26,6 +29,7 @@ func _ready() -> void:
 	_field(left, "hud", "HUD scale")
 	_section(right, "Controls")
 	_field(right, "sensitivity", "Mouse sensitivity")
+	_field(right, "camera_distance", "Camera distance")
 	_field(right, "invert", "Invert vertical camera")
 	_field(right, "hints", "Show control hints")
 	_section(right, "Accessibility")
@@ -35,6 +39,13 @@ func _ready() -> void:
 	actions.add_child(DaveButton.make("Restore Defaults", &"Choice", Vector2(172, 42), restore))
 	actions.add_child(DaveButton.make("Cancel", &"Choice", Vector2(124, 42), cancel))
 	actions.add_child(DaveButton.make("Apply", &"Pine", Vector2(140, 42), apply))
+	var distance: HSlider = fields["camera_distance"] as HSlider
+	distance.drag_started.connect(_begin_drag)
+	distance.drag_ended.connect(_end_drag)
+	_preview_end.one_shot = true
+	_preview_end.timeout.connect(_preview.bind(false))
+	add_child(_preview_end)
+	hidden.connect(_preview.bind(false))
 
 
 func _label(title: String, point_size: int = 15) -> Label:
@@ -54,6 +65,10 @@ func _section(column: VBoxContainer, title: String) -> void:
 func _field(column: VBoxContainer, key: String, title: String) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	column.add_child(row)
+	if key == "camera_distance":
+		# Keep the slider legible when the paper fades for a paused preview.
+		row.draw.connect(func() -> void:
+			row.draw_rect(Rect2(Vector2.ZERO, row.size), Color("fff8e9")))
 	row.custom_minimum_size.y = 30
 	var caption: Label = _label(title)
 	caption.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -64,6 +79,7 @@ func _field(column: VBoxContainer, key: String, title: String) -> void:
 		var slider: HSlider = HSlider.new()
 		slider.min_value = limits.x
 		slider.max_value = limits.y
+		slider.step = 1.0
 		slider.custom_minimum_size.x = 114
 		slider.scrollable = false
 		row.add_child(slider)
@@ -80,7 +96,8 @@ func _field(column: VBoxContainer, key: String, title: String) -> void:
 		fields[key] = choice
 
 
-func open() -> void:
+func open(can_preview: bool = false) -> void:
+	_can_preview = can_preview
 	show()
 	_populate(Preferences.values)
 	$Stack/Scroll.scroll_vertical = 0
@@ -93,6 +110,7 @@ func _populate(source: Dictionary[String, int]) -> void:
 	for key: String in fields:
 		_refresh(key)
 	Preferences.preview_audio(draft)
+	Preferences.preview_camera(draft["camera_distance"])
 
 
 func _refresh(key: String) -> void:
@@ -101,7 +119,7 @@ func _refresh(key: String) -> void:
 		var slider: HSlider = field as HSlider
 		slider.set_value_no_signal(draft[key])
 		var readout: Label = slider.get_node("../Value")
-		readout.text = "%d%%" % draft[key]
+		readout.text = "%.1f m" % (draft[key] * 0.1) if key == "camera_distance" else "%d%%" % draft[key]
 	else:
 		var button: Button = field as Button
 		button.text = SIZES[draft[key]] if key == "size" else ("On" if draft[key] else "Off")
@@ -113,6 +131,36 @@ func _slide(value: float, key: String) -> void:
 	_refresh(key)
 	if StringName(key) in Preferences.BUSES:
 		Preferences.preview_audio(draft)
+	elif key == "camera_distance":
+		Preferences.preview_camera(draft[key])
+		_preview(true)
+
+
+func _begin_drag() -> void:
+	_dragging = true
+	_preview(true)
+
+
+func _end_drag(_changed: bool) -> void:
+	_dragging = false
+	_preview(false)
+
+
+func _preview(active: bool) -> void:
+	_preview_end.stop()
+	if active and not _can_preview:
+		return
+	if active and not _dragging:
+		_preview_end.start(0.85)
+	if not active:
+		_dragging = false
+	var alpha: float = 0.08 if active else 1.0
+	self_modulate.a = alpha
+	for item: Control in [left, actions, $Stack/Heading, $Stack/Footnote]:
+		item.modulate.a = alpha
+	for item: Control in right.get_children():
+		if item != fields["camera_distance"].get_parent():
+			item.modulate.a = alpha
 
 
 func _cycle(key: String) -> void:
@@ -123,11 +171,13 @@ func _cycle(key: String) -> void:
 
 func restore() -> void:
 	_populate(Preferences.DEFAULTS)
+	_preview(true)
 	clicked.emit()
 
 
 func cancel() -> void:
 	Preferences.preview_audio(Preferences.values)
+	Preferences.preview_camera(Preferences.values["camera_distance"])
 	closed.emit()
 
 

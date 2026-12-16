@@ -72,6 +72,7 @@ The gameplay HUD observes tool, targeting and repair signals. Each tool definiti
 | Default input | Action |
 | --- | --- |
 | WASD / mouse | Move / look |
+| + or = / − (including numpad + and −) | Adjust third-person camera distance in 0.1 m steps. Hold to repeat. Settings → Controls previews the 2.5–5.5 m range while paused. Default 3.5 m. |
 | Shift / Space | Sprint / jump |
 | Left click (`primary_interact`) | Inspect, start or resume repair, operate, or use a tool. Hold to clean. Click once per bolt turn. |
 | E | Alternative exploration interaction |

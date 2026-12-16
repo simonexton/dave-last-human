@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/wildlife/mallard_model.tscn" id="model"]
+[ext_resource type="Script" path="res://scenes/characters/nigel/nigel_motion.gd" id="motion"]
+[ext_resource type="PackedScene" path="res://scenes/characters/nigel/nigel_v2.tscn" id="model"]
 [ext_resource type="Script" path="res://scenes/wildlife/nigel.gd" id="duck"]
 [ext_resource type="Script" path="res://scenes/wildlife/duck_audio.gd" id="audio"]
 [ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
@@ -28,6 +29,8 @@ monitoring = false
 script = ExtResource("duck")
 
 [node name="Model" parent="." instance=ExtResource("model")]
+script = ExtResource("motion")
+rotation = Vector3(0, 3.14159265, 0)
 
 [node name="BodyTarget" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.36, 0)

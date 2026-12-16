@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/animal_basin.tscn" id="basin"]
 [ext_resource type="Script" path="res://scenes/world/landmarks/pump_water.gd" id="water"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
 
@@ -174,3 +175,7 @@ mesh = SubResource("Lip")
 [node name="East" type="MeshInstance3D" parent="Trough"]
 position = Vector3(0.63, 0.56, 0)
 mesh = SubResource("Lip")
+
+[node name="AnimalBasin" parent="." instance=ExtResource("basin")]
+position = Vector3(1.1, 0, 0.83)
+rotation = Vector3(0, -1.57079633, 0)

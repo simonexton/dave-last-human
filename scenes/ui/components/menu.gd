@@ -167,7 +167,7 @@ func _open_modal() -> void:
 
 func _settings() -> void:
 	_open_modal()
-	settings.open()
+	settings.open(in_game and hud.tools.ray.third_person and not hud.tools.ray.suspended)
 
 
 func _back() -> void:

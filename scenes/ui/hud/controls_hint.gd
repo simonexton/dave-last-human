@@ -67,6 +67,7 @@ func _ready() -> void:
 		movement += binding(action)
 	_row(list, movement, "Move")
 	_row(list, "Mouse", "Look")
+	_row(list, "+ / −", "Camera in / out")
 	_row(list, binding(&"sprint"), "Sprint")
 	_row(list, binding(&"jump"), "Jump")
 	_row(list, binding(&"primary_interact"), "Interact / Use tool")

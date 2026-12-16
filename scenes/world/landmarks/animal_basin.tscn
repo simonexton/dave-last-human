@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
+
+[sub_resource type="StandardMaterial3D" id="Cap"]
+albedo_color = Color(0.82, 0.71, 0.56, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.14, 0.34, 0.32, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.39, 0.73, 0.83, 1)
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="Foot"]
+material = SubResource("Cap")
+size = Vector3(0.25, 0.026, 0.115)
+
+[sub_resource type="BoxMesh" id="Pedestal"]
+material = ExtResource("stone")
+size = Vector3(0.205, 0.244, 0.09)
+
+[sub_resource type="BoxMesh" id="Band"]
+material = SubResource("Iron")
+size = Vector3(0.236, 0.026, 0.103)
+
+[sub_resource type="BoxMesh" id="Slab"]
+material = ExtResource("stone")
+size = Vector3(0.284, 0.024, 0.13)
+
+[sub_resource type="BoxMesh" id="Rim"]
+material = SubResource("Cap")
+size = Vector3(0.284, 0.054, 0.012)
+
+[sub_resource type="BoxMesh" id="End"]
+material = SubResource("Cap")
+size = Vector3(0.012, 0.054, 0.106)
+
+[sub_resource type="BoxMesh" id="Outlet"]
+material = SubResource("Iron")
+size = Vector3(0.078, 0.068, 0.016)
+
+[sub_resource type="BoxMesh" id="Channel"]
+material = SubResource("Iron")
+size = Vector3(0.046, 0.014, 0.13)
+
+[sub_resource type="BoxMesh" id="Flange"]
+material = SubResource("Iron")
+size = Vector3(0.008, 0.026, 0.13)
+
+[sub_resource type="BoxMesh" id="Surface"]
+material = SubResource("Water")
+size = Vector3(0.26, 0.044, 0.106)
+
+[sub_resource type="BoxMesh" id="Flow"]
+material = SubResource("Water")
+size = Vector3(0.03, 0.01, 0.132)
+
+[sub_resource type="BoxMesh" id="Spill"]
+material = SubResource("Water")
+size = Vector3(0.03, 0.21, 0.01)
+
+[sub_resource type="BoxShape3D" id="BasinShape"]
+size = Vector3(0.284, 0.306, 0.13)
+
+[sub_resource type="BoxShape3D" id="ChannelShape"]
+size = Vector3(0.078, 0.068, 0.14)
+
+; Origin at Nigel's standing mark, +Z towards the main trough.
+[node name="AnimalBasin" type="StaticBody3D"]
+collision_mask = 2
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.013, 0.245)
+mesh = SubResource("Foot")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.122, 0.245)
+mesh = SubResource("Pedestal")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.224, 0.245)
+mesh = SubResource("Band")
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.245, 0.245)
+mesh = SubResource("Slab")
+
+[node name="Near" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.279, 0.186)
+mesh = SubResource("Rim")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.279, 0.304)
+mesh = SubResource("Rim")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.136, 0.279, 0.245)
+mesh = SubResource("End")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.136, 0.279, 0.245)
+mesh = SubResource("End")
+
+[node name="Outlet" type="MeshInstance3D" parent="."]
+position = Vector3(0.103, 0.463, 0.396)
+mesh = SubResource("Outlet")
+
+[node name="Channel" type="MeshInstance3D" parent="."]
+position = Vector3(0.103, 0.449, 0.325)
+mesh = SubResource("Channel")
+
+[node name="Outer" type="MeshInstance3D" parent="."]
+position = Vector3(0.122, 0.468, 0.325)
+mesh = SubResource("Flange")
+
+[node name="Inner" type="MeshInstance3D" parent="."]
+position = Vector3(0.084, 0.468, 0.325)
+mesh = SubResource("Flange")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+position = Vector3(0, 0.278, 0.245)
+mesh = SubResource("Surface")
+
+[node name="Flow" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+position = Vector3(0.103, 0.461, 0.325)
+mesh = SubResource("Flow")
+
+[node name="Spill" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+position = Vector3(0.103, 0.361, 0.26)
+mesh = SubResource("Spill")
+
+[node name="BasinCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.153, 0.245)
+shape = SubResource("BasinShape")
+
+[node name="ChannelCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.103, 0.463, 0.33)
+shape = SubResource("ChannelShape")

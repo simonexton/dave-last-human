@@ -1,5 +1,8 @@
 extends Node3D
 
+# Preserve the old second sip's delay before looking back, independent of playback.
+const QUESTION_BEAT: float = 2.71
+
 enum Stage { WAITING, DELAY, APPROACH, BESIDE, LOOK, THANKS, QUESTION, RESPONSE, RIGHT, RESUME, DONE }
 
 @export var hud: InspectionHud
@@ -16,6 +19,7 @@ enum Stage { WAITING, DELAY, APPROACH, BESIDE, LOOK, THANKS, QUESTION, RESPONSE,
 
 var stage: Stage = Stage.WAITING
 var duck: Nigel
+var _look_delay: float = -1.0
 var _remaining: float = 0.0
 var _route: Array[Marker3D] = []
 
@@ -48,13 +52,16 @@ func _physics_process(delta: float) -> void:
 			stage = Stage.DONE
 			set_physics_process(false)
 		return
+	if _look_delay > 0.0:
+		_look_delay = maxf(0.0, _look_delay - delta)
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if not _in_view(camera):
 		return
-	if stage == Stage.RESPONSE and duck.model.drinking:
+	if _look_delay > 0.0:
 		return
-	if stage in [Stage.LOOK, Stage.RESPONSE, Stage.RIGHT]:
+	if _look_delay == 0.0:
 		duck.watch(observer)
+		_look_delay = -1.0
 	if hud.is_speaking():
 		return
 	_remaining -= delta
@@ -63,6 +70,7 @@ func _physics_process(delta: float) -> void:
 
 	match stage:
 		Stage.BESIDE:
+			duck.watch(observer)
 			stage = Stage.LOOK
 			_remaining = first_look
 		Stage.LOOK:
@@ -74,11 +82,9 @@ func _physics_process(delta: float) -> void:
 			stage = Stage.QUESTION
 			_remaining = question_delay
 		Stage.QUESTION:
-			if duck.model.drinking:
-				return
-			duck.model.drink()
 			hud.show_observation("Don't suppose you've seen anyone?")
 			stage = Stage.RESPONSE
+			_look_delay = QUESTION_BEAT
 			_remaining = comic_pause
 		Stage.RESPONSE:
 			duck.answer()
@@ -86,7 +92,6 @@ func _physics_process(delta: float) -> void:
 			_remaining = response_delay
 		Stage.RIGHT:
 			hud.show_observation("Right.")
-			duck.model.drink()
 			stage = Stage.RESUME
 
 
@@ -106,7 +111,7 @@ func _arrived() -> void:
 
 
 func _in_view(camera: Camera3D) -> bool:
-	var point: Vector3 = duck.model.head.global_position
+	var point: Vector3 = duck.model.head_position()
 	if (point - observer.global_position).dot(-observer.global_basis.z) < 0.0:
 		return false
 	if observer.global_position.distance_to(point) > viewing_distance or not camera.is_position_in_frustum(point):

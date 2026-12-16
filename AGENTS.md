@@ -15,6 +15,24 @@ technical architecture, coding conventions and milestones.
 - Report any conflicts between implementation requirements
   and the Project Bible.
 
+## Development and testing
+
+- Use the playable game launched with **F5** as the primary environment
+  for development and player review. Keep work focused on the finished
+  game. Implement features directly in the appropriate gameplay systems
+  and existing scenes.
+- Retain and use existing developer test scenes internally when useful.
+  Obtain explicit player approval before creating or extending dedicated
+  review scenes, calibration interfaces, animation viewers, debugging HUDs,
+  testing controls or any other interactive testing feature.
+- Continue automated technical validation and regression testing where
+  appropriate. Exercise the affected gameplay through F5 when possible.
+- Generate video previews, frame sequences, HTML players, screenshots,
+  GIFs, contact sheets or separate review documents only when explicitly
+  requested. This also applies when diagnosing defects.
+- These conventions supersede older review and testing instructions
+  in project references, briefs and asset workflows.
+
 ## Creative References
 
 Consult the relevant Stage 2.1–2.4 references before working on related features.
@@ -48,7 +66,7 @@ Consult the relevant Stage 2.1–2.4 references before working on related featur
 - Plan continuous outdoor walks across eight connected districts and
   selected enterable buildings. Start on foot. A gentle day/night cycle
   is planned for later. Unlockable transport remains optional.
-  The opening greybox needs separate approval and its own F6 test scene.
+  The opening greybox needs separate approval.
   Preserve F5, the menu and the existing playable village.
 - Review `docs/MUDDLECOMBE.png` for visual character and landmark
   relationships. Use the written references for distances, routes
@@ -83,10 +101,8 @@ does not authorise implementation or changes to the existing village.
   candidate, recoverable approved versions and reusable utilities. Use stable
   names and portable relative paths. Reuse tools and folders. Preserve the
   master until player acceptance and archive it before promotion.
-- Use dedicated Godot F6 scenes for visual review. Validate with Blender Python,
-  Godot and automated checks. Keep results concise. Generate media only on
-  explicit request or when necessary to diagnose a defect. Skip automatic
-  videos, frame sequences, HTML players, GIFs, contact sheets and screenshots.
+- Validate assets with Blender Python, Godot and automated checks as
+  appropriate. Review integrated assets in the playable game using F5.
 - Track temporary outputs in the asset’s existing Scratch folder. Automatically
   remove only verified current-job temporary files after successful checks.
   Keep needed failure evidence. Never clean pre-existing files without explicit
@@ -94,18 +110,16 @@ does not authorise implementation or changes to the existing village.
 - Maintain one concise asset index and update START_HERE.md at handoff.
   Distinguish Blender approval, Godot tests and live use. Preserve runtime
   assets and publish to established paths only during authorised integration.
-  Add review documentation only for lasting information.
-- Include technical results, the F6 scene path, interactive test steps and keys
-  in the concise stage summary alongside changes and known issues.
+  Record lasting findings in existing project documentation.
 
 ## Phase Completion Reports
 
-After completing each development phase, provide a
-short Markdown summary containing:
+At the end of each stage, provide a concise Markdown summary covering
 
-- Features implemented
-- Key architectural decisions (if relevant)
-- Known issues or limitations
+- What changed.
+- What was tested and the results.
+- Any outstanding issues or limitations.
+- How to experience the changes using F5, including relevant controls.
 
 Keep the entire report under 150 words.
 

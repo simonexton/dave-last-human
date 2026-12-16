@@ -45,10 +45,12 @@ position = Vector3(0, 1.65, 0)
 script = ExtResource("perspective")
 
 [node name="CameraPivot" type="Node3D" parent="."]
+process_mode = 3
 position = Vector3(0, 1.65, 0)
 script = ExtResource("orbit")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+process_mode = 1
 current = true
 near = 0.05
 
@@ -81,6 +83,7 @@ tools = NodePath("../ToolController")
 [node name="Hud" parent="." instance=ExtResource("hud")]
 
 [connection signal="repair_view_changed" from="Perspective" to="Hud" method="repair_view"]
+[connection signal="distance_adjusted" from="CameraPivot" to="Hud" method="show_camera_distance"]
 [connection signal="tool_hint" from="RepairInput" to="Hud" method="hint_tool"]
 [connection signal="step_finished" from="RepairInput" to="Hud/Layout/Crosshair" method="finish"]
 [connection signal="step_finished" from="RepairInput" to="Hud/Audio" method="finished"]

@@ -25,6 +25,7 @@ const CHARACTERS_PER_SECOND: float = 16.0
 @onready var subtitle: Label = $Layout/Subtitle
 @onready var notice: PanelContainer = $Layout/Notice
 @onready var tool_name: Label = $Layout/ToolName
+@onready var camera_distance: Label = $Layout/CameraDistance
 @onready var tools: ToolController = $"../ToolController"
 
 var _notice_fade: Tween
@@ -32,6 +33,7 @@ var _focus: Tween
 var _speech: Tween
 var _marker: Tween
 var _toast: Tween
+var _distance_fade: Tween
 var _third: bool = false
 var _show_marker: bool = true
 var _slots: Dictionary[ToolDefinition, ToolSlot] = {}
@@ -79,6 +81,7 @@ func _resize() -> void:
 
 
 func repair_view(active: bool) -> void:
+	camera_distance.hide()
 	exit_row.visible = active
 	hints.set_quiet(active or is_speaking())
 	if not active:
@@ -126,6 +129,19 @@ func show_name(tool: ToolDefinition) -> void:
 	_toast.parallel().tween_property(tool_name, "position:y", y, 0.28)
 	_toast.tween_interval(1.15)
 	_toast.tween_property(tool_name, "modulate:a", 0.0, FADE_TIME)
+
+
+func show_camera_distance(metres: float) -> void:
+	if _distance_fade:
+		_distance_fade.kill()
+	camera_distance.text = "Camera  %.1f m" % metres
+	camera_distance.modulate.a = 1.0
+	camera_distance.show()
+	_distance_fade = create_tween()
+	_distance_fade.tween_interval(1.2)
+	if not reduced_motion:
+		_distance_fade.tween_property(camera_distance, "modulate:a", 0.0, FADE_TIME)
+	_distance_fade.tween_callback(camera_distance.hide)
 
 
 func show_notice(message: String) -> void:
