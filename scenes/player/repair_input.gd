@@ -14,6 +14,7 @@ func _ready() -> void:
 	tools.tool_used.connect(_used)
 	tools.tool_changed.connect(_cancel)
 	tools.presentation.contact.connect(_contact)
+	get_window().focus_exited.connect(_cancel)
 
 
 func _cancel(_tool: ToolDefinition = null) -> void:
@@ -23,7 +24,7 @@ func _cancel(_tool: ToolDefinition = null) -> void:
 
 func _pressed(target: Interactable) -> void:
 	_held = null
-	if tools.ray.third_person or tools.ray.suspended:
+	if not tools.ray.active_repair or tools.ray.suspended:
 		return
 	if not target or not target.enabled or not target.repair:
 		return
@@ -33,7 +34,7 @@ func _pressed(target: Interactable) -> void:
 
 
 func _used(tool_id: StringName, target: Interactable) -> void:
-	if tools.ray.third_person or tools.ray.suspended:
+	if not tools.ray.active_repair or tools.ray.suspended:
 		return
 	if not target or not target.enabled or not target.repair:
 		return
@@ -53,10 +54,10 @@ func _used(tool_id: StringName, target: Interactable) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if tools.ray.third_person or tools.ray.suspended or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not tools.ray.active_repair or tools.ray.suspended or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_cancel()
 		return
-	if not Input.is_action_pressed(&"use_tool"):
+	if not Input.is_action_pressed(&"primary_interact"):
 		_held = null
 	if not is_instance_valid(_held) or _held != tools.ray.current_target() or not _held.enabled:
 		return
@@ -71,7 +72,7 @@ func _physics_process(delta: float) -> void:
 func _contact() -> void:
 	var target: Interactable = _pending
 	_pending = null
-	if is_instance_valid(target) and target.enabled and target == tools.ray.current_target():
+	if is_instance_valid(target) and target.enabled and target.repair == tools.ray.active_repair and target == tools.ray.current_target():
 		_advance(target.repair, RepairStepDefinition.Action.CLICK, 0.0)
 
 

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/branding/dave.svg" id="title"]
+
+[node name="GameLogo" type="TextureRect"]
+custom_minimum_size = Vector2(386, 175)
+texture = ExtResource("title")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2

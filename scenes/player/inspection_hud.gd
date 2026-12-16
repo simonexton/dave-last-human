@@ -5,7 +5,7 @@ const FOCUS_TIME: float = 0.14
 const FADE_TIME: float = 0.2
 const CHARACTERS_PER_SECOND: float = 16.0
 
-@export_range(0.85, 1.35, 0.05) var hud_scale: float = 1.0
+@export_range(0.75, 1.5, 0.05) var hud_scale: float = 1.0
 @export var reduced_motion: bool = false
 @export_range(64, 96) var slot_size: int = 76
 @export_range(10, 24) var slot_gap: int = 14
@@ -16,8 +16,12 @@ const CHARACTERS_PER_SECOND: float = 16.0
 @onready var hints: ControlsHint = $Layout/Hints
 @onready var crosshair: RepairIndicator = $Layout/Crosshair
 @onready var prompt: PanelContainer = $Layout/Prompt
-@onready var keycap: Label = $Layout/Prompt/Row/Key
-@onready var action: Label = $Layout/Prompt/Row/Action
+@onready var primary: HBoxContainer = $Layout/Prompt/Rows/Primary
+@onready var mouse_icon: TextureRect = $Layout/Prompt/Rows/Primary/Mouse
+@onready var keycap: Label = $Layout/Prompt/Rows/Primary/Key
+@onready var action: Label = $Layout/Prompt/Rows/Primary/Action
+@onready var divider: ColorRect = $Layout/Prompt/Rows/Divider
+@onready var exit_row: HBoxContainer = $Layout/Prompt/Rows/Exit
 @onready var subtitle: Label = $Layout/Subtitle
 @onready var notice: PanelContainer = $Layout/Notice
 @onready var tool_name: Label = $Layout/ToolName
@@ -34,18 +38,27 @@ var _slots: Dictionary[ToolDefinition, ToolSlot] = {}
 
 
 func _ready() -> void:
-	crosshair.motion = not reduced_motion
+	Preferences.changed.connect(_preferences)
 	bar.add_theme_constant_override("separation", slot_gap)
 	for i: int in tools.tools.size():
 		var tool: ToolDefinition = tools.tools[i]
 		var slot: ToolSlot = ToolSlot.new()
 		bar.add_child(slot)
-		slot.setup(tool, ControlsHint.binding(StringName("tool_slot_%d" % (i + 1))), slot_size)
+		slot.setup(tool, _slot_key(tool), slot_size)
 		_slots[tool] = slot
 		slot.highlight(tool == tools.equipped, 0.0)
 	get_viewport().size_changed.connect(_resize)
 	# Wrapping changes the minimum height after the new width has settled.
 	subtitle.minimum_size_changed.connect(subtitle.reset_size, CONNECT_DEFERRED)
+	_preferences()
+
+
+func _preferences() -> void:
+	hud_scale = Preferences.values["hud"] * 0.01
+	reduced_motion = bool(Preferences.values["reduced"])
+	crosshair.motion = not reduced_motion
+	subtitle.add_theme_font_size_override("font_size", Preferences.FONT_SIZES[Preferences.values["size"]])
+	hints.guide.visible = bool(Preferences.values["hints"])
 	_resize()
 
 
@@ -54,7 +67,7 @@ func _resize() -> void:
 	# with a small legibility boost on lower resolution displays.
 	var viewport: Vector2 = get_viewport().get_visible_rect().size
 	var boost: float = clampf(1080.0 / maxf(get_window().size.y, 1), 1.0, 1.2)
-	var factor: float = minf(viewport.y / 1080.0 * boost * hud_scale, viewport.x / 1280.0)
+	var factor: float = minf(viewport.y / 1080.0 * boost * hud_scale, viewport.x / 1000.0)
 	layout.scale = Vector2.ONE * factor
 	layout.size = viewport / factor
 	bar.offset_bottom = -bottom_margin
@@ -66,8 +79,28 @@ func _resize() -> void:
 
 
 func repair_view(active: bool) -> void:
-	hints.exit.visible = active
-	hints.set_quiet(is_speaking())
+	exit_row.visible = active
+	hints.set_quiet(active or is_speaking())
+	if not active:
+		prompt.modulate.a = 0.0
+	show_prompt("", &"")
+
+
+func _slot_key(tool: ToolDefinition) -> String:
+	var index: int = tools.tools.find(tool)
+	if index < 0:
+		return ""
+	return ControlsHint.binding(StringName("tool_slot_%d" % (index + 1)))
+
+
+func _required_key() -> String:
+	var repair: Repairable = tools.ray.active_repair
+	if not repair:
+		return ""
+	var step: RepairStepDefinition = repair.current_step()
+	if not step or step.required_tool == tools.equipped:
+		return ""
+	return _slot_key(step.required_tool)
 
 
 func hint_tool(required: ToolDefinition) -> void:
@@ -111,16 +144,19 @@ func show_notice(message: String) -> void:
 
 func show_prompt(value: String, binding: StringName) -> void:
 	var available: bool = not value.is_empty()
+	divider.visible = available and exit_row.visible
+	# Keep the exit row in the same panel even while the ray has no target.
+	primary.visible = available or not exit_row.visible
 	if available:
-		keycap.visible = not binding.is_empty()
-		if keycap.visible:
-			keycap.text = "Hold " + ControlsHint.binding(&"use_tool") if binding == &"hold" else ControlsHint.binding(binding)
-		action.text = value.left(1) + value.substr(1).to_lower() if binding == &"interact" else value
-		prompt.reset_size()
+		mouse_icon.visible = not binding.is_empty()
+		keycap.text = _required_key() if binding.is_empty() else ""
+		keycap.visible = not keycap.text.is_empty()
+		action.text = value
+	prompt.reset_size()
 	if _focus:
 		_focus.kill()
 	_focus = create_tween().set_trans(Tween.TRANS_SINE)
-	_focus.tween_property(prompt, "modulate:a", 1.0 if available else 0.0, FOCUS_TIME)
+	_focus.tween_property(prompt, "modulate:a", 1.0 if available or exit_row.visible else 0.0, FOCUS_TIME)
 
 
 func place_prompt(third: bool, active: bool, point: Vector2) -> void:
@@ -139,8 +175,11 @@ func place_prompt(third: bool, active: bool, point: Vector2) -> void:
 			point = crosshair.position.lerp(point, 1.0 - exp(-22.0 * get_physics_process_delta_time()))
 		crosshair.position = point
 	_third = third
-	if active:
+	if active or exit_row.visible:
 		var pos: Vector2 = crosshair.position + Vector2(36 if not third else 20, -prompt.size.y * 0.5)
+		if exit_row.visible:
+			# Keep the exit row stationary when the primary row disappears.
+			pos = layout.size * 0.5 + Vector2(36, 36 - prompt.size.y)
 		if pos.x + prompt.size.x > layout.size.x - 20:
 			pos.x = crosshair.position.x - prompt.size.x - 20
 		var limit: Vector2 = Vector2(layout.size.x - 20, bar.position.y - 155)
@@ -167,7 +206,7 @@ func show_observation(line: String) -> void:
 	_speech.tween_property(subtitle, "modulate:a", 1.0, FADE_TIME)
 	_speech.tween_interval(maxf(2.0, line.length() / CHARACTERS_PER_SECOND))
 	_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
-	_speech.tween_callback(hints.set_quiet.bind(false))
+	_speech.tween_callback(func() -> void: hints.set_quiet(exit_row.visible))
 
 
 func _set_line(line: String) -> void:

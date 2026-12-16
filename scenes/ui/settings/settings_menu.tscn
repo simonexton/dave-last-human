@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/settings/settings_menu.gd" id="settings"]
+
+[node name="Settings" type="PanelContainer"]
+theme_type_variation = &"Paper"
+custom_minimum_size = Vector2(790, 0)
+script = ExtResource("settings")
+
+[node name="Stack" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 14
+
+[node name="Heading" type="Label" parent="Stack"]
+text = "Settings"
+theme_override_colors/font_color = Color(0.094,0.243,0.231,1)
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Stack"]
+follow_focus = true
+horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(0, 350)
+
+[node name="Columns" type="HBoxContainer" parent="Stack/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="Left" type="VBoxContainer" parent="Stack/Scroll/Columns"]
+size_flags_horizontal = 3
+
+[node name="Right" type="VBoxContainer" parent="Stack/Scroll/Columns"]
+size_flags_horizontal = 3
+
+[node name="Footnote" type="Label" parent="Stack"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.37,0.29,0.22,1)
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Stack"]
+alignment = 1
+theme_override_constants/separation = 16

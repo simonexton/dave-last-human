@@ -5,7 +5,6 @@ signal toggled
 
 @onready var guide: PanelContainer = $Guide
 @onready var help: PanelContainer = $Help
-@onready var exit: PanelContainer = $Exit
 var _fade: Tween
 var _used: bool = false
 var _started: bool = false
@@ -21,7 +20,9 @@ static func binding(action: StringName) -> String:
 		if event is InputEventMouseButton:
 			var button: InputEventMouseButton = event as InputEventMouseButton
 			if button.button_index == MOUSE_BUTTON_LEFT:
-				return "LMB"
+				return "Left click"
+			if button.button_index == MOUSE_BUTTON_RIGHT:
+				return "Right click"
 			if button.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
 				return "Scroll"
 			return button.as_text()
@@ -44,11 +45,11 @@ func _row(parent: Container, key: String, description: String) -> void:
 	var keys: HBoxContainer = HBoxContainer.new()
 	row.add_child(keys)
 	if parent is VBoxContainer:
-		keys.custom_minimum_size.x = 94
+		keys.custom_minimum_size.x = 106
 		keys.alignment = BoxContainer.ALIGNMENT_END
 	if key == "Scroll":
 		var mouse: TextureRect = TextureRect.new()
-		mouse.texture = preload("res://assets/ui/icons/controls/mouse.svg")
+		mouse.texture = preload("res://assets/ui/icons/controls/mouse_scroll.svg")
 		mouse.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		mouse.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		mouse.custom_minimum_size = Vector2(21, 24)
@@ -68,16 +69,16 @@ func _ready() -> void:
 	_row(list, "Mouse", "Look")
 	_row(list, binding(&"sprint"), "Sprint")
 	_row(list, binding(&"jump"), "Jump")
-	_row(list, binding(&"interact"), "Interact")
+	_row(list, binding(&"primary_interact"), "Interact / Use tool")
+	_row(list, binding(&"exit_repair"), "Exit repair")
+	_row(list, binding(&"interact"), "Alternative interact")
 	for group: Container in [strip, list]:
 		_row(group, selection, "Select tool")
 		_row(group, binding(&"next_tool"), "Cycle tools")
 		_row(group, binding(&"unequip_tool"), "Put away")
-	var use: String = binding(&"use_tool")
-	_row(list, "Left click" if use == "LMB" else use, "Use tool")
+	_row(list, binding(&"release_mouse"), "Exit repair / Pause")
 	_row(list, binding(&"toggle_controls"), "Controls")
-	_row($Exit/Row, binding(&"release_mouse"), "Exit repair")
-	await get_tree().create_timer(0.65).timeout
+	await get_tree().create_timer(0.65, false).timeout
 	_started = true
 	_refresh()
 
@@ -103,6 +104,6 @@ func set_quiet(value: bool) -> void:
 func _refresh() -> void:
 	if _fade:
 		_fade.kill()
-	var show_guide: bool = _started and not _used and not _quiet and not help.visible and not exit.visible
+	var show_guide: bool = _started and not _used and not _quiet and not help.visible
 	_fade = create_tween()
 	_fade.tween_property(guide, "modulate:a", 1.0 if show_guide else 0.0, 0.22 if show_guide else 0.12)

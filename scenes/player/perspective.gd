@@ -37,7 +37,7 @@ func configure(height: float, fov: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
-	if event.is_action_pressed(&"release_mouse") and _repair:
+	if _repair and (event.is_action_pressed(&"release_mouse") or event.is_action_pressed(&"exit_repair")):
 		_exit_pending = true
 		_sync()
 		get_viewport().set_input_as_handled()
@@ -52,8 +52,9 @@ func _free() -> bool:
 
 
 func _begin_repair(repair: Repairable, point: Vector3) -> void:
-	if not _free() or _repair:
+	if orbit.transitioning or _repair:
 		return
+	tools.presentation.cancel_use()
 	_repair = repair
 	repair_view_changed.emit(true)
 	_repair.completed.connect(_completed)
@@ -99,6 +100,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _sync() -> void:
+	tools.ray.active_repair = _repair
 	tools.ray.third_person = orbit.third_person
 	tools.ray.suspended = orbit.transitioning or _exit_pending
 	tools.presentation.visible = not orbit.third_person and not orbit.transitioning

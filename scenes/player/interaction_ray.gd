@@ -1,6 +1,9 @@
 class_name InteractionRay
 extends RayCast3D
 
+enum Action { NONE, WORLD, RESUME, REPAIR, FREE_USE }
+
+signal tool_requested(target: Interactable)
 signal prompt_changed(prompt: String, binding: StringName)
 signal indicator_changed(fraction: float, count: int)
 signal observation_requested(line: String)
@@ -11,6 +14,12 @@ signal aim_changed(third: bool, active: bool, point: Vector2)
 @export_range(0.0, 5.0, 0.1) var aim_tolerance: float = 3.2
 var third_person: bool = false
 var suspended: bool = false
+var active_repair: Repairable
+var _action: Action = Action.NONE
+var _target: Interactable
+var _step: RepairStepDefinition
+var _queued: bool = false
+var _focused: bool = true
 @onready var camera: Camera3D = get_parent() as Camera3D
 
 @export_range(0.1, 10.0, 0.1, "suffix:m") var interaction_distance: float = 2.5:
@@ -26,11 +35,35 @@ var _count: int = 0
 
 
 func set_tool(tool: ToolDefinition) -> void:
+	_queued = false
 	_tool = tool
 
 
 func _ready() -> void:
+	get_window().focus_exited.connect(_focus_changed.bind(false))
+	get_window().focus_entered.connect(_focus_changed.bind(true))
 	target_position = Vector3.FORWARD * interaction_distance
+
+
+func _focus_changed(focused: bool) -> void:
+	_queued = false
+	_focused = focused
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var primary: bool = event.is_action_pressed(&"primary_interact")
+	if not primary and not event.is_action_pressed(&"interact"):
+		return
+	get_viewport().set_input_as_handled()
+	if not _focused or suspended:
+		return
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if primary:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
+	# Only unhandled press edges can arm an action. E never starts tool use.
+	if primary or _action in [Action.WORLD, Action.RESUME]:
+		_queued = true
 
 
 func current_target() -> Interactable:
@@ -88,53 +121,79 @@ func _physics_process(_delta: float) -> void:
 	aim_changed.emit(third_person or suspended, active, point)
 
 
-func _update_interaction(target: Interactable) -> void:
-	if target == null or not target.enabled:
-		_indicator(-1.0)
-		_set_prompt("")
-		return
+func _resolve(target: Interactable) -> Action:
+	if suspended or not _focused or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return Action.NONE
+	if active_repair:
+		if target and target.enabled and target.repair == active_repair and active_repair.current_step():
+			return Action.REPAIR
+		return Action.NONE
+	if target and target.enabled:
+		if target.repair and target.repair.current_step():
+			return Action.RESUME
+		if target.is_available():
+			return Action.WORLD
+	return Action.FREE_USE if _tool else Action.NONE
 
-	var pressed: bool = Input.is_action_just_pressed(&"interact")
-	if pressed and third_person and target.repair and target.repair.current_step():
-		repair_requested.emit(target.repair, get_collision_point())
-		if suspended:
-			_set_prompt("")
+
+func _update_interaction(target: Interactable) -> void:
+	var action: Action = _resolve(target)
+	var step: RepairStepDefinition = active_repair.current_step() if active_repair else null
+	# Revalidate the displayed choice against this physics tick. A click cannot
+	# transfer to a newly acquired target, tool, step or camera context.
+	if _queued and action == _action and target == _target and step == _step:
+		match action:
+			Action.WORLD, Action.RESUME:
+				_interact(target, action)
+				if not is_instance_valid(target):
+					target = null
+				action = _resolve(target)
+			Action.REPAIR:
+				tool_requested.emit(target)
+			Action.FREE_USE:
+				tool_requested.emit(null)
+	_queued = false
+	_action = action
+	_target = target
+	_step = active_repair.current_step() if active_repair else null
+	if action == Action.REPAIR:
+		_repair_prompt(active_repair)
 		return
-	if pressed and target.is_available():
+	_indicator(-1.0)
+	match action:
+		Action.RESUME:
+			_set_prompt(target.repair.definition.repair_prompt)
+		Action.WORLD:
+			_set_prompt("%s %s" % [target.verb, target.display_name.to_lower()])
+		_:
+			_set_prompt("")
+
+
+func _interact(target: Interactable, action: Action) -> void:
+	var point: Vector3 = get_collision_point()
+	if action == Action.WORLD:
 		var line: String = target.interact(_previous_line)
 		if not line.is_empty():
 			_previous_line = line
 			observation_requested.emit(line)
-		if not is_instance_valid(target):
-			_indicator(-1.0)
-			_set_prompt("")
-			return
-
-	if target.repair and target.repair.current_step():
-		if third_person:
-			_indicator(-1.0)
-			_set_prompt(target.repair.definition.repair_prompt)
-			return
-		_repair_prompt(target.repair)
-		return
-	_indicator(-1.0)
-	_set_prompt("%s %s" % [target.verb, target.display_name] if target.is_available() else "")
+	if is_instance_valid(target) and target.enabled and target.repair and target.repair.current_step():
+		repair_requested.emit(target.repair, point)
 
 
 func _repair_prompt(repair: Repairable) -> void:
 	var step: RepairStepDefinition = repair.current_step()
 	if _tool != step.required_tool:
 		_indicator(-1.0)
-		_set_prompt("Equip " + step.required_tool.display_name, &"")
+		_set_prompt("Equip " + step.required_tool.display_name.to_lower(), &"")
 	elif not step.matches(_tool, get_collider() as Node):
 		_indicator(-1.0)
 		_set_prompt(step.aim_hint, &"")
 	elif step.action == RepairStepDefinition.Action.HOLD:
 		_indicator(repair.elapsed / step.duration)
-		_set_prompt(step.prompt, &"hold")
+		_set_prompt(step.prompt)
 	else:
 		_indicator(float(repair.actions) / step.action_count, step.action_count)
-		_set_prompt(step.prompt, &"use_tool")
+		_set_prompt(step.prompt)
 
 
 func _indicator(fraction: float, count: int = 0) -> void:
@@ -144,7 +203,7 @@ func _indicator(fraction: float, count: int = 0) -> void:
 		indicator_changed.emit(fraction, count)
 
 
-func _set_prompt(value: String, binding: StringName = &"interact") -> void:
+func _set_prompt(value: String, binding: StringName = &"primary_interact") -> void:
 	if value != _prompt:
 		_prompt = value
 		prompt_changed.emit(value, binding)

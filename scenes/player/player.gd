@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal pause_requested
+
 @export_group("Character")
 @export var character_scene: PackedScene
 @export var use_placeholder: bool = false
@@ -39,12 +41,14 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"release_mouse"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event.is_action_pressed(&"capture_mouse"):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+		pause_requested.emit()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
-		pivot.look(motion.screen_relative, mouse_sensitivity)
+		var relative: Vector2 = motion.screen_relative * (Preferences.values["sensitivity"] * 0.01)
+		if Preferences.values["invert"]:
+			relative.y *= -1.0
+		pivot.look(relative, mouse_sensitivity)
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu/menu_environment.tscn" id="country"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu.tscn" id="menu"]
+
+[node name="MainMenu" type="Node"]
+[node name="Country" parent="." instance=ExtResource("country")]
+[node name="Menu" parent="." instance=ExtResource("menu")]

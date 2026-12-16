@@ -26,7 +26,7 @@ func update_progress(fraction: float, count: int) -> void:
 func finish(turns: int) -> void:
 	update_progress(1.0, turns)
 	_finishing = true
-	await get_tree().create_timer(0.23).timeout
+	await get_tree().create_timer(0.23, false).timeout
 	_finishing = false
 	if _fraction == 1.0:
 		update_progress(-1.0, 0)

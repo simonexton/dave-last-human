@@ -1,10 +1,12 @@
 # dave-last-human
 
-## Milestone 1, Phase 1.5d — Camera and interaction refinement
+## Milestone 1, Phase 1.5g — Main menu, pause and settings
 
-Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`) and press **F5**. The main scene is `scenes/main/main.tscn`. No plugins are required.
+Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). **F5** launches the main menu. Choose Play for a fresh session or open `scenes/main/main.tscn` and press **F6** to bypass the menu. No plugins are required.
 
-Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Inspect the pump with **E**. In third person, press **E** again at the repair prompt to enter first person. Equip the feather duster with **2** and hold left click to clean it. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
+Settings are available from both menus. Apply saves preferences to `user://settings.cfg`. Returning to the main menu or quitting discards session progress.
+
+Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Left-click once to inspect the pump and enter first-person repair. Release the button before working. Equip the feather duster with **2** and hold left click to clean it. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
 
 | Control | Action |
 | --- | --- |
@@ -13,30 +15,32 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | Shift (hold) | Sprint |
 | Space | Jump |
 | V | Development toggle for testing either exploration view while idle |
-| E | Inspect, enter repair mode or operate the repaired pump with any tool equipped or empty hands |
-| Escape | Leave third-person exploration’s repair mode with progress intact, otherwise release the pointer |
+| E | Alternative exploration interaction |
+| Escape | Leave repair mode with progress intact, pause exploration, resume or go back |
 | 1 / 2 / 3 / 4 | Toggle adjustable spanner, feather duster, duct tape or digestive biscuit |
 | Mouse wheel up / down | Previous / next tool |
 | Q | Unequip |
-| Left click | Use the held tool, or recapture a released pointer without using it |
+| Left click | Inspect, enter or resume repairs, operate, use a tool or recapture the pointer |
+| Right click | Exit repair with progress intact |
+| H | Toggle controls |
 
 ### Camera and repair settings
 
 Explore and inspect in third person. A marker and prompt appear beside a reachable target. Tactile repairs use first person. Look away to pause cleaning, or walk more than 3 metres from the selected surface to leave repair mode. Dave keeps his tool and confirmed progress. The exit distance combines InteractionRay's reach and Perspective's exit tolerance.
 
-CameraPivot controls orbit distance, pitch, sensitivity, shoulder offset, entry and exit times and obstruction recovery. The camera probes World and Camera Obstacles (layer 5). Dave fades only as the camera approaches his body. His listener stays at eye height. First-person exploration selected with V retains direct repairs and the central crosshair.
+CameraPivot controls orbit distance, pitch, sensitivity, shoulder offset, entry and exit times and obstruction recovery. The camera probes World and Camera Obstacles (layer 5). Dave fades only as the camera approaches his body. His listener stays at eye height. First-person exploration selected with V retains the first-person view after repairs and the central crosshair.
 
 The animated primitive model lives under characters/dave. The earlier standalone GLB remains a visual reference. Each tool resource has third-person hand offsets independent of the first-person presentation.
 
 ### Operating the pump
 
-After tightening the bolt, press **E** to pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
+After tightening the bolt, left-click the pump to make Dave pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
 
 The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius and fill height. Assign a stream to any of the six 3D players under Audio to override its generated sound.
 
 ### First wildlife encounter
 
-After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and press **E** to inspect him.
+After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and left-click to inspect him.
 
 Nigel's Visual Scale defaults to 0.8. Set it to 1.0 in his scene to restore his original size and drinking stance.
 
@@ -50,7 +54,7 @@ For another landmark, add a Repairable node, assign a RepairDefinition with a un
 
 ### Editing held tools
 
-Dave starts empty-handed. Tool use plays an animation and emits `tool_used(tool_id, target)`. Repairable objects can respond to the equipped tool. The target is the inspection ray's first Interactable or null. The controller emits `tool_changed(tool)` on selection and sends null for empty hands.
+Dave starts empty-handed. Tool use plays an animation and emits `tool_used(tool_id, target)`. Repairable objects can respond to the equipped tool. The target is the active repair’s Interactable, or null for free tool use. The controller emits `tool_changed(tool)` on selection and sends null for empty hands.
 
 Open a resource in `data/tools/` and edit **Position Offset** (X right, Y up, negative Z forward), **Rotation Offset** (degrees) and **Scale** in the Inspector. These values are local to the miniature camera rig. Save and equip the tool again to check the fit. **Motion** selects the gesture and **Use Duration** sets its length in seconds.
 
@@ -70,6 +74,6 @@ Edit the layout in `scenes/world/village/village.tscn` and lighting in Main. One
 2. Add a child using **Add Child Node → Interactable**. Keep the child name `Interactable`. Its script is `scripts/components/interactable.gd`.
 3. Set **Display Name**, **Verb**, **Enabled** and **Repeat Cooldown** in seconds. Expand **Observations**, set the array size and enter one line per element.
 4. Give a one-off object a unique **Interaction ID** such as `village_pump`. Leave it blank for repeated props. Each instance then uses its body path, which changes when moved in the scene tree or renamed.
-5. Save and press **F5**. Aim at the collision shape within 2.5 metres and press **E**. Editing a shared scene updates every instance.
+5. Save and press **F5**. Aim at the collision shape within 2.5 metres and left-click. Editing a shared scene updates every instance.
 
 Adjust **Interaction Distance** on Player → CameraPivot → Camera3D → InteractionRay. The ray checks layers 1, 3 and 4, including areas. Only its first hit is eligible. The prompt disappears during cooldown. The component emits `interacted(object_id)` on each accepted use.

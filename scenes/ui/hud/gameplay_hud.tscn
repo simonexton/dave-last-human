@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://scenes/ui/hud/hud_audio.gd" id="audio"]
 [ext_resource type="Theme" path="res://assets/ui/themes/dave_theme.tres" id="theme"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/feedback/check.svg" id="check"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/controls/mouse_left.svg" id="left"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/controls/mouse_right.svg" id="right"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("hud")
@@ -39,18 +41,6 @@ offset_top = 26.0
 theme_type_variation = &"Plaque"
 
 [node name="List" type="VBoxContainer" parent="Layout/Hints/Help"]
-
-[node name="Exit" type="PanelContainer" parent="Layout/Hints"]
-visible = false
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -26.0
-offset_right = -26.0
-offset_top = 26.0
-grow_horizontal = 0
-theme_type_variation = &"Plaque"
-
-[node name="Row" type="HBoxContainer" parent="Layout/Hints/Exit"]
 
 [node name="Bar" type="HBoxContainer" parent="Layout"]
 anchor_left = 0.5
@@ -91,12 +81,46 @@ script = ExtResource("progress")
 modulate = Color(1, 1, 1, 0)
 theme_type_variation = &"Plaque"
 
-[node name="Row" type="HBoxContainer" parent="Layout/Prompt"]
+[node name="Rows" type="VBoxContainer" parent="Layout/Prompt"]
+theme_override_constants/separation = 5
 
-[node name="Key" type="Label" parent="Layout/Prompt/Row"]
+[node name="Primary" type="HBoxContainer" parent="Layout/Prompt/Rows"]
+theme_override_constants/separation = 7
+
+[node name="Mouse" type="TextureRect" parent="Layout/Prompt/Rows/Primary"]
+custom_minimum_size = Vector2(24, 24)
+texture = ExtResource("left")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Key" type="Label" parent="Layout/Prompt/Rows/Primary"]
+visible = false
 theme_type_variation = &"Keycap"
+size_flags_vertical = 4
+horizontal_alignment = 1
 
-[node name="Action" type="Label" parent="Layout/Prompt/Row"]
+[node name="Action" type="Label" parent="Layout/Prompt/Rows/Primary"]
+theme_override_font_sizes/font_size = 16
+size_flags_vertical = 4
+
+[node name="Divider" type="ColorRect" parent="Layout/Prompt/Rows"]
+visible = false
+custom_minimum_size = Vector2(0, 1)
+color = Color(0.96, 0.92, 0.84, 0.28)
+
+[node name="Exit" type="HBoxContainer" parent="Layout/Prompt/Rows"]
+visible = false
+theme_override_constants/separation = 7
+
+[node name="Mouse" type="TextureRect" parent="Layout/Prompt/Rows/Exit"]
+custom_minimum_size = Vector2(24, 22)
+texture = ExtResource("right")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Action" type="Label" parent="Layout/Prompt/Rows/Exit"]
+text = "Exit repair"
+theme_override_font_sizes/font_size = 15
 size_flags_vertical = 4
 
 [node name="Notice" type="PanelContainer" parent="Layout"]
@@ -119,6 +143,7 @@ custom_minimum_size = Vector2(30, 30)
 theme_override_font_sizes/font_size = 21
 
 [node name="Audio" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
 volume_db = -18.0
 script = ExtResource("audio")
 

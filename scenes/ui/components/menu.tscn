@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/menu.gd" id="menu"]
+[ext_resource type="Theme" path="res://assets/ui/themes/dave_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings/settings_menu.tscn" id="settings"]
+[ext_resource type="Script" path="res://scenes/ui/hud/hud_audio.gd" id="audio"]
+
+[node name="Menu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("menu")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
+volume_db = -16.0
+script = ExtResource("audio")
+
+[node name="Screen" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.15, 0.14, 0.45)
+
+[node name="Home" type="CenterContainer" parent="Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Modal" type="CenterContainer" parent="Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Settings" parent="Screen/Modal" instance=ExtResource("settings")]
+visible = false
+
+[node name="Dialog" type="PanelContainer" parent="Screen/Modal"]
+visible = false
+theme_type_variation = &"Paper"
+
+[node name="Stack" type="VBoxContainer" parent="Screen/Modal/Dialog"]
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Screen/Modal/Dialog/Stack"]
+theme_override_colors/font_color = Color(0.094,0.243,0.231,1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Warning" type="Label" parent="Screen/Modal/Dialog/Stack"]
+text = "Your progress in this session will be lost."
+theme_override_colors/font_color = Color(0.22,0.18,0.16,1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Screen/Modal/Dialog/Stack"]
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="Comment" type="Label" parent="Screen"]
+anchor_left = 0.68
+anchor_right = 0.68
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"Speech"
+horizontal_alignment = 1
+visible = false

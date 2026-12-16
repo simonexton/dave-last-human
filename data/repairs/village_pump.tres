@@ -10,7 +10,7 @@ script = ExtResource("step")
 id = &"clean"
 action = 0
 required_tool = ExtResource("duster")
-prompt = "Clean pump"
+prompt = "Hold to clean"
 duration = 4.0
 observation = "Ah. There's the problem."
 wrong_tool_hint = "Don't think that's going to shift it."
@@ -30,7 +30,7 @@ wrong_tool_hint = "Needs something with a bit more bite."
 [resource]
 script = ExtResource("definition")
 id = &"village_pump"
-repair_prompt = "Repair water pump"
+repair_prompt = "Resume repair"
 inspection_line = "Blimey. Looks like it's been maintained by the spiders."
 steps = Array[ExtResource("step")]([SubResource("clean"), SubResource("tighten")])
 completion_notice = "Water pump repaired"

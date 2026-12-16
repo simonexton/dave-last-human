@@ -12,8 +12,13 @@ func _ready() -> void:
 
 
 func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
+	player.bus = &"SFX"
 	if player.stream:
 		return
+	player.stream = make_sound(seconds, player == $Step, player == $Sip)
+
+
+static func make_sound(seconds: float, step: bool = false, sip: bool = false) -> AudioStreamWAV:
 	var clip: AudioStreamWAV = AudioStreamWAV.new()
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = RATE
@@ -27,9 +32,9 @@ func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
 		var noise: float = randf_range(-1.0, 1.0)
 		low = lerpf(low, noise, 0.22)
 		var sample: float
-		if player == $Step:
+		if step:
 			sample = low * exp(-5.0 * p)
-		elif player == $Sip:
+		elif sip:
 			phase += TAU * (580.0 + 460.0 * fmod(p * 2.0, 1.0)) / RATE
 			sample = (low + 0.45 * sin(phase)) * pow(sin(TAU * p), 4.0)
 		else:
@@ -41,4 +46,4 @@ func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
 		sample *= smoothstep(0.0, 0.08, p)
 		data.encode_s16(i * 2, roundi(28000.0 * clampf(sample, -1.0, 1.0)))
 	clip.data = data
-	player.stream = clip
+	return clip
