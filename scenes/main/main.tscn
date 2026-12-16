@@ -50,3 +50,5 @@ rotation = Vector3(0, 0, 0)
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector3(0, 0.02, 32)
 rotation = Vector3(0, 0, 0)
+
+[connection signal="observation_requested" from="Village/VillagePump/Interactable" to="Player/Hud" method="show_observation"]

@@ -1,6 +1,6 @@
 # dave-last-human
 
-## Milestone 1, Phase 1.4
+## Milestone 1, Phase 1.5
 
 Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`) and press **F5**. The main scene is `scenes/main/main.tscn`. No plugins are required.
 
@@ -12,12 +12,18 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | Mouse | Look |
 | Shift (hold) | Sprint |
 | Space | Jump |
-| E | Inspect the object under the crosshair |
+| E | Inspect the object under the crosshair or operate the repaired pump with any tool equipped or empty hands |
 | Escape | Release the pointer while the world keeps running |
 | 1 / 2 / 3 / 4 | Toggle adjustable spanner, feather duster, duct tape or digestive biscuit |
 | Mouse wheel up / down | Previous / next tool |
 | Q | Unequip |
 | Left click | Use the held tool, or recapture a released pointer without using it |
+
+### Operating the pump
+
+After tightening the bolt, press **E** to pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
+
+The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius and fill height. Assign a stream to any of the six 3D players under Audio to override its generated sound.
 
 ### Editing repairs
 

@@ -3,7 +3,9 @@
 [ext_resource type="Script" path="res://scripts/components/repairable.gd" id="repair"]
 [ext_resource type="Resource" path="res://data/repairs/village_pump.tres" id="definition"]
 [ext_resource type="Script" path="res://scenes/world/landmarks/pump_visuals.gd" id="visuals"]
-[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
+[ext_resource type="Script" path="res://scenes/world/landmarks/pump_operation.gd" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/pump_water.tscn" id="water"]
+[ext_resource type="Script" path="res://scenes/world/landmarks/pump_audio.gd" id="audio"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
 [ext_resource type="Material" path="res://assets/materials/iron.tres" id="iron"]
 [ext_resource type="Material" path="res://assets/materials/brass.tres" id="brass"]
@@ -182,6 +184,8 @@ shape = SubResource("BoxShape3D_10")
 [node name="NozzleCollision" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.18, 0.46)
 shape = SubResource("BoxShape3D_11")
+
+[node name="Water" parent="." instance=ExtResource("water")]
 
 [node name="Interactable" type="Node" parent="." node_paths=PackedStringArray("repair")]
 script = ExtResource("inspect")
@@ -599,5 +603,44 @@ position = Vector3(-0.03797, -0.29087, 0)
 rotation = Vector3(0, 0, -0.1298)
 scale = Vector3(0.0761, 0.006, 0.006)
 mesh = SubResource("Silk")
+
+[node name="Audio" type="Node3D" parent="."]
+script = ExtResource("audio")
+
+[node name="Handle" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0.25, 1.55, 0)
+volume_db = -7
+unit_size = 2.0
+max_distance = 16.0
+
+[node name="Squeak" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0.25, 1.55, 0)
+volume_db = -19
+unit_size = 2.0
+max_distance = 16.0
+
+[node name="Sputter" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 1.025, 0.66)
+volume_db = -8
+unit_size = 2.0
+max_distance = 16.0
+
+[node name="Flow" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 1.025, 0.66)
+volume_db = -10
+unit_size = 2.0
+max_distance = 16.0
+
+[node name="Splash" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.49, 0.66)
+volume_db = -14
+unit_size = 2.0
+max_distance = 16.0
+
+[node name="Drip" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.49, 0.66)
+volume_db = -11
+unit_size = 2.0
+max_distance = 16.0
 
 [connection signal="progress_changed" from="Repairable" to="Visuals" method="show_progress"]

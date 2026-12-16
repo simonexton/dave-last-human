@@ -30,3 +30,12 @@ Do not include file lists, code snippets or detailed
 technical explanations unless requested.
 
 Do not automatically begin the next phase.
+
+## Development Continuity
+
+- Read PROGRESS.md at the beginning of every new session.
+- Update PROGRESS.md after completing each development phase.
+- Keep it focused on the current implementation, approval
+  status and remaining work. Avoid an extensive changelog.
+- Preserve outstanding issues until they are resolved.
+- Never begin a subsequent phase without project owner approval.
