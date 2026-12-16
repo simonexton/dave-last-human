@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/materials/iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/materials/brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="wood"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0"]
+material = ExtResource("stone")
+top_radius = 0.46
+bottom_radius = 0.46
+height = 0.24
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+radius = 0.46
+height = 0.24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("iron")
+top_radius = 0.205
+bottom_radius = 0.205
+height = 1.38
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3"]
+radius = 0.205
+height = 1.38
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("brass")
+top_radius = 0.245
+bottom_radius = 0.245
+height = 0.085
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("iron")
+top_radius = 0.07
+bottom_radius = 0.3
+height = 0.21
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("iron")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.6
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+material = ExtResource("brass")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.25
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("iron")
+size = Vector3(0.95, 0.095, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("wood")
+size = Vector3(0.36, 0.13, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(1.12, 0.34, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.18, 0.28, 0.55)
+
+[node name="VillagePump" type="StaticBody3D"]
+collision_mask = 2
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("CylinderMesh_0")
+
+[node name="FootCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.12, 0)
+shape = SubResource("CylinderShape3D_1")
+
+[node name="Column" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.93, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="ColumnCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.93, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Band0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.33, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Band1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.94, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Band2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.73, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.24, 0.39)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Lip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.15, 0.66)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+position = Vector3(0.53, 1.45, 0)
+rotation = Vector3(0, 0, -0.28)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(1.07, 1.32, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="HandleCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.69, 1.43, 0)
+shape = SubResource("BoxShape3D_10")
+
+[node name="NozzleCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.18, 0.46)
+shape = SubResource("BoxShape3D_11")

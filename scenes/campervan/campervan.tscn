@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="teal"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="paint"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="cream"]
+[ext_resource type="Material" path="res://assets/materials/cap.tres" id="cap"]
+[ext_resource type="Material" path="res://assets/materials/glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/materials/rubber.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/materials/brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="slate"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0"]
+material = ExtResource("teal")
+size = Vector3(2.05, 1.04, 4.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("paint")
+size = Vector3(2, 0.94, 4.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("cream")
+size = Vector3(2.1, 0.17, 4.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("cream")
+size = Vector3(1.8, 0.21, 3.47)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(2.14, 2.68, 4.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("cap")
+size = Vector3(2.14, 0.2, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("glass")
+size = Vector3(0.86, 0.68, 0.045)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+material = ExtResource("rubber")
+top_radius = 0.41
+bottom_radius = 0.41
+height = 0.32
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+material = ExtResource("cream")
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+material = ExtResource("red")
+top_radius = 0.155
+bottom_radius = 0.155
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("glass")
+size = Vector3(0.05, 0.68, 1.35)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11"]
+material = ExtResource("brass")
+top_radius = 0.155
+bottom_radius = 0.155
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("slate")
+size = Vector3(0.58, 0.17, 0.04)
+
+[node name="Campervan" type="StaticBody3D"]
+collision_mask = 2
+
+[node name="LowerBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 0)
+mesh = SubResource("BoxMesh_0")
+
+[node name="Cab" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.89, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="PopTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.58, -0.32)
+mesh = SubResource("BoxMesh_3")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.34, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="RearBumper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.51, -2.43)
+mesh = SubResource("BoxMesh_5")
+
+[node name="RearLeftScreen" type="MeshInstance3D" parent="."]
+position = Vector3(-0.46, 1.91, -2.36)
+mesh = SubResource("BoxMesh_6")
+
+[node name="RearLeftTyre" type="MeshInstance3D" parent="."]
+position = Vector3(-0.94, 0.405, -1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="RearLeftHub" type="MeshInstance3D" parent="."]
+position = Vector3(-1.11, 0.405, -1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="RearLeftLamp" type="MeshInstance3D" parent="."]
+position = Vector3(-0.73, 0.92, -2.41)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_9")
+
+[node name="RearRightScreen" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, 1.91, -2.36)
+mesh = SubResource("BoxMesh_6")
+
+[node name="RearRightTyre" type="MeshInstance3D" parent="."]
+position = Vector3(0.94, 0.405, -1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="RearRightHub" type="MeshInstance3D" parent="."]
+position = Vector3(1.11, 0.405, -1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="RearRightLamp" type="MeshInstance3D" parent="."]
+position = Vector3(0.73, 0.92, -2.41)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_9")
+
+[node name="RearWindow0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.01, 1.91, -1.5)
+mesh = SubResource("BoxMesh_10")
+
+[node name="RearWindow1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.01, 1.91, 0)
+mesh = SubResource("BoxMesh_10")
+
+[node name="RearWindow2" type="MeshInstance3D" parent="."]
+position = Vector3(-1.01, 1.91, 1.5)
+mesh = SubResource("BoxMesh_10")
+
+[node name="FrontBumper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.51, 2.43)
+mesh = SubResource("BoxMesh_5")
+
+[node name="FrontLeftScreen" type="MeshInstance3D" parent="."]
+position = Vector3(-0.46, 1.91, 2.36)
+mesh = SubResource("BoxMesh_6")
+
+[node name="FrontLeftTyre" type="MeshInstance3D" parent="."]
+position = Vector3(-0.94, 0.405, 1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="FrontLeftHub" type="MeshInstance3D" parent="."]
+position = Vector3(-1.11, 0.405, 1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="FrontLeftLamp" type="MeshInstance3D" parent="."]
+position = Vector3(-0.73, 0.92, 2.41)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_11")
+
+[node name="FrontRightScreen" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, 1.91, 2.36)
+mesh = SubResource("BoxMesh_6")
+
+[node name="FrontRightTyre" type="MeshInstance3D" parent="."]
+position = Vector3(0.94, 0.405, 1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="FrontRightHub" type="MeshInstance3D" parent="."]
+position = Vector3(1.11, 0.405, 1.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="FrontRightLamp" type="MeshInstance3D" parent="."]
+position = Vector3(0.73, 0.92, 2.41)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_11")
+
+[node name="FrontWindow0" type="MeshInstance3D" parent="."]
+position = Vector3(1.01, 1.91, -1.5)
+mesh = SubResource("BoxMesh_10")
+
+[node name="FrontWindow1" type="MeshInstance3D" parent="."]
+position = Vector3(1.01, 1.91, 0)
+mesh = SubResource("BoxMesh_10")
+
+[node name="FrontWindow2" type="MeshInstance3D" parent="."]
+position = Vector3(1.01, 1.91, 1.5)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.78, 2.42)
+mesh = SubResource("BoxMesh_12")

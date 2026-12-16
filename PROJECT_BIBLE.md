@@ -1,0 +1,197 @@
+# Dave: Last Human — Project Bible
+
+**Status:** Living design document · Pre-production  
+**Target:** Commercial PC game on Steam · Single-player · First-person  
+**Technology:** Godot 4.x / strictly typed GDScript / Blender  
+**Ownership:** Simon — project owner; ChatGPT — creative direction and narrative; Codex — implementation.
+
+This document is the source of truth for design intent and technical defaults. Proposed features are not implemented features. Decisions marked TBD require approval before becoming dependencies. Codex should read this document before implementing features, inspect existing code, and flag conflicts rather than silently changing the vision.
+
+## 1. Game Overview, Tone & Visual Direction
+
+### Premise
+Dave wakes in his cluttered retro campervan to discover that everyone in a sleepy British countryside village has vanished overnight. There are no zombies, enemies or battles. There is, however, an unreasonable amount of maintenance to be done.
+
+Explore a scenic, overgrown valley inspired by Somerset, repair its eccentric landmarks, make the campervan increasingly comfortable, and gradually discover what happened to the villagers.
+
+### Design pillars
+
+- **Make things better:** visible, lasting transformations are the central reward.
+- **Small pleasures:** tea, familiar tools, satisfying clicks, warm lighting and gentle discoveries.
+- **Curiosity without fear:** the disappearance invites investigation, not horror or urgency.
+- **British absurdity:** mundane bureaucracy and village eccentricity treated with complete seriousness.
+- **A home worth returning to:** the campervan becomes a physical record of Dave’s adventure.
+
+### Tone and narrative rules
+
+Warm, nostalgic, low-stress and deadpan. Creative references: *Wallace & Gromit* and *Untitled Goose Game*; use original characters, designs, dialogue, music and assets. Dave is practical, mildly inconvenienced and quietly kind. He does not constantly deliver punchlines. Let props, signs, notes and animal behaviour do much of the comedic work.
+
+Example original flavour: a notice on a broken fountain reads “Temporarily out of order since 1987.” Dave observes, “Well. No sense rushing it.”
+
+The cause of the disappearance, Dave’s backstory, ending and major quest arcs are **TBD**. Early clues should establish questions without committing to an explanation. No forced horror, gore, combat, lethal hazards, hunger punishment or mandatory timed challenges.
+
+### Art and audio direction
+
+- Chunky clay / stop-motion miniature aesthetic: bevelled silhouettes, slightly wonky proportions, broad shapes and matte tactile materials.
+- Rural British visual language: stone walls, hedgerows, weathered signage, village greens, sheds and modest shops.
+- Warm golden-hour lighting, restrained palette, soft distance fog and readable silhouettes. Preserve visibility and accessibility over atmospheric effects.
+- Use subtle material variation and handcrafted details rather than photorealistic noise. Avoid actual low-frame-rate camera motion; optional stepped prop animation may suggest stop motion.
+- Audio prioritises birdsong, wind, kettle whistles, mechanical clicks, cloth rustles and gentle musical accents. Silence and ambience can support mystery without horror stingers.
+- Keep the HUD sparse, with contextual prompts and clear feedback. Provide adjustable mouse sensitivity, FOV, volume and motion effects; do not rely on colour alone.
+
+## 2. Core Gameplay Loop & Systems
+
+**Home base → Explore → Inspect → Repair → Receive physical reward / clue → Return home or explore further.**
+
+### Player and interaction
+
+First-person walking, looking, jumping and contextual interaction. The central interaction ray detects usable objects within a configurable reach. Prompts describe the actual available action. Prefer deliberate input over precision demands, rapid clicking or complex physics manipulation. Mouse and keyboard are the initial baseline; controller support is a later commercial-release requirement.
+
+### Tools
+
+| Item | Intended role |
+| --- | --- |
+| Trusty wrench | Tighten bolts, adjust mechanisms, reconnect parts |
+| Duct tape | Patch small leaks and secure loose components |
+| Feather duster | Clear dust, cobwebs and grime |
+| Digestive biscuits | Restore comfort; occasional authored wildlife interaction |
+
+Tools are reusable by default; no durability or resource grind in the slice. Biscuits and tea are comfort items, not universal repair keys. Tool selection should be quick and contextual. Real-world simulation is not the goal: authored interactions should feel physical and satisfying.
+
+### Repairs
+
+Each landmark has a stable ID, inspectable condition, ordered or explicitly gated steps, and a completed visual state. A step declares its required tool/action and feedback. Wrong tools receive a harmless hint, never a penalty. Completion is idempotent: rewards and world changes happen once. Repairs persist across save/load.
+
+Suggested state flow: `UNINSPECTED → READY → IN_PROGRESS → COMPLETE`. Steps can swap meshes, animate components, play audio or reveal clues. Keep individual steps small and readable; use authored sockets and animations before attempting freeform physics.
+
+### Campervan and progression
+
+The van is Dave’s home, workbench and trophy shelf. Upgrades appear physically in the interior and can be interacted with: vintage radio, copper kettle, fairy lights, souvenirs. Landmark completion may unlock van upgrades, new paths, clues or playful perks such as a hi-vis duck companion and jam-tart super-jump. No XP grind or combat skill tree.
+
+The initial van is stationary; whether driving, relocation or multiple parking spots are supported is TBD. Do not implement vehicle physics in Milestone 1. Wildlife companionship is fictional and whimsical, not a real-world animal-care simulation.
+
+### Comfort & Tea
+
+Comfort is a non-lethal, optional wellbeing meter. Tea, biscuits and deckchair relaxation restore it. Low comfort may invite a rest through gentle feedback; it must never cause death, block essential repairs, remove progress or create a compulsory maintenance loop. Prototype with a bounded value (0–100), with decay disabled until pacing is playtested. The van kettle is available in basic form from the start; a whistling copper kettle can be a later upgrade.
+
+### Quests, mystery and persistence
+
+Repairs provide local objectives and can reveal narrative clues. Track stable IDs for completed steps, quests, discovered clues, unlocked upgrades and perks. Use data-driven definitions for authored content and separate mutable runtime/save state. Save locally under `user://`; version the schema and validate loaded data. Do not serialize scene node references. Save after major completions and on explicit request; use safe temporary-file replacement where practical. Steam Cloud and achievements are later integration tasks.
+
+## 3. Technical Conventions for Codex
+
+### Engine and code
+
+- Use Godot 4.x APIs only. Pin the exact engine version in the README once selected; do not upgrade without approval. GDScript only unless an exception is approved.
+- Strictly type variables, parameters, return types, signals and collection elements wherever the pinned engine supports it. Avoid implicit `Variant` inference from dynamic APIs; validate and cast at boundaries. Use `-> void` for procedures.
+- Follow GDScript conventions: `snake_case` for variables, functions, signals and files; `PascalCase` for classes and node names; `UPPER_SNAKE_CASE` for constants and enum members. Use tabs for indentation.
+- Use `@export` for tunable designer values and typed `@onready` references. Prefer explicit types for public APIs. Avoid magic numbers and unnecessary inheritance.
+- Use `CharacterBody3D` and `_physics_process(delta)` for movement; `InputMap` actions rather than hard-coded keys. Capture/release mouse appropriately when entering menus.
+- Use reusable scenes and composition. Scene-local components own interaction and presentation; signals communicate outcomes. Avoid giant manager scripts, fragile absolute node paths and unnecessary per-frame polling.
+- Use custom `Resource` definitions (`ToolDefinition`, `RepairDefinition`, `RepairStepDefinition`, `UpgradeDefinition`) for shared authored data. Treat these as immutable at runtime; store player progress separately.
+- Keep autoloads minimal: proposed `GameState` for cross-scene progress and `SaveManager` for persistence. Add them only as needed. Player movement, repair presentation and local wildlife behaviour belong in scenes, not globals.
+- UI observes gameplay state through signals; it does not directly award rewards or mutate repair state.
+
+### Proposed scene contracts
+
+`Player` (`CharacterBody3D`) contains camera pivot, `Camera3D`, interaction `RayCast3D` and tool controller. `Interactable` is a reusable typed component with a prompt and interaction contract; repair-specific behaviour composes it. `Repairable` validates actions, advances steps and signals progress/completion. `GameState` records completion and unlocks once. `SaveManager` writes/loads state. Exact signatures should be defined during implementation, not duplicated speculatively.
+
+Reserve collision layers for world geometry, player, interactables and optional dynamic props; name them in project settings and document masks. Keep interaction ray queries separate from movement collision as appropriate.
+
+### Blender → Godot asset pipeline
+
+- Metric units, unit scale 1.0; **1 Blender unit = 1 metre in Godot**. Author to real-world scale with stylised proportions. Validate against a 1 m reference cube and player proxy (proposed eye height 1.65 m).
+- Apply rotation and scale before export where appropriate; preserve intentional pivots (hinges, wheels, handles). Blender is Z-up; glTF export handles coordinate conversion to Godot’s Y-up. Check forward direction in-engine; do not add compensating rotations blindly.
+- Export runtime models as glTF 2.0 binary `.glb`, with required textures/materials and animation clips. Keep editable `.blend` sources outside the Godot import tree (or in a directory containing `.gdignore`). Do not rely on live Blender imports for builds.
+- Use simple PBR materials, sensible texture sizes, low unnecessary geometry density and reusable props. Bake procedural textures if required; Blender shader graphs do not automatically translate to Godot.
+- Keep imported files replaceable. Wrap imported models in authored `.tscn` scenes for scripts, collision, interaction points and overrides; never edit generated import internals. Use simple collision shapes for moving objects, static mesh collision only where appropriate.
+- Verify scale, pivots, normals, materials, animation and collision after every new asset type. Maintain source/licence attribution for third-party assets.
+
+### Workflow and quality gates
+
+Read relevant files before changing code. Implement one coherent feature at a time; avoid speculative refactors and dependencies. Update the bible when an approved architectural decision changes. Use Git, commit project settings and Godot UID/import sidecar files where generated and intended for version control; ignore `.godot/`, local exports, caches and secrets. Never commit Steam credentials or signing keys.
+
+Run a Godot headless import/check and an interactive smoke test when available. Example from project root (adjust executable name): `godot --headless --path . --editor --import`. This is not a substitute for gameplay testing. Report changed files, verification results and any untested behaviour; never claim a test passed if it was not run.
+
+## 4. Clean Godot Project Folder Structure
+
+Proposed structure; create folders as needed, not as empty architecture for its own sake. Paths below are relative to the Godot project root unless otherwise noted.
+
+```text
+project.godot
+PROJECT_BIBLE.md
+README.md
+AGENTS.md                     # Optional Codex entry point; references this bible
+assets/
+  models/
+    environment/
+    props/
+    tools/
+    campervan/
+    wildlife/
+  materials/
+  textures/
+  audio/
+    ambience/
+    sfx/
+    music/
+  fonts/
+scenes/
+  main/                       # Main scene and boot flow
+  player/
+  world/
+    village/
+    landmarks/
+  campervan/
+  interactables/
+  wildlife/
+  ui/
+scripts/
+  core/                       # Cross-feature contracts/helpers
+  autoload/                   # GameState, SaveManager
+  components/                 # Reusable interaction/repair components
+  resources/                  # Typed Resource class definitions
+data/                        # Authored .tres definitions (no runtime saves)
+  tools/
+  repairs/
+  upgrades/
+  quests/
+  dialogue/
+tests/                       # Test scenes/scripts, fixtures
+docs/                        # ADRs, narrative notes, asset licences
+source_art/                  # Optional .blend files; include .gdignore
+```
+
+Feature-specific scripts live beside their scenes; only shared code goes in `scripts/`. Use lowercase filenames and descriptive IDs such as `village_pump`, `tighten_handle`, `van_radio`. Avoid renaming stable IDs after shipping without a migration. Runtime saves belong in `user://`, not `res://`. Keep `AGENTS.md` concise and explicitly instruct Codex to read `PROJECT_BIBLE.md` before project work.
+
+## 5. Milestone 1 — Greybox Vertical Slice
+
+**Goal:** A playable 5–10 minute experience that proves the complete repair-and-return loop before investing in full art, story or world size. Proposed landmark: a broken village water pump. This is a prototype choice, not locked narrative canon.
+
+### Build order and checklist
+
+- [ ] Create Godot project, pin engine version, initialise Git and document run instructions.
+- [ ] Greybox a campervan interior, short countryside lane and village green with one landmark; make a continuous walkable route.
+- [ ] Implement first-person controller, collision, jump, camera sensitivity, mouse capture and pause menu.
+- [ ] Implement contextual interaction ray, readable prompts and inspect action.
+- [ ] Implement tool selection, wrench and feather duster; use placeholder models and feedback.
+- [ ] Create water pump repair: inspect, dust grime, tighten loose handle, test pump; show an obvious before/after transformation.
+- [ ] Provide harmless wrong-tool feedback; prevent step skipping and duplicate completion rewards.
+- [ ] Unlock a vintage radio in the van on completion; make it physically appear and playable with placeholder audio.
+- [ ] Add one environmental clue and one dry Dave observation; avoid confirming the mystery’s cause.
+- [ ] Implement basic comfort display, tea brewing and restoration; verify low comfort never prevents progress.
+- [ ] Implement local save/load for repair step, radio unlock, clue and comfort; test partial and completed repairs.
+- [ ] Add placeholder ambience, repair sounds and one Blender-exported `.glb` prop to verify the asset pipeline.
+- [ ] Test fresh start, pause/resume, invalid interactions, repeated completion and reload; export a desktop build and play it outside the editor.
+
+### Definition of done
+
+A new player can leave the van, discover the pump, understand and complete the repair without developer help, return to find the unlocked radio, brew tea and reload with progress intact. The transformation is visible, interaction feedback feels satisfying, and there are no blocking errors, duplicate rewards or lethal failure states. Record playtest observations, frame rate and test hardware; assess performance targets after target hardware is agreed.
+
+### Explicitly out of scope for Milestone 1
+
+Full village, drivable van, open-world streaming, multiplayer, combat, elaborate physics crafting, full voice acting, duck AI, super-jump perks, day/night simulation, final art, Steamworks integration and definitive mystery resolution. These are either later candidates or contrary to the core design; do not add them to the slice without approval.
+
+---
+
+**Creative north star:** The player should finish a session feeling that a small corner of the world is a little better than when they arrived — and that Dave has earned his tea.
