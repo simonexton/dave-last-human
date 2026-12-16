@@ -615,7 +615,7 @@ max_distance = 16.0
 
 [node name="Squeak" type="AudioStreamPlayer3D" parent="Audio"]
 position = Vector3(0.25, 1.55, 0)
-volume_db = -19
+volume_db = -15
 unit_size = 2.0
 max_distance = 16.0
 
@@ -627,13 +627,13 @@ max_distance = 16.0
 
 [node name="Flow" type="AudioStreamPlayer3D" parent="Audio"]
 position = Vector3(0, 1.025, 0.66)
-volume_db = -10
+volume_db = -8
 unit_size = 2.0
 max_distance = 16.0
 
 [node name="Splash" type="AudioStreamPlayer3D" parent="Audio"]
 position = Vector3(0, 0.49, 0.66)
-volume_db = -14
+volume_db = -9
 unit_size = 2.0
 max_distance = 16.0
 

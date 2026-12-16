@@ -34,7 +34,7 @@ func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
 		var sample: float = 0.0
 		match player.name:
 			&"Handle":
-				sample = (sin(TAU * 124.0 * t) + low) * exp(-8.0 * p)
+				sample = (sin(TAU * 124.0 * t) + low) * exp(-5.5 * p)
 			&"Squeak":
 				phase += TAU * (470.0 + 155.0 * sin(PI * p) + noise * 46.0) / RATE
 				sample = (sin(phase) + 0.28 * sin(phase * 2.0)) * sin(p * PI) * (0.58 + low)
@@ -43,7 +43,7 @@ func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
 			&"Flow":
 				sample = (low + noise * 0.09) * (0.8 + 0.12 * sin(37.0 * t))
 			&"Splash":
-				sample = (noise - low) * exp(-5.0 * p)
+				sample = (noise - low) * exp(-4.0 * p)
 			&"Drip":
 				sample = sin(TAU * t * (430.0 + 690.0 * p)) * exp(-5.5 * p)
 		var fade: float = minf(1.0, minf(t, seconds - t) * 250.0)
