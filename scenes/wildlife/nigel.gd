@@ -3,6 +3,10 @@ extends Area3D
 
 signal arrived
 
+var observer: Node3D
+
+## Set to 1.0 to restore the original size and drinking stance.
+@export_range(0.8, 1.0, 0.01) var visual_scale: float = 0.8
 @export_range(0.4, 1.8, 0.05) var speed: float = 1.14
 @export_range(1.0, 9.0, 0.1) var turn_speed: float = 4.2
 @export_range(0.0, 3.0, 0.1) var curious_pause: float = 0.85
@@ -23,6 +27,11 @@ var _quiet: float = 12.0
 
 
 func _ready() -> void:
+	model.configure_size(visual_scale)
+	$Audio.scale = model.scale
+	$BodyTarget.position *= visual_scale
+	$BodyTarget.scale = model.scale
+	head_target.scale = model.scale
 	model.sip.connect(_sip)
 
 
@@ -50,22 +59,29 @@ func _physics_process(delta: float) -> void:
 	elif _idle:
 		_relax(delta)
 	model.pose(delta, walking)
-	head_target.position = model.head.position
+	head_target.position = model.position + model.head.position * visual_scale
 
 
 func _walk(delta: float) -> bool:
 	model.aim = Vector3.ZERO
 	var goal: Marker3D = _route[_index]
-	var offset: Vector3 = goal.global_position - global_position
+	var destination: Vector3 = goal.global_position
+	if _index == _route.size() - 1:
+		# Close the gap left by the smaller chest along the last approach.
+		var forward: Vector3 = destination - _route[_index - 1].global_position
+		forward.y = 0.0
+		destination += forward.normalized() * 0.35 * (1.0 - visual_scale)
+		model.approach_rim(global_position.distance_to(destination))
+	var offset: Vector3 = destination - global_position
 	var yaw: float = atan2(-offset.x, -offset.z)
 	rotation.y = rotate_toward(rotation.y, yaw, turn_speed * delta)
 	var alignment: float = maxf(0.0, cos(yaw - rotation.y))
 	var distance: float = minf(offset.length(), speed * delta * alignment)
 	global_position += offset.normalized() * distance
-	if model.stride(distance):
+	if model.stride(distance / visual_scale):
 		step.pitch_scale = randf_range(0.9, 1.15)
 		step.play()
-	if global_position.is_equal_approx(goal.global_position):
+	if global_position.is_equal_approx(destination):
 		_index += 1
 		if _index == _route.size():
 			arrived.emit()
@@ -75,8 +91,8 @@ func _walk(delta: float) -> bool:
 	return distance > 0.0
 
 
-func watch(camera: Camera3D) -> void:
-	var local: Vector3 = to_local(camera.global_position) - model.head.position
+func watch(target: Node3D) -> void:
+	var local: Vector3 = model.to_local(target.global_position) - model.head.position
 	model.aim = Vector3(clampf(local.angle_to(Vector3.DOWN) - PI / 2.0, 0, 0.55),
 			clampf(atan2(-local.x, -local.z), -1.55, 1.55), 0.19)
 
@@ -101,8 +117,8 @@ func _relax(delta: float) -> void:
 	_wait = idle_interval * randf_range(0.7, 1.35)
 	if _next_drink:
 		model.drink()
-	elif randf() < 0.5:
-		watch(get_viewport().get_camera_3d())
+	elif observer and randf() < 0.5:
+		watch(observer)
 	else:
 		model.aim = Vector3(0.08, randf_range(-1.2, 1.2), randf_range(-0.23, 0.23))
 	if not _next_drink and _quiet <= 0.0:

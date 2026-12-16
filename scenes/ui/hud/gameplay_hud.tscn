@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/inspection_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scenes/player/repair_indicator.gd" id="progress"]
+[ext_resource type="Script" path="res://scenes/ui/hud/controls_hint.gd" id="hint"]
+[ext_resource type="Script" path="res://scenes/ui/hud/hud_audio.gd" id="audio"]
+[ext_resource type="Theme" path="res://assets/ui/themes/dave_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/feedback/check.svg" id="check"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("hud")
+
+[node name="Layout" type="Control" parent="."]
+mouse_behavior_recursive = 1
+theme = ExtResource("theme")
+
+[node name="Hints" type="Control" parent="Layout"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("hint")
+
+[node name="Guide" type="PanelContainer" parent="Layout/Hints"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"Plaque"
+
+[node name="Strip" type="HBoxContainer" parent="Layout/Hints/Guide"]
+theme_override_constants/separation = 24
+
+[node name="Help" type="PanelContainer" parent="Layout/Hints"]
+visible = false
+offset_left = 26.0
+offset_top = 26.0
+theme_type_variation = &"Plaque"
+
+[node name="List" type="VBoxContainer" parent="Layout/Hints/Help"]
+
+[node name="Exit" type="PanelContainer" parent="Layout/Hints"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.0
+offset_right = -26.0
+offset_top = 26.0
+grow_horizontal = 0
+theme_type_variation = &"Plaque"
+
+[node name="Row" type="HBoxContainer" parent="Layout/Hints/Exit"]
+
+[node name="Bar" type="HBoxContainer" parent="Layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="ToolName" type="Label" parent="Layout"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+theme_type_variation = &"Toast"
+
+[node name="Subtitle" type="Label" parent="Layout"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"Speech"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Crosshair" type="Control" parent="Layout"]
+script = ExtResource("progress")
+
+[node name="Prompt" type="PanelContainer" parent="Layout"]
+modulate = Color(1, 1, 1, 0)
+theme_type_variation = &"Plaque"
+
+[node name="Row" type="HBoxContainer" parent="Layout/Prompt"]
+
+[node name="Key" type="Label" parent="Layout/Prompt/Row"]
+theme_type_variation = &"Keycap"
+
+[node name="Action" type="Label" parent="Layout/Prompt/Row"]
+size_flags_vertical = 4
+
+[node name="Notice" type="PanelContainer" parent="Layout"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_top = 44.0
+theme_type_variation = &"Plaque"
+
+[node name="Row" type="HBoxContainer" parent="Layout/Notice"]
+
+[node name="Check" type="TextureRect" parent="Layout/Notice/Row"]
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(30, 30)
+
+[node name="Text" type="Label" parent="Layout/Notice/Row"]
+theme_override_font_sizes/font_size = 21
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]
+volume_db = -18.0
+script = ExtResource("audio")
+
+[connection signal="toggled" from="Layout/Hints" to="Audio" method="confirmed"]

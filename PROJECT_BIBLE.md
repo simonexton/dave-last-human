@@ -1,7 +1,7 @@
 # Dave: Last Human — Project Bible
 
 **Status:** Living design document · Pre-production  
-**Target:** Commercial PC game on Steam · Single-player · First-person  
+**Target:** Commercial PC game on Steam · Single-player · Third-person exploration and first-person repairs\
 **Technology:** Godot 4.x / strictly typed GDScript / Blender  
 **Ownership:** Simon — project owner; ChatGPT — creative direction and narrative; Codex — implementation.
 
@@ -45,7 +45,30 @@ The cause of the disappearance, Dave’s backstory, ending and major quest arcs 
 
 ### Player and interaction
 
-First-person walking, looking, jumping and contextual interaction. The central interaction ray detects usable objects within a configurable reach. Prompts describe the actual available action. Prefer deliberate input over precision demands, rapid clicking or complex physics manipulation. Mouse and keyboard are the initial baseline; controller support is a later commercial-release requirement.
+Explore in third person with Dave visible slightly left of centre. Walking and sprinting are camera-relative. Dave turns towards his movement direction, and the player can orbit freely while stationary. Ordinary inspections, operating restored landmarks and observing environmental changes or wildlife stay in third person.
+
+The camera identifies potential targets. Dave must have a clear line of sight and be within the configured interaction reach. Show a subtle indicator and action prompt by the target when available. Reserve the permanent crosshair for first person.
+
+After inspection, the player explicitly enters first person for tactile repairs. Completing a repair, pressing Escape or walking beyond reach plus a small tolerance automatically restores exploration. Preserve confirmed progress and the equipped tool. Looking away alone never exits repair mode. **V** toggles exploration perspectives for development and testing. Testers who select first-person exploration stay in that view after repairs.
+
+Prefer deliberate input over precision demands, rapid clicking or complex physics manipulation. Mouse and keyboard are the initial baseline; controller support is a later commercial-release requirement.
+
+### Gameplay interface
+
+Use the shared Godot theme at `res://assets/ui/themes/dave_theme.tres`. Rounded petrol plaques, cream keycaps, brown edges and soft shadows should feel like small handmade objects. Mustard highlights accompany changes in shape or position. Keep the world visible and reserve the lower centre for tools and dialogue. Subtitles take priority over tool names and introductory hints.
+
+The gameplay HUD observes tool, targeting and repair signals. Each tool definition supplies its own illustration. Keep typography in the theme (currently Godot’s built-in face), gameplay bindings in InputMap, and scale and reduced motion on the HUD. Interface taps use replaceable audio streams.
+
+| Default input | Action |
+| --- | --- |
+| WASD / mouse | Move / look |
+| Shift / Space | Sprint / jump |
+| E | Inspect, enter repairs or operate |
+| 1–4 | Select spanner, duster, tape or biscuit. Press the selected number again to put it away. |
+| Wheel / Q | Cycle tools / put away |
+| Left click | Use tool. Hold to clean or click once per bolt turn. |
+| Escape | Exit repair and keep confirmed progress |
+| H (`toggle_controls`) | Toggle the controls reference without pausing |
 
 ### Tools
 
@@ -100,6 +123,7 @@ Reserve collision layers for world geometry, player, interactables and optional 
 
 ### Blender → Godot asset pipeline
 
+- Dave’s visible character is a replaceable presentation scene. A future rigged Blender GLB will replace the primitive model and procedural poses. Preserve the ground origin, motion inputs and hand sockets so camera control, movement, targeting and repair progress remain independent of the rig.
 - Metric units, unit scale 1.0; **1 Blender unit = 1 metre in Godot**. Author to real-world scale with stylised proportions. Validate against a 1 m reference cube and player proxy (proposed eye height 1.65 m).
 - Apply rotation and scale before export where appropriate; preserve intentional pivots (hinges, wheels, handles). Blender is Z-up; glTF export handles coordinate conversion to Godot’s Y-up. Check forward direction in-engine; do not add compensating rotations blindly.
 - Export runtime models as glTF 2.0 binary `.glb`, with required textures/materials and animation clips. Keep editable `.blend` sources outside the Godot import tree (or in a directory containing `.gdignore`). Do not rely on live Blender imports for builds.
@@ -172,7 +196,7 @@ Feature-specific scripts live beside their scenes; only shared code goes in `scr
 
 - [ ] Create Godot project, pin engine version, initialise Git and document run instructions.
 - [ ] Greybox a campervan interior, short countryside lane and village green with one landmark; make a continuous walkable route.
-- [ ] Implement first-person controller, collision, jump, camera sensitivity, mouse capture and pause menu.
+- [ ] Implement third-person exploration and first-person repair controls, collision, jump, camera sensitivity, mouse capture and pause menu.
 - [ ] Implement contextual interaction ray, readable prompts and inspect action.
 - [ ] Implement tool selection, wrench and feather duster; use placeholder models and feedback.
 - [ ] Create water pump repair: inspect, dust grime, tighten loose handle, test pump; show an obvious before/after transformation.

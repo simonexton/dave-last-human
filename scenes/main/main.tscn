@@ -52,9 +52,10 @@ rotation = Vector3(0, 0, 0)
 position = Vector3(0, 0.02, 32)
 rotation = Vector3(0, 0, 0)
 
-[node name="DuckEncounter" type="Node3D" parent="." node_paths=PackedStringArray("hud")]
+[node name="DuckEncounter" type="Node3D" parent="." node_paths=PackedStringArray("hud", "observer")]
 script = ExtResource("encounter")
 hud = NodePath("../Player/Hud")
+observer = NodePath("../Player/Listener")
 
 [node name="Route" type="Node3D" parent="DuckEncounter"]
 

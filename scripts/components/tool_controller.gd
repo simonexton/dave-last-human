@@ -31,6 +31,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"previous_tool"):
 		_cycle(-1)
 	elif event.is_action_pressed(&"use_tool"):
+		if ray.suspended:
+			return
 		if equipped:
 			use_pressed.emit(ray.current_target())
 		if equipped and presentation.try_use():

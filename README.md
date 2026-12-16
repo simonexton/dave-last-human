@@ -1,10 +1,10 @@
 # dave-last-human
 
-## Milestone 1, Phase 1.5b
+## Milestone 1, Phase 1.5d — Camera and interaction refinement
 
 Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`) and press **F5**. The main scene is `scenes/main/main.tscn`. No plugins are required.
 
-Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Inspect the pump with **E**, equip the feather duster with **2** and hold left click to clean it. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish.
+Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Inspect the pump with **E**. In third person, press **E** again at the repair prompt to enter first person. Equip the feather duster with **2** and hold left click to clean it. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
 
 | Control | Action |
 | --- | --- |
@@ -12,12 +12,21 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | Mouse | Look |
 | Shift (hold) | Sprint |
 | Space | Jump |
-| E | Inspect the object under the crosshair or operate the repaired pump with any tool equipped or empty hands |
-| Escape | Release the pointer while the world keeps running |
+| V | Development toggle for testing either exploration view while idle |
+| E | Inspect, enter repair mode or operate the repaired pump with any tool equipped or empty hands |
+| Escape | Leave third-person exploration’s repair mode with progress intact, otherwise release the pointer |
 | 1 / 2 / 3 / 4 | Toggle adjustable spanner, feather duster, duct tape or digestive biscuit |
 | Mouse wheel up / down | Previous / next tool |
 | Q | Unequip |
 | Left click | Use the held tool, or recapture a released pointer without using it |
+
+### Camera and repair settings
+
+Explore and inspect in third person. A marker and prompt appear beside a reachable target. Tactile repairs use first person. Look away to pause cleaning, or walk more than 3 metres from the selected surface to leave repair mode. Dave keeps his tool and confirmed progress. The exit distance combines InteractionRay's reach and Perspective's exit tolerance.
+
+CameraPivot controls orbit distance, pitch, sensitivity, shoulder offset, entry and exit times and obstruction recovery. The camera probes World and Camera Obstacles (layer 5). Dave fades only as the camera approaches his body. His listener stays at eye height. First-person exploration selected with V retains direct repairs and the central crosshair.
+
+The animated primitive model lives under characters/dave. The earlier standalone GLB remains a visual reference. Each tool resource has third-person hand offsets independent of the first-person presentation.
 
 ### Operating the pump
 
@@ -28,6 +37,8 @@ The pump's Interactable exposes stroke angle, duration and Dave's observation. I
 ### First wildlife encounter
 
 After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and press **E** to inspect him.
+
+Nigel's Visual Scale defaults to 0.8. Set it to 1.0 in his scene to restore his original size and drinking stance.
 
 Edit the timing and route markers under DuckEncounter in Main. Keep the last approach aligned with the trough's short side. The duck's Audio players expose individual volumes and optional replacement streams.
 

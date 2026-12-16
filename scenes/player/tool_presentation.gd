@@ -19,12 +19,14 @@ var focused_use: bool = false
 var _tool: ToolDefinition
 var _model: Node3D
 var _animation: Tween
+var _using: bool = false
 var _time: float = 0.0
 var _stride: float = 0.0
 var _amplitude: float = 0.0
 
 
 func show_tool(tool: ToolDefinition) -> void:
+	_using = false
 	focused_use = false
 	if _animation:
 		_animation.kill()
@@ -53,15 +55,33 @@ func _replace(tool: ToolDefinition) -> void:
 		_pose(0.0)
 
 
+func busy() -> bool:
+	return _animation != null and _animation.is_running()
+
+
 func try_use() -> bool:
 	if not _model or _animation.is_running():
 		return false
+	_using = true
 	_animation = create_tween()
 	_animation.tween_method(_pose, 0.0, 0.5, _tool.use_duration * 0.5)
 	_animation.tween_callback(contact.emit)
 	_animation.tween_method(_pose, 0.5, 1.0, _tool.use_duration * 0.5)
-	_animation.tween_callback(func() -> void: focused_use = false)
+	_animation.tween_callback(_finish_use)
 	return true
+
+
+func cancel_use() -> void:
+	# A tool switch uses the same tween slot and must be allowed to finish.
+	if _using:
+		_animation.kill()
+		_finish_use()
+		_pose(0.0)
+
+
+func _finish_use() -> void:
+	_using = false
+	focused_use = false
 
 
 func _pose(progress: float) -> void:

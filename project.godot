@@ -26,6 +26,14 @@ common/auto_focus_strategy=1
 
 [input]
 
+toggle_controls={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":72)]
+}
+toggle_perspective={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":86)]
+}
 tool_slot_1={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,
@@ -398,6 +406,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Interactables"
 3d_physics/layer_4="Dynamic Props"
+3d_physics/layer_5="Camera Obstacles"
 
 [physics]
 

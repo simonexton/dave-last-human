@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="def"]
 [ext_resource type="PackedScene" path="res://scenes/tools/feather_duster.tscn" id="model"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/icons/tools/feather_duster.svg" id="icon"]
+
 [resource]
 script = ExtResource("def")
+inventory_icon = ExtResource("icon")
 id = &"feather_duster"
 display_name = "Feather Duster"
 description = "A wooden handle with a generous tuft of feathers."
@@ -14,3 +17,6 @@ rotation_offset = Vector3(-12, -8, 20)
 scale = Vector3(0.87, 0.87, 0.87)
 motion = 1
 use_duration = 0.83
+hand_position = Vector3(0, 0.04, -0.1)
+hand_rotation_degrees = Vector3(-54, 0, 0)
+hand_scale = Vector3(0.78, 0.78, 0.78)

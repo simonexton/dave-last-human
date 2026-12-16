@@ -1,0 +1,1270 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/dave/dave_motion.gd" id="motion"]
+
+[ext_resource type="Shader" path="res://scenes/characters/dave/clay.gdshader" id="clay"]
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.902, 0.682, 0.514, 1)
+
+[sub_resource type="ShaderMaterial" id="Blush"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.835, 0.549, 0.400, 1)
+
+[sub_resource type="ShaderMaterial" id="Freckle"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.639, 0.345, 0.204, 1)
+
+[sub_resource type="ShaderMaterial" id="Eye"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.973, 0.894, 0.745, 1)
+
+[sub_resource type="ShaderMaterial" id="Ink"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.192, 0.118, 0.086, 1)
+
+[sub_resource type="ShaderMaterial" id="Hair"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.537, 0.314, 0.180, 1)
+
+[sub_resource type="ShaderMaterial" id="Shadow"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.369, 0.208, 0.122, 1)
+
+[sub_resource type="ShaderMaterial" id="Honey"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.671, 0.439, 0.259, 1)
+
+[sub_resource type="ShaderMaterial" id="Beard"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.604, 0.329, 0.169, 1)
+
+[sub_resource type="ShaderMaterial" id="Hood"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.471, 0.506, 0.400, 1)
+
+[sub_resource type="ShaderMaterial" id="Rib"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.384, 0.420, 0.325, 1)
+
+[sub_resource type="ShaderMaterial" id="Hem"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.537, 0.569, 0.447, 1)
+
+[sub_resource type="ShaderMaterial" id="Lace"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.945, 0.851, 0.702, 1)
+
+[sub_resource type="ShaderMaterial" id="Sun"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.894, 0.678, 0.224, 1)
+
+[sub_resource type="ShaderMaterial" id="Stripe"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.749, 0.384, 0.224, 1)
+
+[sub_resource type="ShaderMaterial" id="Pants"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.459, 0.314, 0.204, 1)
+
+[sub_resource type="ShaderMaterial" id="Cuff"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.643, 0.482, 0.333, 1)
+
+[sub_resource type="ShaderMaterial" id="Patch"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.737, 0.529, 0.231, 1)
+
+[sub_resource type="ShaderMaterial" id="Sock"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.725, 0.361, 0.176, 1)
+
+[sub_resource type="ShaderMaterial" id="Shoe"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.710, 0.596, 0.463, 1)
+
+[sub_resource type="ShaderMaterial" id="Sole"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.851, 0.788, 0.659, 1)
+
+[sub_resource type="ShaderMaterial" id="Plum"]
+shader = ExtResource("clay")
+shader_parameter/tint = Color(0.471, 0.251, 0.392, 1)
+
+[sub_resource type="SphereMesh" id="Clay"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 9
+
+[sub_resource type="CylinderMesh" id="Band"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 2.0
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="Panel"]
+size = Vector3(2, 2, 2)
+
+[node name="Dave" type="Node3D"]
+script = ExtResource("motion")
+
+[node name="Visual" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0, 0)
+
+[node name="Hips" type="Node3D" parent="Visual"]
+unique_name_in_owner = true
+position = Vector3(0, 0.866, 0)
+
+[node name="Torso" type="Node3D" parent="Visual/Hips"]
+unique_name_in_owner = true
+position = Vector3(0, 0.027, 0)
+
+[node name="Seat" type="MeshInstance3D" parent="Visual/Hips"]
+position = Vector3(0, -0.016, 0)
+scale = Vector3(0.143, 0.086, 0.097)
+mesh = SubResource("Clay")
+material_override = SubResource("Pants")
+
+[node name="Jumper" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.217, 0)
+scale = Vector3(0.156, 0.253, 0.108)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="Waist" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.06, 0)
+scale = Vector3(0.166, 0.121, 0.116)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="Waistband" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, -0.014, 0)
+scale = Vector3(0.152, 0.024, 0.104)
+mesh = SubResource("Band")
+material_override = SubResource("Rib")
+
+[node name="Hood" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.365, 0.077)
+scale = Vector3(0.151, 0.131, 0.096)
+mesh = SubResource("Clay")
+material_override = SubResource("Rib")
+
+[node name="HoodRoll" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.441, 0.068)
+scale = Vector3(0.14, 0.061, 0.09)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.504, -0.017)
+scale = Vector3(0.043, 0.116, 0.046)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="Sun" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.298, -0.098)
+scale = Vector3(0.062, 0.061, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="Horizon" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.249, -0.106)
+scale = Vector3(0.08, 0.02, 0.004)
+mesh = SubResource("Panel")
+material_override = SubResource("Hood")
+
+[node name="Stripe0" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.28, -0.108)
+scale = Vector3(0.114, 0.01, 0.006)
+mesh = SubResource("Panel")
+material_override = SubResource("Stripe")
+
+[node name="Stripe1" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.255, -0.108)
+scale = Vector3(0.114, 0.01, 0.006)
+mesh = SubResource("Panel")
+material_override = SubResource("Stripe")
+
+[node name="Pocket" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.097, -0.092)
+scale = Vector3(0.121, 0.079, 0.03)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="PocketSeam" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0, 0.162, -0.107)
+scale = Vector3(0.086, 0.004, 0.006)
+mesh = SubResource("Clay")
+material_override = SubResource("Hem")
+
+[node name="Head" type="Node3D" parent="Visual/Hips/Torso"]
+unique_name_in_owner = true
+position = Vector3(0, 0.57, -0.028)
+
+[node name="Mane" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.006, 0.112, 0.069)
+scale = Vector3(0.134, 0.159, 0.105)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Crown" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.004, 0.185, 0.052)
+scale = Vector3(0.128, 0.097, 0.103)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Beard" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.053, -0.014)
+scale = Vector3(0.079, 0.074, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Beard")
+
+[node name="Face" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.11, -0.019)
+scale = Vector3(0.085, 0.121, 0.091)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="Chin" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.055, -0.062)
+scale = Vector3(0.065, 0.046, 0.048)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="Bridge" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.116, -0.105)
+scale = Vector3(0.015, 0.037, 0.017)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.097, -0.12)
+scale = Vector3(0.023, 0.022, 0.024)
+mesh = SubResource("Clay")
+material_override = SubResource("Blush")
+
+[node name="Smile" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.051, -0.111)
+rotation = Vector3(0, 0, -0.05)
+scale = Vector3(0.031, 0.002, 0.002)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Forelock" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.017, 0.244, -0.056)
+rotation = Vector3(0, 0, 0.25)
+scale = Vector3(0.051, 0.037, 0.047)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Sweep" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.056, 0.215, -0.086)
+rotation = Vector3(0, 0, -0.72)
+scale = Vector3(0.076, 0.023, 0.025)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Curl" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.104, 0.157, -0.076)
+rotation = Vector3(0, 0, -0.33)
+scale = Vector3(0.029, 0.058, 0.027)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="CurlTip" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.11, 0.101, -0.065)
+rotation = Vector3(0, 0, 0.39)
+scale = Vector3(0.019, 0.054, 0.022)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave0x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.09741, 0.19287, 0.105)
+rotation = Vector3(0, 0, 0.25)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave0x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.096, 0.10687, 0.105)
+rotation = Vector3(0, 0, -0.44)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave0x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.09459, 0.02087, 0.105)
+rotation = Vector3(0, 0, 0.25)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave1x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.07309, 0.18673, 0.125)
+rotation = Vector3(0, 0, 0.29)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave1x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.05559, 0.10073, 0.125)
+rotation = Vector3(0, 0, -0.4)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave1x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.07157, 0.01473, 0.125)
+rotation = Vector3(0, 0, 0.29)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave2x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.04041, 0.18727, 0.137)
+rotation = Vector3(0, 0, 0.33)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave2x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.02291, 0.10127, 0.137)
+rotation = Vector3(0, 0, -0.36)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave2x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.04159, 0.01527, 0.137)
+rotation = Vector3(0, 0, 0.33)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave3x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0, 0.194, 0.141)
+rotation = Vector3(0, 0, 0.37)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave3x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.00141, 0.108, 0.141)
+rotation = Vector3(0, 0, -0.32)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave3x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.00279, 0.022, 0.141)
+rotation = Vector3(0, 0, 0.37)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave4x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.04041, 0.20073, 0.137)
+rotation = Vector3(0, 0, 0.41)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave4x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.02443, 0.11473, 0.137)
+rotation = Vector3(0, 0, -0.28)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave4x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.03857, 0.02873, 0.137)
+rotation = Vector3(0, 0, 0.41)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="Wave5x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.07309, 0.20127, 0.125)
+rotation = Vector3(0, 0, 0.45)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave5x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.05441, 0.11527, 0.125)
+rotation = Vector3(0, 0, -0.24)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave5x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.07389, 0.02927, 0.125)
+rotation = Vector3(0, 0, 0.45)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="Wave6x0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.09741, 0.19513, 0.105)
+rotation = Vector3(0, 0, 0.49)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave6x1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.09321, 0.10913, 0.105)
+rotation = Vector3(0, 0, -0.2)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="Wave6x2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.10012, 0.02313, 0.105)
+rotation = Vector3(0, 0, 0.49)
+scale = Vector3(0.026, 0.073, 0.034)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftEar" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.088, 0.084, -0.024)
+rotation = Vector3(0, 0, 0.3)
+scale = Vector3(0.026, 0.035, 0.018)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftEarInset" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.094, 0.084, -0.036)
+rotation = Vector3(0, 0, 0.3)
+scale = Vector3(0.013, 0.021, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Blush")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.032, 0.127, -0.101)
+scale = Vector3(0.023, 0.022, 0.011)
+mesh = SubResource("Clay")
+material_override = SubResource("Eye")
+
+[node name="LeftPupil" type="Node3D" parent="Visual/Hips/Torso/Head"]
+unique_name_in_owner = true
+position = Vector3(-0.032, 0.127, -0.112)
+
+[node name="LeftBead" type="MeshInstance3D" parent="Visual/Hips/Torso/Head/LeftPupil"]
+position = Vector3(0.002, 0.001, 0)
+scale = Vector3(0.008, 0.009, 0.005)
+mesh = SubResource("Clay")
+material_override = SubResource("Ink")
+
+[node name="LeftGlint" type="MeshInstance3D" parent="Visual/Hips/Torso/Head/LeftPupil"]
+position = Vector3(0.004, 0.004, -0.005)
+scale = Vector3(0.002, 0.002, 0.001)
+mesh = SubResource("Clay")
+material_override = SubResource("Eye")
+
+[node name="LeftLid" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.032, 0.142, -0.108)
+rotation = Vector3(0, 0, 0.22)
+scale = Vector3(0.026, 0.016, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftBrow" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.033, 0.178, -0.093)
+rotation = Vector3(0, 0, 0.38)
+scale = Vector3(0.027, 0.007, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="LeftMoustache" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.017, 0.068, -0.11)
+rotation = Vector3(0, 0, 0.25)
+scale = Vector3(0.022, 0.007, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Beard")
+
+[node name="LeftSmileEnd" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.033, 0.054, -0.105)
+rotation = Vector3(0, 0, -0.45)
+scale = Vector3(0.011, 0.002, 0.004)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="LeftFreckle0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.037, 0.091, -0.1)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="LeftFreckle1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.042, 0.08646, -0.096)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="LeftFreckle2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.047, 0.09694, -0.092)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="LeftFreckle3" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.052, 0.08778, -0.088)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="LeftFreckle4" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.057, 0.08927, -0.084)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="LeftLock0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.085, 0.208, -0.015)
+rotation = Vector3(0, 0, -0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftTress0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.108, 0.141, -0.015)
+rotation = Vector3(0, 0, 0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftRinglet0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.108, 0.066, -0.015)
+rotation = Vector3(0, 0, -0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="LeftEnd0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.101, -0.001, -0.015)
+rotation = Vector3(0, 0, 0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftLock1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.103, 0.19, 0.039)
+rotation = Vector3(0, 0, -0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftTress1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.126, 0.127, 0.039)
+rotation = Vector3(0, 0, 0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="LeftRinglet1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.126, 0.055, 0.039)
+rotation = Vector3(0, 0, -0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftEnd1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.119, 0.005, 0.039)
+rotation = Vector3(0, 0, 0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftLock2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.121, 0.172, 0.093)
+rotation = Vector3(0, 0, -0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftTress2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.144, 0.113, 0.093)
+rotation = Vector3(0, 0, 0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="LeftRinglet2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.144, 0.044, 0.093)
+rotation = Vector3(0, 0, -0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="LeftEnd2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(-0.137, 0.011, 0.093)
+rotation = Vector3(0, 0, 0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="LeftCollar" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(-0.071, 0.429, -0.042)
+rotation = Vector3(0, 0, -0.49)
+scale = Vector3(0.086, 0.032, 0.062)
+mesh = SubResource("Clay")
+material_override = SubResource("Rib")
+
+[node name="LeftCord" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(-0.054, 0.358, -0.11)
+rotation = Vector3(0, 0, -0.09)
+scale = Vector3(0.006, 0.07, 0.006)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="LeftKnot" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(-0.059, 0.301, -0.111)
+scale = Vector3(0.009, 0.011, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="LeftPocketEdge" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(-0.1, 0.091, -0.109)
+rotation = Vector3(0, 0, -0.34)
+scale = Vector3(0.005, 0.07, 0.006)
+mesh = SubResource("Clay")
+material_override = SubResource("Hem")
+
+[node name="LeftUpperArm" type="Node3D" parent="Visual/Hips/Torso"]
+unique_name_in_owner = true
+position = Vector3(-0.132, 0.367, 0)
+
+[node name="LeftSleeve" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+position = Vector3(-0.026, -0.1, 0)
+rotation = Vector3(0, 0, -0.24)
+scale = Vector3(0.074, 0.16, 0.077)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="LeftFold0" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+position = Vector3(-0.049, -0.168, 0)
+rotation = Vector3(0, 0, -0.27)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="LeftFold1" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+position = Vector3(-0.054, -0.196, 0)
+rotation = Vector3(0, 0, -0.34)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Rib")
+
+[node name="LeftFold2" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+position = Vector3(-0.059, -0.224, 0)
+rotation = Vector3(0, 0, -0.41)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="LeftWrist" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+position = Vector3(-0.069, -0.262, -0.006)
+rotation = Vector3(0, 0, -0.27)
+scale = Vector3(0.054, 0.033, 0.054)
+mesh = SubResource("Band")
+material_override = SubResource("Rib")
+
+[node name="LeftForearm" type="Node3D" parent="Visual/Hips/Torso/LeftUpperArm"]
+unique_name_in_owner = true
+position = Vector3(-0.066, -0.253, -0.005)
+
+[node name="LeftArm" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm"]
+position = Vector3(-0.023, -0.105, -0.027)
+rotation = Vector3(0.24, 0, -0.21)
+scale = Vector3(0.031, 0.133, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftHand" type="Node3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm"]
+unique_name_in_owner = true
+position = Vector3(-0.046, -0.213, -0.054)
+
+[node name="LeftPalm" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+position = Vector3(-0.007, -0.039, -0.007)
+rotation = Vector3(0, 0, -0.13)
+scale = Vector3(0.035, 0.06, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftThumb" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+position = Vector3(0.014, -0.043, -0.04)
+rotation = Vector3(0, 0, 0.28)
+scale = Vector3(0.016, 0.032, 0.019)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftFinger0" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+position = Vector3(-0.013, -0.086, -0.031)
+rotation = Vector3(0, 0, 0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftFinger1" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+position = Vector3(-0.013, -0.082, -0.009)
+rotation = Vector3(0, 0, 0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftFinger2" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+position = Vector3(-0.013, -0.078, 0.013)
+rotation = Vector3(0, 0, 0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="LeftGrip" type="Marker3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm/LeftHand"]
+unique_name_in_owner = true
+position = Vector3(-0.004, -0.053, -0.028)
+
+[node name="LeftBracelet0" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm"]
+position = Vector3(-0.04, -0.172, -0.044)
+rotation = Vector3(0.24, 0, -0.2)
+scale = Vector3(0.034, 0.01, 0.034)
+mesh = SubResource("Band")
+material_override = SubResource("Plum")
+
+[node name="LeftBracelet1" type="MeshInstance3D" parent="Visual/Hips/Torso/LeftUpperArm/LeftForearm"]
+position = Vector3(-0.044, -0.193, -0.049)
+rotation = Vector3(0.24, 0, -0.2)
+scale = Vector3(0.034, 0.01, 0.034)
+mesh = SubResource("Band")
+material_override = SubResource("Sun")
+
+[node name="LeftUpperLeg" type="Node3D" parent="Visual/Hips"]
+unique_name_in_owner = true
+position = Vector3(-0.077, 0, 0)
+
+[node name="LeftThigh" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg"]
+position = Vector3(-0.009, -0.178, 0)
+rotation = Vector3(0, 0, -0.045)
+scale = Vector3(0.082, 0.242, 0.091)
+mesh = SubResource("Clay")
+material_override = SubResource("Pants")
+
+[node name="LeftTrouser" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg"]
+position = Vector3(-0.013, -0.239, 0)
+rotation = Vector3(0, 0, -0.045)
+scale = Vector3(0.074, 0.138, 0.078)
+mesh = SubResource("Band")
+material_override = SubResource("Pants")
+
+[node name="LeftLowerLeg" type="Node3D" parent="Visual/Hips/LeftUpperLeg"]
+unique_name_in_owner = true
+position = Vector3(-0.019, -0.376, 0)
+
+[node name="LeftKnee" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(0, -0.001, 0)
+scale = Vector3(0.075, 0.094, 0.08)
+mesh = SubResource("Clay")
+material_override = SubResource("Pants")
+
+[node name="LeftShin" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.009, -0.129, 0)
+rotation = Vector3(0, 0, -0.055)
+scale = Vector3(0.075, 0.146, 0.078)
+mesh = SubResource("Band")
+material_override = SubResource("Pants")
+
+[node name="LeftRoll" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.017, -0.249, 0)
+rotation = Vector3(0, 0, -0.085)
+scale = Vector3(0.085, 0.032, 0.087)
+mesh = SubResource("Band")
+material_override = SubResource("Cuff")
+
+[node name="LeftSock" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.018, -0.317, 0)
+scale = Vector3(0.041, 0.086, 0.043)
+mesh = SubResource("Clay")
+material_override = SubResource("Sock")
+
+[node name="LeftSockFold" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.018, -0.333, 0)
+scale = Vector3(0.046, 0.024, 0.049)
+mesh = SubResource("Clay")
+material_override = SubResource("Sock")
+
+[node name="LeftPatch" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(0, -0.008, -0.076)
+rotation = Vector3(0, 0, -0.18)
+scale = Vector3(0.041, 0.047, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Patch")
+
+[node name="LeftStitch0" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(0.026, 0.032, -0.085)
+scale = Vector3(0.002, 0.009, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="LeftStitch1" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(0.013, 0.03, -0.085)
+scale = Vector3(0.002, 0.009, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="LeftStitch2" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(0, 0.028, -0.085)
+scale = Vector3(0.002, 0.009, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="LeftStitch3" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.013, 0.026, -0.085)
+scale = Vector3(0.002, 0.009, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="LeftStitch4" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+position = Vector3(-0.026, 0.024, -0.085)
+scale = Vector3(0.002, 0.009, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Sun")
+
+[node name="LeftFoot" type="Node3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg"]
+unique_name_in_owner = true
+position = Vector3(-0.018, -0.391, 0)
+
+[node name="LeftTrainer" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, -0.025, -0.045)
+scale = Vector3(0.07, 0.065, 0.132)
+mesh = SubResource("Clay")
+material_override = SubResource("Shoe")
+
+[node name="LeftToe" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, -0.047, -0.125)
+scale = Vector3(0.069, 0.038, 0.071)
+mesh = SubResource("Clay")
+material_override = SubResource("Sole")
+
+[node name="LeftSole" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, -0.075, -0.054)
+scale = Vector3(0.074, 0.024, 0.15)
+mesh = SubResource("Band")
+material_override = SubResource("Sole")
+
+[node name="LeftLace0" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, 0.027, -0.102)
+rotation = Vector3(0, 0, -0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="LeftLace1" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, 0.016, -0.118)
+rotation = Vector3(0, 0, -0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="LeftLace2" type="MeshInstance3D" parent="Visual/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"]
+position = Vector3(0, 0.005, -0.134)
+rotation = Vector3(0, 0, -0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="RightEar" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.088, 0.084, -0.024)
+rotation = Vector3(0, 0, -0.3)
+scale = Vector3(0.026, 0.035, 0.018)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightEarInset" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.094, 0.084, -0.036)
+rotation = Vector3(0, 0, -0.3)
+scale = Vector3(0.013, 0.021, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Blush")
+
+[node name="RightEye" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.032, 0.127, -0.101)
+scale = Vector3(0.023, 0.022, 0.011)
+mesh = SubResource("Clay")
+material_override = SubResource("Eye")
+
+[node name="RightPupil" type="Node3D" parent="Visual/Hips/Torso/Head"]
+unique_name_in_owner = true
+position = Vector3(0.032, 0.127, -0.112)
+
+[node name="RightBead" type="MeshInstance3D" parent="Visual/Hips/Torso/Head/RightPupil"]
+position = Vector3(-0.002, 0.001, 0)
+scale = Vector3(0.008, 0.009, 0.005)
+mesh = SubResource("Clay")
+material_override = SubResource("Ink")
+
+[node name="RightGlint" type="MeshInstance3D" parent="Visual/Hips/Torso/Head/RightPupil"]
+position = Vector3(-0.004, 0.004, -0.005)
+scale = Vector3(0.002, 0.002, 0.001)
+mesh = SubResource("Clay")
+material_override = SubResource("Eye")
+
+[node name="RightLid" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.032, 0.142, -0.108)
+rotation = Vector3(0, 0, -0.22)
+scale = Vector3(0.026, 0.016, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightBrow" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.033, 0.178, -0.093)
+rotation = Vector3(0, 0, -0.38)
+scale = Vector3(0.027, 0.007, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="RightMoustache" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.017, 0.068, -0.11)
+rotation = Vector3(0, 0, -0.25)
+scale = Vector3(0.022, 0.007, 0.01)
+mesh = SubResource("Clay")
+material_override = SubResource("Beard")
+
+[node name="RightSmileEnd" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.033, 0.054, -0.105)
+rotation = Vector3(0, 0, 0.45)
+scale = Vector3(0.011, 0.002, 0.004)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="RightFreckle0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.037, 0.091, -0.1)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="RightFreckle1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.042, 0.08646, -0.096)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="RightFreckle2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.047, 0.09694, -0.092)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="RightFreckle3" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.052, 0.08778, -0.088)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="RightFreckle4" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.057, 0.08927, -0.084)
+scale = Vector3(0.002, 0.002, 0.003)
+mesh = SubResource("Clay")
+material_override = SubResource("Freckle")
+
+[node name="RightLock0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.085, 0.208, -0.015)
+rotation = Vector3(0, 0, 0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightTress0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.108, 0.141, -0.015)
+rotation = Vector3(0, 0, -0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightRinglet0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.108, 0.066, -0.015)
+rotation = Vector3(0, 0, 0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="RightEnd0" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.101, -0.001, -0.015)
+rotation = Vector3(0, 0, -0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightLock1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.103, 0.19, 0.039)
+rotation = Vector3(0, 0, 0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightTress1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.126, 0.127, 0.039)
+rotation = Vector3(0, 0, -0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="RightRinglet1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.126, 0.055, 0.039)
+rotation = Vector3(0, 0, 0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightEnd1" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.119, 0.005, 0.039)
+rotation = Vector3(0, 0, -0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightLock2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.121, 0.172, 0.093)
+rotation = Vector3(0, 0, 0.77)
+scale = Vector3(0.033, 0.085, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightTress2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.144, 0.113, 0.093)
+rotation = Vector3(0, 0, -0.42)
+scale = Vector3(0.029, 0.068, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Hair")
+
+[node name="RightRinglet2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.144, 0.044, 0.093)
+rotation = Vector3(0, 0, 0.4)
+scale = Vector3(0.031, 0.066, 0.036)
+mesh = SubResource("Clay")
+material_override = SubResource("Shadow")
+
+[node name="RightEnd2" type="MeshInstance3D" parent="Visual/Hips/Torso/Head"]
+position = Vector3(0.137, 0.011, 0.093)
+rotation = Vector3(0, 0, -0.53)
+scale = Vector3(0.024, 0.052, 0.029)
+mesh = SubResource("Clay")
+material_override = SubResource("Honey")
+
+[node name="RightCollar" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0.071, 0.429, -0.042)
+rotation = Vector3(0, 0, 0.49)
+scale = Vector3(0.086, 0.032, 0.062)
+mesh = SubResource("Clay")
+material_override = SubResource("Rib")
+
+[node name="RightCord" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0.054, 0.358, -0.11)
+rotation = Vector3(0, 0, 0.09)
+scale = Vector3(0.006, 0.07, 0.006)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="RightKnot" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0.059, 0.301, -0.111)
+scale = Vector3(0.009, 0.011, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="RightPocketEdge" type="MeshInstance3D" parent="Visual/Hips/Torso"]
+position = Vector3(0.1, 0.091, -0.109)
+rotation = Vector3(0, 0, 0.34)
+scale = Vector3(0.005, 0.07, 0.006)
+mesh = SubResource("Clay")
+material_override = SubResource("Hem")
+
+[node name="RightUpperArm" type="Node3D" parent="Visual/Hips/Torso"]
+unique_name_in_owner = true
+position = Vector3(0.132, 0.367, 0)
+
+[node name="RightSleeve" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm"]
+position = Vector3(0.026, -0.1, 0)
+rotation = Vector3(0, 0, 0.24)
+scale = Vector3(0.074, 0.16, 0.077)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="RightFold0" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm"]
+position = Vector3(0.049, -0.168, 0)
+rotation = Vector3(0, 0, 0.27)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="RightFold1" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm"]
+position = Vector3(0.054, -0.196, 0)
+rotation = Vector3(0, 0, 0.34)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Rib")
+
+[node name="RightFold2" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm"]
+position = Vector3(0.059, -0.224, 0)
+rotation = Vector3(0, 0, 0.41)
+scale = Vector3(0.081, 0.036, 0.083)
+mesh = SubResource("Clay")
+material_override = SubResource("Hood")
+
+[node name="RightWrist" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm"]
+position = Vector3(0.069, -0.262, -0.006)
+rotation = Vector3(0, 0, 0.27)
+scale = Vector3(0.054, 0.033, 0.054)
+mesh = SubResource("Band")
+material_override = SubResource("Rib")
+
+[node name="RightForearm" type="Node3D" parent="Visual/Hips/Torso/RightUpperArm"]
+unique_name_in_owner = true
+position = Vector3(0.066, -0.253, -0.005)
+
+[node name="RightArm" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm"]
+position = Vector3(0.023, -0.105, -0.027)
+rotation = Vector3(0.24, 0, 0.21)
+scale = Vector3(0.031, 0.133, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightHand" type="Node3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm"]
+unique_name_in_owner = true
+position = Vector3(0.046, -0.213, -0.054)
+
+[node name="RightPalm" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+position = Vector3(0.007, -0.039, -0.007)
+rotation = Vector3(0, 0, 0.13)
+scale = Vector3(0.035, 0.06, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightThumb" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+position = Vector3(-0.014, -0.043, -0.04)
+rotation = Vector3(0, 0, -0.28)
+scale = Vector3(0.016, 0.032, 0.019)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightFinger0" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+position = Vector3(0.013, -0.086, -0.031)
+rotation = Vector3(0, 0, -0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightFinger1" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+position = Vector3(0.013, -0.082, -0.009)
+rotation = Vector3(0, 0, -0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightFinger2" type="MeshInstance3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+position = Vector3(0.013, -0.078, 0.013)
+rotation = Vector3(0, 0, -0.14)
+scale = Vector3(0.016, 0.036, 0.015)
+mesh = SubResource("Clay")
+material_override = SubResource("Skin")
+
+[node name="RightGrip" type="Marker3D" parent="Visual/Hips/Torso/RightUpperArm/RightForearm/RightHand"]
+unique_name_in_owner = true
+position = Vector3(0.004, -0.053, -0.028)
+
+[node name="RightUpperLeg" type="Node3D" parent="Visual/Hips"]
+unique_name_in_owner = true
+position = Vector3(0.077, 0, 0)
+
+[node name="RightThigh" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg"]
+position = Vector3(0.009, -0.178, 0)
+rotation = Vector3(0, 0, 0.045)
+scale = Vector3(0.082, 0.242, 0.091)
+mesh = SubResource("Clay")
+material_override = SubResource("Pants")
+
+[node name="RightTrouser" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg"]
+position = Vector3(0.013, -0.239, 0)
+rotation = Vector3(0, 0, 0.045)
+scale = Vector3(0.074, 0.138, 0.078)
+mesh = SubResource("Band")
+material_override = SubResource("Pants")
+
+[node name="RightLowerLeg" type="Node3D" parent="Visual/Hips/RightUpperLeg"]
+unique_name_in_owner = true
+position = Vector3(0.019, -0.376, 0)
+
+[node name="RightKnee" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+position = Vector3(0, -0.001, 0)
+scale = Vector3(0.075, 0.094, 0.08)
+mesh = SubResource("Clay")
+material_override = SubResource("Pants")
+
+[node name="RightShin" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+position = Vector3(0.009, -0.129, 0)
+rotation = Vector3(0, 0, 0.055)
+scale = Vector3(0.075, 0.146, 0.078)
+mesh = SubResource("Band")
+material_override = SubResource("Pants")
+
+[node name="RightRoll" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+position = Vector3(0.017, -0.249, 0)
+rotation = Vector3(0, 0, 0.085)
+scale = Vector3(0.085, 0.032, 0.087)
+mesh = SubResource("Band")
+material_override = SubResource("Cuff")
+
+[node name="RightSock" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+position = Vector3(0.018, -0.317, 0)
+scale = Vector3(0.041, 0.086, 0.043)
+mesh = SubResource("Clay")
+material_override = SubResource("Sock")
+
+[node name="RightSockFold" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+position = Vector3(0.018, -0.333, 0)
+scale = Vector3(0.046, 0.024, 0.049)
+mesh = SubResource("Clay")
+material_override = SubResource("Sock")
+
+[node name="RightFoot" type="Node3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg"]
+unique_name_in_owner = true
+position = Vector3(0.018, -0.391, 0)
+
+[node name="RightTrainer" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, -0.025, -0.045)
+scale = Vector3(0.07, 0.065, 0.132)
+mesh = SubResource("Clay")
+material_override = SubResource("Shoe")
+
+[node name="RightToe" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, -0.047, -0.125)
+scale = Vector3(0.069, 0.038, 0.071)
+mesh = SubResource("Clay")
+material_override = SubResource("Sole")
+
+[node name="RightSole" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, -0.075, -0.054)
+scale = Vector3(0.074, 0.024, 0.15)
+mesh = SubResource("Band")
+material_override = SubResource("Sole")
+
+[node name="RightLace0" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, 0.027, -0.102)
+rotation = Vector3(0, 0, 0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="RightLace1" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, 0.016, -0.118)
+rotation = Vector3(0, 0, 0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
+
+[node name="RightLace2" type="MeshInstance3D" parent="Visual/Hips/RightUpperLeg/RightLowerLeg/RightFoot"]
+position = Vector3(0, 0.005, -0.134)
+rotation = Vector3(0, 0, 0.1)
+scale = Vector3(0.045, 0.005, 0.007)
+mesh = SubResource("Clay")
+material_override = SubResource("Lace")
