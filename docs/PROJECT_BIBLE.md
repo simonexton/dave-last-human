@@ -47,6 +47,8 @@ The cause of the disappearance, Dave’s backstory, ending and major quest arcs 
 
 Explore in third person with Dave visible slightly left of centre. Walking and sprinting are camera-relative. Dave turns towards his movement direction, and the player can orbit freely while stationary. Ordinary inspections, operating restored landmarks and observing environmental changes or wildlife stay in third person.
 
+Stage 2.6.1 keeps movement on the player’s CharacterBody3D. Provisional walk and sprint speeds are 2.6 and 5.5 m/s. Dave’s presentation uses actual post-collision velocity to advance the in-place gait on the physics clock. The menu retains independent idle playback. Keep clip selection, support timing and hand attachments in the character wrapper. See [Dave’s rig and animation guidance](../../Art/Characters/Dave/INDEX.md).
+
 The camera identifies potential targets. Dave must have a clear line of sight and be within the configured interaction reach. Show a subtle indicator and action prompt by the target when available. Reserve the permanent crosshair for first person.
 
 One click inspects a broken landmark and enters first-person repair while Dave’s observation stays readable. Release and press again to use a tool. An unfinished landmark offers **Resume repair** without repeating the inspection. Completion, right-click, Escape or walking beyond reach plus a small tolerance restores exploration with confirmed progress and the equipped tool intact. Looking away alone never exits repair mode. **V** toggles exploration perspectives for development and testing. First-person explorers stay in that view after repairs.
@@ -104,6 +106,8 @@ Suggested state flow: `UNINSPECTED → READY → IN_PROGRESS → COMPLETE`. Step
 The van is Dave’s home, workbench and trophy shelf. Upgrades appear physically in the interior and can be interacted with: vintage radio, copper kettle, fairy lights, souvenirs. Landmark completion may unlock van upgrades, new paths, clues or playful perks such as a hi-vis duck companion and jam-tart super-jump. No XP grind or combat skill tree.
 
 The initial van is stationary; whether driving, relocation or multiple parking spots are supported is TBD. Do not implement vehicle physics in Milestone 1. Wildlife companionship is fictional and whimsical, not a real-world animal-care simulation.
+
+Stage 2.5.7c authorises Nigel’s session-only companionship after the first successful pump exchange. Keep his non-blocking inspection area, movement, route checks and one-time dialogue local to gameplay. Follow Dave’s grounded trail using collision-checked steps. Permit a reunion only when the active camera excludes both positions and a clear ground route connects the destination to Dave. Never gate an objective on keeping Nigel nearby.
 
 ### Comfort & Tea
 
@@ -226,7 +230,7 @@ A new player can leave the van, discover the pump, understand and complete the r
 
 ### Explicitly out of scope for Milestone 1
 
-Full village, drivable van, open-world streaming, multiplayer, combat, elaborate physics crafting, full voice acting, duck AI, super-jump perks, day/night simulation, final art, Steamworks integration and definitive mystery resolution. These are either later candidates or contrary to the core design; do not add them to the slice without approval.
+Full village, drivable van, open-world streaming, multiplayer, combat, elaborate physics crafting, full voice acting, duck AI beyond Nigel’s approved companion scope, super-jump perks, day/night simulation, final art, Steamworks integration and definitive mystery resolution. These are either later candidates or contrary to the core design; do not add them to the slice without approval.
 
 ---
 

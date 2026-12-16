@@ -61,7 +61,9 @@ Nigel expects competent service. When he gets it, he carries on drinking. Play h
 
 - **First appearance:** Only after the first successful pump operation in gameplay. His independent main-menu appearance is fine.
 - **Running joke:** Derek considers him a suspect. Never require feeding or chasing Nigel to progress.
-- **Later possibilities:** Following Dave, a tiny hi-vis vest and an inconvenient attachment to a particular chair. Keep these optional.
+- **Stage 2.5.7d:** Nigel turns and tilts his head as Dave says “Right.” Once drinking starts, Dave can walk away without interrupting the exchange. Let the first steps away from the trough prompt Dave’s “Oh. You're coming with me, are you?” once per session. No announcement or task accompanies it.
+- **Reactions:** A nearby biscuit held in view merits a turn and head tilt. He may tilt when Dave inspects something, give a wrong repair tool a long look or wag his tail after a successful repair. Reserve idle moments for ruffling feathers and tail flicks. Keep reactions silent and let movement take priority.
+- **Later possibilities:** A tiny hi-vis vest and an inconvenient attachment to a particular chair. Keep these optional.
 
 ### Professor Arthur Pemberton · 74 · Woodland and Observatory
 

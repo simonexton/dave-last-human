@@ -4,12 +4,15 @@ extends Area3D
 signal arrived
 
 const NigelMotion = preload("res://scenes/characters/nigel/nigel_motion.gd")
+const Companion = preload("res://scenes/wildlife/nigel_companion.gd")
 const TARGET_SCALE: float = 0.8 # Preserve the existing inspection volumes and audio offsets.
 
 @export_range(0.4, 1.14, 0.01) var speed: float = NigelMotion.Stride.APPROACH_SPEED
 @export_range(1.0, 1.35, 0.01) var cadence: float = NigelMotion.Stride.APPROACH_RATE
 @export_range(0.0, 3.0, 0.1) var curious_pause: float = 0.85
-@export_range(1.0, 12.0, 0.1) var idle_interval: float = 4.5
+
+@onready var companion: Companion = $Companion
+@onready var idle_sound: AudioStreamPlayer3D = $Audio/Idle
 
 @onready var model: NigelMotion = $Model
 @onready var interaction: Interactable = $Interactable
@@ -17,13 +20,9 @@ const TARGET_SCALE: float = 0.8 # Preserve the existing inspection volumes and a
 @onready var step: AudioStreamPlayer3D = $Audio/Step
 @onready var head_target: CollisionShape3D = $HeadTarget
 
-var observer: Node3D
 var _route: Array[Marker3D] = []
 var _index: int = 0
 var _wait: float = 0.0
-var _idle: bool = false
-var _next_drink: bool = true
-var _quiet: float = 12.0
 
 
 func _ready() -> void:
@@ -54,9 +53,13 @@ func _physics_process(delta: float) -> void:
 	if _index < _route.size() and _wait <= 0.0:
 		_walk(delta)
 	else:
-		if _idle:
-			_relax(delta)
-		model.advance(delta)
+		if companion.state != Companion.State.ENCOUNTER:
+			companion.tick(delta)
+		if model.stride:
+			if _advance_stride(delta):
+				model.play(&"idle")
+		else:
+			model.advance(delta)
 	head_target.global_position = model.head_position()
 
 
@@ -70,13 +73,7 @@ func _walk(delta: float) -> void:
 				break
 			_index += 1
 		model.travel(points, rotation.y + PI, speed, cadence)
-	model.advance(delta)
-	global_position = model.stride.pose.origin
-	rotation.y = model.stride.pose.basis.get_euler().y - PI
-	if model.stride.landed:
-		step.pitch_scale = randf_range(0.9, 1.15)
-		step.play()
-	if model.stride.finished:
+	if _advance_stride(delta):
 		_index += 1
 		if _index == _route.size():
 			model.play(&"idle")
@@ -84,6 +81,16 @@ func _walk(delta: float) -> void:
 		else:
 			_wait = curious_pause
 			model.play(&"curious_tilt")
+
+
+func _advance_stride(delta: float) -> bool:
+	model.advance(delta)
+	global_position = model.stride.pose.origin
+	rotation.y = model.stride.pose.basis.get_euler().y - PI
+	if model.stride.landed:
+		step.pitch_scale = randf_range(0.9, 1.15)
+		step.play()
+	return model.stride.finished
 
 
 func watch(target: Node3D) -> void:
@@ -99,26 +106,6 @@ func answer() -> void:
 func settle() -> void:
 	interaction.enabled = true
 	set_collision_layer_value(3, true)
-	_wait = idle_interval
-	_next_drink = false
-	_idle = true
-
-
-func _relax(delta: float) -> void:
-	_quiet -= delta
-	if _wait > 0.0:
-		return
-	_wait = idle_interval * randf_range(0.7, 1.35)
-	if _next_drink:
-		model.play(&"drink")
-	elif observer and randf() < 0.5:
-		watch(observer)
-	else:
-		model.play(&"curious_tilt")
-	if not _next_drink and _quiet <= 0.0:
-		_quiet = randf_range(19.0, 38.0)
-		$Audio/Idle.play()
-	_next_drink = not _next_drink
 
 
 func _sip() -> void:

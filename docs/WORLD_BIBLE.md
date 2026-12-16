@@ -20,7 +20,7 @@ The valley is fictional. Build it from the small things people do in a place the
 | Character | What the player sees | How to direct them |
 |---|---|---|
 | David “Dave” Pritchard, 31 | Long tousled hair, ginger beard, faded sunset hoodie, patched cords, festival bands and worn trainers | A capable traveller with a profound respect for sitting down. His dad taught him repairs. He notices practical details first. Let his hands reveal competence before his words admit it. |
-| Nigel | A round mallard with a green head, chestnut bib and an air of entitlement | He wants the water, the shade and the best seat. Give him time to consider Dave before carrying on. The hi-vis vest and following behaviour are later rewards. |
+| Nigel | A round mallard with a green head, chestnut bib and an air of entitlement | He wants the water, the shade and the best seat. Give him time to consider Dave before carrying on. He follows Dave after the first pump exchange. The hi-vis vest remains a later possibility. |
 | Professor Arthur Pemberton, 74 | Retired experimental physicist, gardener, three-time runner-up in the village Victoria sponge competition | Write his work notes with precision and his household reminders with affection. The player meets him through what he leaves unfinished. |
 
 ## Eight districts

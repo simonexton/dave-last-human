@@ -3,6 +3,7 @@ extends RayCast3D
 
 enum Action { NONE, WORLD, RESUME, REPAIR, FREE_USE }
 
+signal interaction_started
 signal tool_requested(target: Interactable)
 signal prompt_changed(prompt: String, binding: StringName)
 signal indicator_changed(fraction: float, count: int)
@@ -170,6 +171,7 @@ func _update_interaction(target: Interactable) -> void:
 
 
 func _interact(target: Interactable, action: Action) -> void:
+	interaction_started.emit()
 	var point: Vector3 = get_collision_point()
 	if action == Action.WORLD:
 		var line: String = target.interact(_previous_line)

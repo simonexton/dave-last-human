@@ -8,7 +8,7 @@ var _animation: Tween
 var _pulse: Tween
 
 
-func setup(tool: ToolDefinition, key: String, width: float) -> void:
+func setup(icon: Texture2D, key: String, width: float) -> void:
 	custom_minimum_size = Vector2.ONE * width
 	add_child(_tile)
 	_tile.size = custom_minimum_size
@@ -16,7 +16,7 @@ func setup(tool: ToolDefinition, key: String, width: float) -> void:
 	_tile.theme_type_variation = &"Tile"
 	_tile.add_child(_icon)
 	_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_icon.texture = tool.inventory_icon
+	_icon.texture = icon
 	_icon.size = _tile.size * 0.71
 	_icon.position = (_tile.size - _icon.size) * 0.5
 	_icon.pivot_offset = _icon.size * 0.5

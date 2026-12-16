@@ -119,5 +119,6 @@ Follow the [Godot-first workflow](../../Art/Docs/Workflow.md). Reuse an isolated
 | Candidate | Source and version | Mesh / textures | Runtime test | Clearance | Decision |
 |---|---|---|---|---|---|
 | Nigel V2 | [2.5.7a GLB](../../Art/Characters/Nigel/INDEX.md) | 22,740 triangles, two 4K maps and one 2K packed map | F6 approved, 2.5.7b menu and pump integrated | Pending | Awaiting live review |
+| Adjustable spanner | [2.7.1 Tripo candidate](../../Art/Tools/Spanner/INDEX.md) | 19,602 triangles, 3 × 4K maps | F5 movement, both views and pump repair | Pending | Awaiting player approval |
 | Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
 | Oak A | Pending | — | One and twenty instances | Pending | Planned |

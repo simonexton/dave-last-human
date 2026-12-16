@@ -25,6 +25,8 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | Right click | Exit repair with progress intact |
 | H | Toggle controls |
 
+The open hand highlights when Dave has put his tool away. Press **Q** or press the equipped tool’s number again. The mouse illustration beside the hand is a reminder that scrolling cycles through the four tools. **Show control hints** toggles that reminder. **H** always opens the controls reference.
+
 ### Camera and repair settings
 
 Explore and inspect in third person. A marker and prompt appear beside a reachable target. Tactile repairs use first person. Look away to pause cleaning, or walk more than 3 metres from the selected surface to leave repair mode. Dave keeps his tool and confirmed progress. The exit distance combines InteractionRay's reach and Perspective's exit tolerance.
@@ -37,13 +39,17 @@ The animated primitive model lives under characters/dave. The earlier standalone
 
 ### Operating the pump
 
+After the final turn, let the camera return to third person. Dave puts away his tool, laughs once and brings the tool back. Orbit with the mouse, or move or jump to interrupt. A repair started in first-person exploration keeps that view and skips the gesture.
+
 After tightening the bolt, left-click the pump to make Dave pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
 
 The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius and fill height. Assign a stream to any of the six 3D players under Audio to override its generated sound.
 
 ### First wildlife encounter
 
-After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and left-click to inspect him.
+After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. Stay within five metres and watch until Nigel starts drinking. You can then walk away while the exchange finishes. After the exchange, aim at the duck and left-click to inspect him.
+
+Nigel turns and tilts his head during the final line. Walk back down the lane for Dave’s one-time reaction. Stop beside him and leave the biscuit selected with **4** for a moment. He can notice it without eating it. Brief changes while cycling tools are ignored. Stop, turn around or sprint around the end of a stone wall. Nigel takes his own time when watched. When out of frame he can catch up at a clear spot outside the camera view. Inspect him or operate the pump again to see him wait. Returning to the menu ends the partnership for that session.
 
 The menu and village use separate instances of the 550 mm Nigel V2. The low stone basin fills from the main trough during operation. Nigel drinks, pauses and flicks his tail. Use F6 on `tests/nigel/nigel_review.tscn` for isolated playback. Press D for the drink, H for hurry and C to change views.
 
@@ -59,6 +65,10 @@ For another landmark, add a Repairable node, assign a RepairDefinition with a un
 
 ### Editing held tools
 
+The [adjustable spanner](../Art/Tools/Spanner/INDEX.md) uses a metric GLB with the origin in the handle. Keep the model at physical size inside its wrapper. Set **Hand Position**, **Hand Rotation Degrees** and **Hand Scale** relative to Dave’s right grip for third person. **Finger Pose** maps suffixes such as `Index1` to local joint quaternions. An empty dictionary keeps the animated fingers. The modifier releases when tools change or Dave puts the tool away.
+
+First-person **Scale** and offsets are independent. For a twisting tool, set **Working Point** in unscaled model metres to pivot around the intended contact point. Zero retains the original twist path.
+
 Dave starts empty-handed. Tool use plays an animation and emits `tool_used(tool_id, target)`. Repairable objects can respond to the equipped tool. The target is the active repair’s Interactable, or null for free tool use. The controller emits `tool_changed(tool)` on selection and sends null for empty hands.
 
 Open a resource in `data/tools/` and edit **Position Offset** (X right, Y up, negative Z forward), **Rotation Offset** (degrees) and **Scale** in the Inspector. These values are local to the miniature camera rig. Save and equip the tool again to check the fit. **Motion** selects the gesture and **Use Duration** sets its length in seconds.
@@ -69,7 +79,7 @@ Set **Sway Enabled** or **Sway Amount** on **Player → CameraPivot → Camera3D
 
 ### Editing the prototype
 
-Select the Player root in `scenes/player/player.tscn` to change the defaults in the Inspector, or select the Player instance in Main for local overrides. Movement includes speeds in metres per second, acceleration, deceleration, air control and jump height. View includes mouse sensitivity in degrees per pixel, vertical FOV and eye height. Restart the scene to apply changes. Edit bindings under **Project Settings → Input Map**.
+Select the Player root in `scenes/player/player.tscn` to change the defaults in the Inspector, or select the Player instance in Main for local overrides. Movement defaults to 2.6 m/s walking and 5.5 m/s sprinting. Acceleration, deceleration and turn acceleration control starts, braking and changes of direction. Speed easing softens the final approach to the desired speed. Air control and jump height remain separate. Tune the Dave V2 wrapper’s turn speed, turn response, ground travel, playback and blends in its Inspector. See [Dave’s animation assessment](../Art/Characters/Dave/INDEX.md) before changing the rig or clips. View includes mouse sensitivity in degrees per pixel, vertical FOV and eye height. Restart the scene to apply changes. Edit bindings under **Project Settings → Input Map**.
 
 Edit the layout in `scenes/world/village/village.tscn` and lighting in Main. One unit equals one metre. The lane and green share the field collider. Static scenery uses layer 1 (World) and mask 2 (Player). The player uses layer 2 and mask 1. Layers 3 (Interactables) and 4 (Dynamic Props) are reserved.
 

@@ -12,6 +12,8 @@ enum Motion { TWIST, SWEEP, APPLY, RAISE }
 ## Local Euler angles in degrees.
 @export var rotation_offset: Vector3
 @export var scale: Vector3 = Vector3.ONE
+## Optional point in model metres to centre on the target during a twist.
+@export var working_point: Vector3
 @export var motion: Motion = Motion.APPLY
 @export_range(0.1, 3.0, 0.01, "suffix:s") var use_duration: float = 0.6
 
@@ -19,3 +21,5 @@ enum Motion { TWIST, SWEEP, APPLY, RAISE }
 @export var hand_position: Vector3
 @export var hand_rotation_degrees: Vector3 = Vector3(-65, 0, 0)
 @export var hand_scale: Vector3 = Vector3.ONE
+## Local rotations keyed by right-hand finger suffix, e.g. Index1.
+@export var finger_pose: Dictionary[StringName, Quaternion] = {}

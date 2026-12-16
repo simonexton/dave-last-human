@@ -5,6 +5,10 @@ const QUESTION_BEAT: float = 2.71
 
 enum Stage { WAITING, DELAY, APPROACH, BESIDE, LOOK, THANKS, QUESTION, RESPONSE, RIGHT, RESUME, DONE }
 
+@export var dave: CharacterBody3D
+@export var ray: InteractionRay
+@export var village: Node3D
+@export var pump: Interactable
 @export var hud: InspectionHud
 @export var observer: Node3D
 @export var duck_scene: PackedScene = preload("res://scenes/wildlife/nigel.tscn")
@@ -19,6 +23,7 @@ enum Stage { WAITING, DELAY, APPROACH, BESIDE, LOOK, THANKS, QUESTION, RESPONSE,
 
 var stage: Stage = Stage.WAITING
 var duck: Nigel
+var _trail: NigelRoute
 var _look_delay: float = -1.0
 var _remaining: float = 0.0
 var _route: Array[Marker3D] = []
@@ -46,6 +51,8 @@ func _physics_process(delta: float) -> void:
 				_introduce()
 		return
 
+	if _trail and stage != Stage.RESUME:
+		_trail.record(dave)
 	if stage == Stage.RESUME:
 		if not hud.is_speaking():
 			duck.settle()
@@ -54,8 +61,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if _look_delay > 0.0:
 		_look_delay = maxf(0.0, _look_delay - delta)
-	var camera: Camera3D = get_viewport().get_camera_3d()
-	if not _in_view(camera):
+	# Once the drink begins, the conversation must survive looking away.
+	if stage <= Stage.LOOK and not _in_view(get_viewport().get_camera_3d()):
 		return
 	if _look_delay > 0.0:
 		return
@@ -74,6 +81,8 @@ func _physics_process(delta: float) -> void:
 			stage = Stage.LOOK
 			_remaining = first_look
 		Stage.LOOK:
+			_trail = NigelRoute.new(village, duck.global_position, duck.global_basis.z)
+			_trail.record(dave)
 			duck.model.drink()
 			stage = Stage.THANKS
 			_remaining = thanks_delay
@@ -91,6 +100,8 @@ func _physics_process(delta: float) -> void:
 			stage = Stage.RIGHT
 			_remaining = response_delay
 		Stage.RIGHT:
+			# Use the final line for the turn and tilt. Speech still gates travel.
+			duck.companion.recruit(dave, ray, hud, pump, _trail)
 			hud.show_observation("Right.")
 			stage = Stage.RESUME
 
@@ -98,7 +109,6 @@ func _physics_process(delta: float) -> void:
 func _introduce() -> void:
 	stage = Stage.APPROACH
 	duck = duck_scene.instantiate() as Nigel
-	duck.observer = observer
 	add_child(duck)
 	duck.arrived.connect(_arrived, CONNECT_ONE_SHOT)
 	duck.approach(_route)

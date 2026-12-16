@@ -31,11 +31,14 @@ const CHARACTERS_PER_SECOND: float = 16.0
 var _notice_fade: Tween
 var _focus: Tween
 var _speech: Tween
+var _observation: String = ""
 var _marker: Tween
 var _toast: Tween
 var _distance_fade: Tween
 var _third: bool = false
 var _show_marker: bool = true
+var _empty_hand: ToolSlot = ToolSlot.new()
+var _wheel: TextureRect = TextureRect.new()
 var _slots: Dictionary[ToolDefinition, ToolSlot] = {}
 
 
@@ -46,9 +49,20 @@ func _ready() -> void:
 		var tool: ToolDefinition = tools.tools[i]
 		var slot: ToolSlot = ToolSlot.new()
 		bar.add_child(slot)
-		slot.setup(tool, _slot_key(tool), slot_size)
+		slot.setup(tool.inventory_icon, _slot_key(tool), slot_size)
 		_slots[tool] = slot
 		slot.highlight(tool == tools.equipped, 0.0)
+	# Q reflects an empty selection. Keep it outside the four-tool cycle.
+	bar.add_child(_empty_hand)
+	_empty_hand.setup(preload("res://assets/ui/icons/tools/open_hand.svg"), ControlsHint.binding(&"unequip_tool"), slot_size)
+	_empty_hand.highlight(tools.equipped == null, 0.0)
+	_wheel.texture = preload("res://assets/ui/icons/controls/mouse_scroll.svg")
+	_wheel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_wheel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_wheel.custom_minimum_size = Vector2.ONE * roundf(slot_size * 0.5)
+	_wheel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.add_child(_wheel)
+	hints.toggled.connect(_update_wheel)
 	get_viewport().size_changed.connect(_resize)
 	# Wrapping changes the minimum height after the new width has settled.
 	subtitle.minimum_size_changed.connect(subtitle.reset_size, CONNECT_DEFERRED)
@@ -60,8 +74,13 @@ func _preferences() -> void:
 	reduced_motion = bool(Preferences.values["reduced"])
 	crosshair.motion = not reduced_motion
 	subtitle.add_theme_font_size_override("font_size", Preferences.FONT_SIZES[Preferences.values["size"]])
-	hints.guide.visible = bool(Preferences.values["hints"])
+	_update_wheel()
 	_resize()
+
+
+func _update_wheel() -> void:
+	_wheel.visible = bool(Preferences.values["hints"]) and not exit_row.visible and not hints.help.visible and not is_speaking()
+	bar.reset_size()
 
 
 func _resize() -> void:
@@ -74,7 +93,7 @@ func _resize() -> void:
 	layout.size = viewport / factor
 	bar.offset_bottom = -bottom_margin
 	bar.offset_top = -bottom_margin - slot_size
-	for item: Control in [hints.guide, subtitle, tool_name]:
+	for item: Control in [subtitle, tool_name]:
 		item.offset_bottom = -bottom_margin - slot_size - 32
 		item.reset_size()
 	_fit_subtitle()
@@ -83,7 +102,7 @@ func _resize() -> void:
 func repair_view(active: bool) -> void:
 	camera_distance.hide()
 	exit_row.visible = active
-	hints.set_quiet(active or is_speaking())
+	_update_wheel()
 	if not active:
 		prompt.modulate.a = 0.0
 	show_prompt("", &"")
@@ -112,9 +131,10 @@ func hint_tool(required: ToolDefinition) -> void:
 
 
 func show_name(tool: ToolDefinition) -> void:
-	hints.demonstrated()
+	var duration: float = 0.0 if reduced_motion else 0.17
+	_empty_hand.highlight(tool == null, duration)
 	for item: ToolDefinition in _slots:
-		_slots[item].highlight(item == tool, 0.0 if reduced_motion else 0.17)
+		_slots[item].highlight(item == tool, duration)
 	if _toast:
 		_toast.kill()
 	tool_name.modulate.a = 0.0
@@ -204,17 +224,17 @@ func place_prompt(third: bool, active: bool, point: Vector2) -> void:
 		prompt.position = pos.clamp(Vector2(20, 112), limit - prompt.size)
 
 
-func is_speaking() -> bool:
-	return _speech != null and _speech.is_running()
+func is_speaking(except_line: String = "") -> bool:
+	return _speech != null and _speech.is_running() and (except_line.is_empty() or _observation != except_line)
 
 
 func show_observation(line: String) -> void:
+	_observation = line
 	if _speech:
 		_speech.kill()
 	if _toast:
 		_toast.kill()
 	tool_name.modulate.a = 0.0
-	hints.set_quiet(true)
 	_speech = create_tween().set_trans(Tween.TRANS_SINE)
 	if subtitle.modulate.a > 0.0:
 		_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
@@ -222,7 +242,8 @@ func show_observation(line: String) -> void:
 	_speech.tween_property(subtitle, "modulate:a", 1.0, FADE_TIME)
 	_speech.tween_interval(maxf(2.0, line.length() / CHARACTERS_PER_SECOND))
 	_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
-	_speech.tween_callback(func() -> void: hints.set_quiet(exit_row.visible))
+	_speech.finished.connect(_update_wheel)
+	_update_wheel()
 
 
 func _set_line(line: String) -> void:

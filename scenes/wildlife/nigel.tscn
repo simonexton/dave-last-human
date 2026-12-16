@@ -6,6 +6,10 @@
 [ext_resource type="Script" path="res://scenes/wildlife/duck_audio.gd" id="audio"]
 [ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
 
+[ext_resource type="Script" path="res://scenes/wildlife/nigel_companion.gd" id="companion"]
+
+[ext_resource type="Script" path="res://scenes/wildlife/nigel_reactions.gd" id="reactions"]
+
 [sub_resource type="SphereShape3D" id="Body"]
 radius = 0.33
 
@@ -94,3 +98,9 @@ unit_size = 1.8
 pitch_scale = 1
 max_db = 0
 max_distance = 12
+
+[node name="Companion" type="Node" parent="."]
+script = ExtResource("companion")
+
+[node name="Reactions" type="Node" parent="."]
+script = ExtResource("reactions")

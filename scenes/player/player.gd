@@ -7,12 +7,17 @@ signal pause_requested
 @export var use_placeholder: bool = false
 
 @export_group("Movement")
-@export_range(0.1, 10.0, 0.1) var walk_speed: float = 3.6
-@export_range(0.1, 15.0, 0.1) var sprint_speed: float = 6.0
-@export_range(1.0, 60.0) var acceleration: float = 20.0
-@export_range(1.0, 60.0) var deceleration: float = 26.0
+@export_range(0.1, 10.0, 0.1) var walk_speed: float = 2.6
+@export_range(0.1, 15.0, 0.1) var sprint_speed: float = 5.5
+@export_range(1.0, 60.0) var acceleration: float = 16.0
+@export_range(1.0, 60.0) var deceleration: float = 32.0
+@export_range(1.0, 60.0) var turn_acceleration: float = 36.0
+@export_range(0.0, 0.85, 0.05) var speed_easing: float = 0.45
 @export_range(0.0, 1.0) var air_control: float = 0.25
 @export_range(0.1, 2.0, 0.05) var jump_height: float = 0.85
+
+@export_range(0.0, 0.3, 0.01, "suffix:s") var coyote_time: float = 0.12
+@export_range(0.0, 0.3, 0.01, "suffix:s") var jump_buffer: float = 0.12
 
 @export_group("View")
 ## Degrees per pixel of mouse movement.
@@ -23,6 +28,8 @@ signal pause_requested
 @onready var pivot: OrbitCamera = $CameraPivot
 @onready var perspective: PlayerPerspective = $Perspective
 var dave: DavePresentation
+var _grace: float = 0.0
+var _queued: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -53,21 +60,45 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var gravity: Vector3 = get_gravity()
-	if not is_on_floor():
-		velocity += gravity * delta
-	elif Input.is_action_just_pressed(&"jump"):
+	var grounded: bool = is_on_floor()
+	var pressed: bool = Input.is_action_just_pressed(&"jump")
+	if pressed:
+		_queued = jump_buffer
+	var launch: bool = (pressed or _queued > 0.0) and (grounded or _grace > 0.0)
+	if launch:
 		velocity.y = sqrt(2.0 * gravity.length() * jump_height)
+		_grace = 0.0
+		_queued = 0.0
+	elif not grounded:
+		velocity += gravity * delta
+		_grace = maxf(0.0, _grace - delta)
+	_queued = maxf(0.0, _queued - delta)
 
 	var axis: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var direction: Vector3 = basis * Vector3(axis.x, 0.0, axis.y)
 	var speed: float = sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed
-	var rate: float = deceleration if axis.is_zero_approx() else acceleration
-	if not is_on_floor():
-		rate *= air_control
 	var horizontal: Vector2 = Vector2(velocity.x, velocity.z)
-	horizontal = horizontal.move_toward(Vector2(direction.x, direction.z) * speed, rate * delta)
+	var target: Vector2 = Vector2(direction.x, direction.z) * speed
+	var rate: float = acceleration
+	if not grounded or launch:
+		# Carry takeoff velocity through a released stick/key. Steer with input.
+		rate = 0.0 if target.is_zero_approx() else air_control * acceleration
+	else:
+		# Brake into reversals without making normal starts equally abrupt.
+		if target.is_zero_approx() or horizontal.length() > target.length():
+			rate = deceleration
+		if not target.is_zero_approx() and not horizontal.is_zero_approx():
+			var alignment: float = horizontal.normalized().dot(target.normalized())
+			rate = lerpf(rate, turn_acceleration, 1.0 - smoothstep(0.0, 1.0, alignment))
+		var remaining: float = horizontal.distance_to(target)
+		rate *= lerpf(1.0 - speed_easing, 1.0, smoothstep(0.0, speed * 0.5, remaining))
+	horizontal = horizontal.move_toward(target, rate * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.y
+	var incoming: float = velocity.y
 	move_and_slide()
+	if grounded and not launch and not is_on_floor():
+		_grace = coyote_time
+	var impact: float = maxf(0.0, -incoming) if not grounded and is_on_floor() else 0.0
 	dave.global_position = global_position
-	dave.animate(delta, get_real_velocity(), is_on_floor(), walk_speed, sprint_speed)
+	dave.animate(delta, get_real_velocity(), is_on_floor(), walk_speed, sprint_speed, velocity.y, impact)

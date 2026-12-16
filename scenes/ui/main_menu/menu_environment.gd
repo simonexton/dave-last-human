@@ -6,6 +6,7 @@ const DuckAudio = preload("res://scenes/wildlife/duck_audio.gd")
 @export_range(0.0, 0.06, 0.001) var drift: float = 0.022
 @export_range(0.55, 0.75, 0.01) var subject_anchor: float = 0.68
 @export_range(0.1, 0.6, 0.01) var waddle_speed: float = NigelMotion.Stride.MENU_SPEED
+@onready var dave: DaveV2 = $Dave
 @onready var camera: Camera3D = $Camera
 @onready var duck: NigelMotion = $Nigel
 @onready var quack: AudioStreamPlayer3D = $Nigel/Quack
@@ -92,6 +93,7 @@ func _process(delta: float) -> void:
 	$Scenery/tree4/Crown.rotation.z = movement * sin(_time * 0.58)
 	_call -= delta
 	var reduced: bool = Preferences.values["reduced"] != 0
+	dave.update_secondary_idle(delta, not reduced and not SceneFade.busy)
 	if _call <= 0.0 and _motion == Motion.REST:
 		if not reduced:
 			duck.play(&"curious_tilt")

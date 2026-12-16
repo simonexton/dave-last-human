@@ -12,6 +12,7 @@ func _ready() -> void:
 
 
 func _show(tool: ToolDefinition) -> void:
+	dave.set_grip_pose(tool)
 	if _model:
 		_model.queue_free()
 	if tool:

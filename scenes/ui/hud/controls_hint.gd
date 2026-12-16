@@ -3,12 +3,7 @@ extends Control
 
 signal toggled
 
-@onready var guide: PanelContainer = $Guide
 @onready var help: PanelContainer = $Help
-var _fade: Tween
-var _used: bool = false
-var _started: bool = false
-var _quiet: bool = false
 
 
 static func binding(action: StringName) -> String:
@@ -39,14 +34,13 @@ static func label(value: String, cap: bool = false) -> Label:
 	return item
 
 
-func _row(parent: Container, key: String, description: String) -> void:
+func _row(parent: VBoxContainer, key: String, description: String) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	parent.add_child(row)
 	var keys: HBoxContainer = HBoxContainer.new()
 	row.add_child(keys)
-	if parent is VBoxContainer:
-		keys.custom_minimum_size.x = 106
-		keys.alignment = BoxContainer.ALIGNMENT_END
+	keys.custom_minimum_size.x = 106
+	keys.alignment = BoxContainer.ALIGNMENT_END
 	if key == "Scroll":
 		var mouse: TextureRect = TextureRect.new()
 		mouse.texture = preload("res://assets/ui/icons/controls/mouse_scroll.svg")
@@ -59,7 +53,6 @@ func _row(parent: Container, key: String, description: String) -> void:
 
 
 func _ready() -> void:
-	var strip: HBoxContainer = $Guide/Strip
 	var list: VBoxContainer = $Help/List
 	var selection: String = binding(&"tool_slot_1") + "–" + binding(&"tool_slot_4")
 	var movement: String = ""
@@ -73,38 +66,15 @@ func _ready() -> void:
 	_row(list, binding(&"primary_interact"), "Interact / Use tool")
 	_row(list, binding(&"exit_repair"), "Exit repair")
 	_row(list, binding(&"interact"), "Alternative interact")
-	for group: Container in [strip, list]:
-		_row(group, selection, "Select tool")
-		_row(group, binding(&"next_tool"), "Cycle tools")
-		_row(group, binding(&"unequip_tool"), "Put away")
+	_row(list, selection, "Select tool")
+	_row(list, binding(&"next_tool"), "Cycle tools")
+	_row(list, binding(&"unequip_tool"), "Put away")
 	_row(list, binding(&"release_mouse"), "Exit repair / Pause")
 	_row(list, binding(&"toggle_controls"), "Controls")
-	await get_tree().create_timer(0.65, false).timeout
-	_started = true
-	_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"toggle_controls"):
 		help.visible = not help.visible
 		toggled.emit()
-		_refresh()
 		get_viewport().set_input_as_handled()
-
-
-func demonstrated() -> void:
-	_used = true
-	_refresh()
-
-
-func set_quiet(value: bool) -> void:
-	_quiet = value
-	_refresh()
-
-
-func _refresh() -> void:
-	if _fade:
-		_fade.kill()
-	var show_guide: bool = _started and not _used and not _quiet and not help.visible
-	_fade = create_tween()
-	_fade.tween_property(guide, "modulate:a", 1.0 if show_guide else 0.0, 0.22 if show_guide else 0.12)

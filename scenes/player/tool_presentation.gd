@@ -91,7 +91,7 @@ func _pose(progress: float) -> void:
 	match _tool.motion:
 		ToolDefinition.Motion.TWIST:
 			offset = Vector3(-0.13, 0.07, -0.11) * reach
-			if focused_use:
+			if focused_use and _tool.working_point.is_zero_approx():
 				offset.x -= 0.31 * reach
 				offset.y -= 0.045 * reach
 			angles.z = -42.0 * sin(PI * smoothstep(0.22, 1.0, progress))
@@ -110,6 +110,16 @@ func _pose(progress: float) -> void:
 			angles.x = -32.0 * reach
 	grip.position = _tool.position_offset + offset
 	grip.rotation_degrees = _tool.rotation_offset + angles
+	if focused_use and _tool.motion == ToolDefinition.Motion.TWIST and not _tool.working_point.is_zero_approx():
+		# Approach from below, then rotate about the jaw gap through contact.
+		var engage: float = smoothstep(0.0, 0.38, progress) * (1.0 - smoothstep(0.72, 1.0, progress))
+		var approach: float = smoothstep(0.0, 0.6, engage)
+		var seat: float = smoothstep(0.45, 1.0, engage)
+		var centre: Vector3 = -(grip.basis * (_tool.working_point * _tool.scale))
+		centre -= grip.basis * Vector3(0.024, 0.06, 0.0) * (1.0 - seat)
+		centre.z = grip.position.z
+		grip.position = grip.position.lerp(centre, approach)
+		grip.position.y -= 0.055 * sin(PI * approach)
 
 
 func _process(delta: float) -> void:

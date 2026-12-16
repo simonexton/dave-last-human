@@ -21,19 +21,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("hint")
 
-[node name="Guide" type="PanelContainer" parent="Layout/Hints"]
-modulate = Color(1, 1, 1, 0)
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_type_variation = &"Plaque"
-
-[node name="Strip" type="HBoxContainer" parent="Layout/Hints/Guide"]
-theme_override_constants/separation = 24
-
 [node name="Help" type="PanelContainer" parent="Layout/Hints"]
 visible = false
 offset_left = 26.0
