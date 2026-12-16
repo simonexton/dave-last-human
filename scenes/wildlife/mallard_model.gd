@@ -26,6 +26,23 @@ var _weight: float = 0.0
 var _time: float = 0.0
 var _blink: float = 2.0
 var _wiggle: float = 3.0
+var _reach: Vector3
+var _drink_pitch: float
+var _rim_lift: float = 0.0
+
+
+func configure_size(factor: float) -> void:
+	scale = Vector3.ONE * factor
+	# The trough surface stays 49 cm above the apron regardless of duck size.
+	# Keep the crown above the rim and angle the shorter bill further down.
+	_drink_pitch = -0.82 - (1.0 - scale.y) * 0.75
+	var tip_offset: Vector3 = head.to_local(tip.global_position).rotated(Vector3.RIGHT, _drink_pitch)
+	_reach = Vector3(0, 0.493 / scale.y - tip_offset.y, -0.51 - (1.0 - scale.y) * 0.49)
+
+
+func approach_rim(distance: float) -> void:
+	# Lead with the head raised so the shorter duck clears the lip before leaning.
+	_rim_lift = (1.0 - smoothstep(0.05, 0.55, distance)) * (1.0 - scale.y) * 0.55
 
 
 func stride(distance: float) -> bool:
@@ -54,8 +71,9 @@ func pose(delta: float, walking: bool) -> void:
 	$Body/LeftWing.rotation.x = 0.08 * rock
 	$Body/RightWing.rotation.x = -0.08 * rock
 
-	var rest: Vector3 = Vector3(0, 0.765 + lift, -0.23 - absf(rock) * 0.04)
-	head.position = rest.lerp(Vector3(0, 0.78, -0.51), _lean)
+	var rest: Vector3 = Vector3(0, 0.765 + lift + _rim_lift, -0.23 - absf(rock) * 0.04)
+	head.position = rest.lerp(_reach, _lean)
+	head.position.y = lerpf(rest.y, _reach.y, smoothstep(0.0, 0.4, _lean))
 	var gaze: Vector3 = Vector3(_pitch, 0, 0) if drinking else aim
 	head.rotation = head.rotation.lerp(gaze, minf(1.0, 9.0 * delta))
 	if drinking and _lean > 0.95:
@@ -85,7 +103,7 @@ func drink() -> void:
 	var motion: Tween = create_tween().set_speed_scale(drink_speed)
 	motion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	motion.tween_property(self, "_lean", 1.0, 0.54)
-	motion.tween_property(self, "_pitch", -0.82, 0.43)
+	motion.tween_property(self, "_pitch", _drink_pitch, 0.43)
 	motion.tween_callback(_touch_water)
 	motion.tween_interval(0.28)
 	motion.tween_property(self, "_pitch", 0.0, 0.36)

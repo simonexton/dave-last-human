@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/dave/dave_v2.gd" id="presentation"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/dave/dave_v2.glb" id="model"]
+
+[node name="DaveV2" type="Node3D"]
+script = ExtResource("presentation")
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0.012, 0)
+rotation = Vector3(0, 3.14159265, 0)
+scale = Vector3(1.79077, 1.79077, 1.79077)
+
+[node name="RightGrip" type="Marker3D" parent="."]
+position = Vector3(0, 0.045, 0)
+rotation_degrees = Vector3(24.83, -103.79, 175.95)

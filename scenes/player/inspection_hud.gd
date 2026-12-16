@@ -5,46 +5,187 @@ const FOCUS_TIME: float = 0.14
 const FADE_TIME: float = 0.2
 const CHARACTERS_PER_SECOND: float = 16.0
 
-@onready var crosshair: Panel = $Crosshair
-@onready var prompt: Label = $Prompt
-@onready var caption: CenterContainer = $Caption
-@onready var subtitle: Label = $Caption/Subtitle
+@export_range(0.75, 1.5, 0.05) var hud_scale: float = 1.0
+@export var reduced_motion: bool = false
+@export_range(64, 96) var slot_size: int = 76
+@export_range(10, 24) var slot_gap: int = 14
+@export_range(20, 60) var bottom_margin: int = 32
 
-@onready var notice: Label = $Notice
+@onready var layout: Control = $Layout
+@onready var bar: HBoxContainer = $Layout/Bar
+@onready var hints: ControlsHint = $Layout/Hints
+@onready var crosshair: RepairIndicator = $Layout/Crosshair
+@onready var prompt: PanelContainer = $Layout/Prompt
+@onready var primary: HBoxContainer = $Layout/Prompt/Rows/Primary
+@onready var mouse_icon: TextureRect = $Layout/Prompt/Rows/Primary/Mouse
+@onready var keycap: Label = $Layout/Prompt/Rows/Primary/Key
+@onready var action: Label = $Layout/Prompt/Rows/Primary/Action
+@onready var divider: ColorRect = $Layout/Prompt/Rows/Divider
+@onready var exit_row: HBoxContainer = $Layout/Prompt/Rows/Exit
+@onready var subtitle: Label = $Layout/Subtitle
+@onready var notice: PanelContainer = $Layout/Notice
+@onready var tool_name: Label = $Layout/ToolName
+@onready var tools: ToolController = $"../ToolController"
+
 var _notice_fade: Tween
 var _focus: Tween
 var _speech: Tween
+var _marker: Tween
+var _toast: Tween
+var _third: bool = false
+var _show_marker: bool = true
+var _slots: Dictionary[ToolDefinition, ToolSlot] = {}
 
 
 func _ready() -> void:
-	get_viewport().size_changed.connect(_fit_subtitle)
-	subtitle.minimum_size_changed.connect(caption.reset_size, CONNECT_DEFERRED)
+	Preferences.changed.connect(_preferences)
+	bar.add_theme_constant_override("separation", slot_gap)
+	for i: int in tools.tools.size():
+		var tool: ToolDefinition = tools.tools[i]
+		var slot: ToolSlot = ToolSlot.new()
+		bar.add_child(slot)
+		slot.setup(tool, _slot_key(tool), slot_size)
+		_slots[tool] = slot
+		slot.highlight(tool == tools.equipped, 0.0)
+	get_viewport().size_changed.connect(_resize)
+	# Wrapping changes the minimum height after the new width has settled.
+	subtitle.minimum_size_changed.connect(subtitle.reset_size, CONNECT_DEFERRED)
+	_preferences()
+
+
+func _preferences() -> void:
+	hud_scale = Preferences.values["hud"] * 0.01
+	reduced_motion = bool(Preferences.values["reduced"])
+	crosshair.motion = not reduced_motion
+	subtitle.add_theme_font_size_override("font_size", Preferences.FONT_SIZES[Preferences.values["size"]])
+	hints.guide.visible = bool(Preferences.values["hints"])
+	_resize()
+
+
+func _resize() -> void:
+	# Canvas-items stretch already scales the viewport. Work in design units
+	# with a small legibility boost on lower resolution displays.
+	var viewport: Vector2 = get_viewport().get_visible_rect().size
+	var boost: float = clampf(1080.0 / maxf(get_window().size.y, 1), 1.0, 1.2)
+	var factor: float = minf(viewport.y / 1080.0 * boost * hud_scale, viewport.x / 1000.0)
+	layout.scale = Vector2.ONE * factor
+	layout.size = viewport / factor
+	bar.offset_bottom = -bottom_margin
+	bar.offset_top = -bottom_margin - slot_size
+	for item: Control in [hints.guide, subtitle, tool_name]:
+		item.offset_bottom = -bottom_margin - slot_size - 32
+		item.reset_size()
+	_fit_subtitle()
+
+
+func repair_view(active: bool) -> void:
+	exit_row.visible = active
+	hints.set_quiet(active or is_speaking())
+	if not active:
+		prompt.modulate.a = 0.0
+	show_prompt("", &"")
+
+
+func _slot_key(tool: ToolDefinition) -> String:
+	var index: int = tools.tools.find(tool)
+	if index < 0:
+		return ""
+	return ControlsHint.binding(StringName("tool_slot_%d" % (index + 1)))
+
+
+func _required_key() -> String:
+	var repair: Repairable = tools.ray.active_repair
+	if not repair:
+		return ""
+	var step: RepairStepDefinition = repair.current_step()
+	if not step or step.required_tool == tools.equipped:
+		return ""
+	return _slot_key(step.required_tool)
+
+
+func hint_tool(required: ToolDefinition) -> void:
+	if _slots.has(required):
+		_slots[required].hint(not reduced_motion)
+
+
+func show_name(tool: ToolDefinition) -> void:
+	hints.demonstrated()
+	for item: ToolDefinition in _slots:
+		_slots[item].highlight(item == tool, 0.0 if reduced_motion else 0.17)
+	if _toast:
+		_toast.kill()
+	tool_name.modulate.a = 0.0
+	if not tool or is_speaking():
+		return
+	tool_name.text = tool.display_name
+	tool_name.reset_size()
+	var y: float = layout.size.y - bottom_margin - slot_size - 32 - tool_name.size.y
+	tool_name.position.y = y if reduced_motion else y + 7
+	_toast = create_tween().set_trans(Tween.TRANS_SINE)
+	_toast.tween_property(tool_name, "modulate:a", 1.0, 0.16).set_delay(0.12)
+	_toast.parallel().tween_property(tool_name, "position:y", y, 0.28)
+	_toast.tween_interval(1.15)
+	_toast.tween_property(tool_name, "modulate:a", 0.0, FADE_TIME)
 
 
 func show_notice(message: String) -> void:
 	if _notice_fade:
 		_notice_fade.kill()
-	notice.text = message
-	_notice_fade = create_tween()
+	$Layout/Notice/Row/Text.text = message
+	notice.reset_size()
+	notice.pivot_offset = notice.size * 0.5
+	notice.scale = Vector2.ONE * (1.0 if reduced_motion else 0.88)
+	_notice_fade = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_notice_fade.tween_property(notice, "modulate:a", 1.0, FADE_TIME)
-	_notice_fade.tween_interval(2.0)
+	_notice_fade.parallel().tween_property(notice, "scale", Vector2.ONE, FADE_TIME)
+	_notice_fade.tween_interval(2.1)
 	_notice_fade.tween_property(notice, "modulate:a", 0.0, FADE_TIME)
 
 
-func show_prompt(action: String, contextual: bool) -> void:
-	var available: bool = not action.is_empty()
+func show_prompt(value: String, binding: StringName) -> void:
+	var available: bool = not value.is_empty()
+	divider.visible = available and exit_row.visible
+	# Keep the exit row in the same panel even while the ray has no target.
+	primary.visible = available or not exit_row.visible
 	if available:
-		var bindings: Array[InputEvent] = InputMap.action_get_events(&"interact")
-		var key: InputEventKey = bindings[0] as InputEventKey if not bindings.is_empty() else null
-		var hint: String = OS.get_keycode_string(key.physical_keycode) if key else ""
-		prompt.text = "[%s] %s" % [hint, action] if hint and not contextual else action
-		prompt.reset_size()
+		mouse_icon.visible = not binding.is_empty()
+		keycap.text = _required_key() if binding.is_empty() else ""
+		keycap.visible = not keycap.text.is_empty()
+		action.text = value
+	prompt.reset_size()
 	if _focus:
 		_focus.kill()
-	_focus = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	_focus.tween_property(prompt, "modulate:a", 1.0 if available else 0.0, FOCUS_TIME)
-	var size: float = 1.4 if available else 1.0
-	_focus.tween_property(crosshair, "scale", Vector2.ONE * size, FOCUS_TIME)
+	_focus = create_tween().set_trans(Tween.TRANS_SINE)
+	_focus.tween_property(prompt, "modulate:a", 1.0 if available or exit_row.visible else 0.0, FOCUS_TIME)
+
+
+func place_prompt(third: bool, active: bool, point: Vector2) -> void:
+	var show_marker: bool = not third or active
+	if show_marker != _show_marker:
+		_show_marker = show_marker
+		if _marker:
+			_marker.kill()
+		_marker = create_tween()
+		_marker.tween_property(crosshair, "modulate:a", 1.0 if show_marker else 0.0, FOCUS_TIME)
+	if not third:
+		crosshair.position = layout.size * 0.5
+	elif active:
+		point /= layout.scale
+		if _third and crosshair.modulate.a > 0.01 and not reduced_motion:
+			point = crosshair.position.lerp(point, 1.0 - exp(-22.0 * get_physics_process_delta_time()))
+		crosshair.position = point
+	_third = third
+	if active or exit_row.visible:
+		var pos: Vector2 = crosshair.position + Vector2(36 if not third else 20, -prompt.size.y * 0.5)
+		if exit_row.visible:
+			# Keep the exit row stationary when the primary row disappears.
+			pos = layout.size * 0.5 + Vector2(36, 36 - prompt.size.y)
+		if pos.x + prompt.size.x > layout.size.x - 20:
+			pos.x = crosshair.position.x - prompt.size.x - 20
+		var limit: Vector2 = Vector2(layout.size.x - 20, bar.position.y - 155)
+		if hints.help.visible and pos.y < hints.help.get_rect().end.y + 12:
+			pos.x = maxf(pos.x, hints.help.get_rect().end.x + 12)
+		prompt.position = pos.clamp(Vector2(20, 112), limit - prompt.size)
 
 
 func is_speaking() -> bool:
@@ -54,13 +195,18 @@ func is_speaking() -> bool:
 func show_observation(line: String) -> void:
 	if _speech:
 		_speech.kill()
+	if _toast:
+		_toast.kill()
+	tool_name.modulate.a = 0.0
+	hints.set_quiet(true)
 	_speech = create_tween().set_trans(Tween.TRANS_SINE)
-	if caption.modulate.a > 0.0:
-		_speech.tween_property(caption, "modulate:a", 0.0, FADE_TIME)
+	if subtitle.modulate.a > 0.0:
+		_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
 	_speech.tween_callback(_set_line.bind(line))
-	_speech.tween_property(caption, "modulate:a", 1.0, FADE_TIME)
+	_speech.tween_property(subtitle, "modulate:a", 1.0, FADE_TIME)
 	_speech.tween_interval(maxf(2.0, line.length() / CHARACTERS_PER_SECOND))
-	_speech.tween_property(caption, "modulate:a", 0.0, FADE_TIME)
+	_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
+	_speech.tween_callback(func() -> void: hints.set_quiet(exit_row.visible))
 
 
 func _set_line(line: String) -> void:
@@ -73,6 +219,5 @@ func _fit_subtitle() -> void:
 	var font_size: int = subtitle.get_theme_font_size("font_size")
 	var width: float = font.get_string_size(subtitle.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	width += subtitle.get_theme_stylebox("normal").get_minimum_size().x
-	# Establish the wrap width before measuring the new line's height.
-	var wrap_width: float = minf(ceilf(width) + 2.0, get_viewport().get_visible_rect().size.x * 0.85)
-	subtitle.custom_minimum_size.x = wrap_width
+	subtitle.custom_minimum_size.x = minf(ceilf(width) + 2.0, minf(800, layout.size.x * 0.82))
+	subtitle.reset_size()

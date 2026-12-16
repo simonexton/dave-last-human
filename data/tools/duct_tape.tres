@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="def"]
 [ext_resource type="PackedScene" path="res://scenes/tools/duct_tape.tscn" id="model"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/icons/tools/duct_tape.svg" id="icon"]
+
 [resource]
 script = ExtResource("def")
+inventory_icon = ExtResource("icon")
 id = &"duct_tape"
 display_name = "Duct Tape"
 description = "Silver tape with the end already found."
@@ -14,3 +17,5 @@ rotation_offset = Vector3(12, -25, -12)
 scale = Vector3(0.82, 0.82, 0.82)
 motion = 2
 use_duration = 0.46
+hand_rotation_degrees = Vector3(-45, 0, 0)
+hand_scale = Vector3(0.72, 0.72, 0.72)

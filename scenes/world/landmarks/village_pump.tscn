@@ -191,7 +191,7 @@ shape = SubResource("BoxShape3D_11")
 script = ExtResource("inspect")
 repair = NodePath("../Repairable")
 interaction_id = &"village_pump"
-display_name = "Village Water Pump"
+display_name = "Water Pump"
 observations = Array[String](["Well, that's thoroughly buggered.","Looks like somebody's had a go at fixing this. Unfortunately.","Could probably sort that out with a spanner."])
 
 [node name="Repairable" type="Node" parent="."]

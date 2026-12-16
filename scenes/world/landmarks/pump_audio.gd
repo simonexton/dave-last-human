@@ -14,6 +14,7 @@ func _ready() -> void:
 
 
 func _prepare(player: AudioStreamPlayer3D, seconds: float) -> void:
+	player.bus = &"SFX"
 	if player.stream:
 		return
 	var clip: AudioStreamWAV = AudioStreamWAV.new()

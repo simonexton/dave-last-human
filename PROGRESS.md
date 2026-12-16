@@ -2,37 +2,49 @@
 
 ## Current Development Status
 
-Milestone 1 is a playable greybox vertical slice. Use **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). No plugins are required.
+Playable Milestone 1 greybox. **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). No plugins required.
 
-Phases 1.1–1.5 have passed player testing and received approval. **Phase 1.5b is implemented and awaiting player approval.**
+Player-approved phases include 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await review.**
 
 ## Completed Phases
 
-- **1.1 — First-person movement.** Dave can walk, sprint, jump and look around the route from the campervan to the village green. Escape releases the pointer while the world keeps running.
-- **1.2 — Inspection and dialogue.** A central interaction ray drives contextual prompts. Press E to inspect nearby objects and see Dave’s subtitled observations.
-- **1.3 — First-person tools.** Number keys and the mouse wheel select the adjustable spanner, feather duster, duct tape or digestive biscuit. Held tools have selection and use animations. Q unequips.
-- **1.4 — Tactile repairs.** Inspect the pump, hold left click with the duster for four seconds, then aim at the brass bolt and complete three spanner turns. Cleaning pauses when aim is lost. Wrong tools prompt hints.
-- **1.5 — Functional water pump.** Press E with any tool or empty hands. Three strokes take 5.4 seconds. The first use fills the trough and triggers one observation. Repeat uses skip priming. Operations cannot overlap. Movement and camera control remain available.
-- **1.5b — First wildlife encounter.** After the first pump observation, Nigel waddles from behind a wall to the trough. The one-time exchange waits for Dave to be nearby with a clear view. Nigel stays, drinks and looks around. Press E to cycle four duck observations after the exchange.
+- **1.1–1.3 — Exploration.** Walk, sprint, jump and inspect objects. Numbers and wheel select tools. Q unequips.
+- **1.4 — Tactile repairs.** Dust for four seconds, then tighten the brass bolt three times. Losing aim pauses cleaning. Wrong tools prompt hints.
+- **1.5 — Water pump.** Any tool works. Three strokes fill the trough in 5.4 seconds. Repeats skip priming.
+- **1.5b — Wildlife.** After the pump observation Nigel arrives, drinks and unlocks four inspections. Dialogue requires proximity and visibility.
+- **1.5c–1.5d — Camera.** Third-person shoulder view, contextual markers, proximity fading and first-person repairs. V toggles development views. Repair exits preserve progress and tools.
+- **1.5e — Dave V2.** Rigged 1.75 m Dave with procedural fallback.
+- **1.5f — HUD.** Illustrated tools, H controls, repair feedback and subtitles support scaling and reduced motion.
+- **1.5f.1–2 — Interaction.** Left-click inspects, enters repair, resumes, operates or uses tools. E also interacts. The tooltip combines tool keys and right-click exit.
+- **1.5g — Menus.** F5 opens the menu. F6 on Main starts gameplay. Escape exits repairs before pausing.
+- **2.1 — World and story planned.** Five chapters. Visitor map guides atmosphere.
+- **2.2 — Characters planned.** Dave, Nigel and Professor Arthur Pemberton established. Eight other residents and optional stories proposed.
+- **Stage 2.3 — Level design planning complete.** Proposed 500 × 500 m layout B connects eight districts on foot without the shortcut. Opening greybox unbuilt. Check camera clearance, terrain seams and Nigel’s alignment with the trough.
 
 ## Current Architecture
 
-Strictly typed GDScript and scene-local components handle gameplay. A `CharacterBody3D` owns the camera, interaction ray and tool controller. Signals drive HUD prompts, subtitles and repair feedback.
+One player serves both views. `InteractionRay` resolves prompts and presses using Dave’s reach and sightlines.
 
-Shared resources define tools and ordered repair steps. Each `Repairable` owns its progress. Pump operation extends `Interactable` and unlocks on repair completion. The pump owns its effects and `has_operated` state.
+`SceneFade` handles scene changes. `Preferences` stores settings in `user://settings.cfg`. Menu wildlife and ambience are independent.
 
-A separate encounter controller receives `first_operated(pump_id)`, tracks the encounter stage and coordinates subtitles. Nigel follows editable markers. His model is separate from his behaviour. An inspection area lets players walk past freely.
+`DavePresentation` isolates visuals from physics. V2 corrects hip offsets, plays one hop per jump and attaches tools to `mixamorig_RightHand`.
+
+Resources define tools and steps. Each `Repairable` owns progress. Pump operation extends `Interactable`.
+
+`first_operated(pump_id)` triggers Nigel’s encounter. Its controller coordinates subtitles.
 
 ## Known Issues and Technical Debt
 
+- Temporary logo and standing Dave await final artwork, deckchair and tea.
 - Repair progress, trough fill and Nigel last for the current session. Save/load remains planned.
-- The primitive model and procedural sounds are placeholders. Pump sounds were reported inaudible. All six played through Master in testing. Local levels and decay were adjusted. Speaker output remains unconfirmed.
+- Pump sounds were reported inaudible. All six now route through SFX to Master. Adjusted levels still need speaker testing.
 - The drinking pose and final marker depend on the current trough dimensions and water height.
+- Feet may slide. Dave’s grip needs refinement. Tools follow the hand but fingers do not close around handles. Camera obstruction shapes are approximate.
 
 ## Pending Playtesting
 
-Check pump audibility, quack direction and volume, waddle, drinking contact, ripple visibility and comic timing. Walk away, return and inspect Nigel after the exchange.
+Check menu framing, focus, fullscreen, VSync, ambient levels, HUD readability, hint timing, audio balance, foot contact, blends, jumps, grips, shoulder framing, repair exits and Nigel’s size. One automated run missed Nigel’s prompt. Subsequent checks passed.
 
 ## Next Planned Phase
 
-Await Phase 1.5b feedback and explicit project owner approval for the next phase.
+Await player feedback and explicit project owner approval before proceeding.

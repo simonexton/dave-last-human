@@ -3,6 +3,7 @@ extends Node3D
 enum Stage { WAITING, DELAY, APPROACH, BESIDE, LOOK, THANKS, QUESTION, RESPONSE, RIGHT, RESUME, DONE }
 
 @export var hud: InspectionHud
+@export var observer: Node3D
 @export var duck_scene: PackedScene = preload("res://scenes/wildlife/nigel.tscn")
 @export_range(1.0, 10.0, 0.25) var viewing_distance: float = 5.0
 @export_group("Timing")
@@ -53,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	if stage == Stage.RESPONSE and duck.model.drinking:
 		return
 	if stage in [Stage.LOOK, Stage.RESPONSE, Stage.RIGHT]:
-		duck.watch(camera)
+		duck.watch(observer)
 	if hud.is_speaking():
 		return
 	_remaining -= delta
@@ -92,6 +93,7 @@ func _physics_process(delta: float) -> void:
 func _introduce() -> void:
 	stage = Stage.APPROACH
 	duck = duck_scene.instantiate() as Nigel
+	duck.observer = observer
 	add_child(duck)
 	duck.arrived.connect(_arrived, CONNECT_ONE_SHOT)
 	duck.approach(_route)
@@ -105,7 +107,9 @@ func _arrived() -> void:
 
 func _in_view(camera: Camera3D) -> bool:
 	var point: Vector3 = duck.model.head.global_position
-	if camera.global_position.distance_to(point) > viewing_distance or not camera.is_position_in_frustum(point):
+	if (point - observer.global_position).dot(-observer.global_basis.z) < 0.0:
+		return false
+	if observer.global_position.distance_to(point) > viewing_distance or not camera.is_position_in_frustum(point):
 		return false
 	var sight: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(camera.global_position, point, 1)
 	return get_world_3d().direct_space_state.intersect_ray(sight).is_empty()

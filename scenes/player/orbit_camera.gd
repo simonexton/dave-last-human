@@ -1,0 +1,107 @@
+class_name OrbitCamera
+extends Node3D
+
+signal arm_changed(length: float)
+
+@export_range(1.0, 8.0, 0.1) var distance: float = 4.5
+@export_range(0.7, 2.0, 0.05) var target_height: float = 1.3
+@export_range(45.0, 100.0) var orbit_fov: float = 65.0
+@export_range(-1.0, 1.0, 0.05) var shoulder_offset: float = 0.35
+@export_range(-80.0, 0.0) var min_pitch: float = -60.0
+@export_range(0.0, 70.0) var max_pitch: float = 30.0
+@export var initial_pitch: float = -14.0
+@export_range(0.01, 1.0, 0.01) var sensitivity_x: float = 0.13
+@export_range(0.01, 1.0, 0.01) var sensitivity_y: float = 0.11
+@export_range(0.0, 0.12, 0.005, "suffix:s") var orbit_smoothing: float = 0.025
+@export_range(2.0, 40.0, 0.5) var recovery_speed: float = 9.0
+@export_range(0.1, 0.5, 0.01) var transition_time: float = 0.24
+@export_range(0.1, 1.0, 0.01) var repair_entry_time: float = 0.3
+@export_range(0.1, 1.0, 0.01) var repair_exit_time: float = 0.45
+
+@onready var camera: Camera3D = $Camera3D
+@onready var player: CharacterBody3D = get_parent() as CharacterBody3D
+var third_person: bool = false
+var transitioning: bool = false
+var _eye_height: float
+var _first_fov: float
+var _fraction: float = 0.0
+var _clearance: float = 1.0
+var _probe: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+var _start: Vector2
+var _end: Vector2
+var _pending_look: Vector2 = Vector2.ZERO
+var _duration: float
+
+
+func configure(height: float, fov: float, third: bool) -> void:
+	_eye_height = height
+	_first_fov = fov
+	var sphere: SphereShape3D = SphereShape3D.new()
+	sphere.radius = 0.16
+	_probe.shape = sphere
+	_probe.collision_mask = 1 | 16
+	_probe.collide_with_areas = true
+	_probe.exclude = [player.get_rid()]
+	third_person = third
+	_fraction = 1.0 if third else 0.0
+	rotation.x = deg_to_rad(initial_pitch) if third else 0.0
+	position.y = target_height if third else height
+	camera.fov = orbit_fov if third else fov
+
+
+func look(motion: Vector2, sensitivity: float) -> void:
+	if transitioning:
+		return
+	if third_person:
+		_pending_look -= motion * Vector2(deg_to_rad(sensitivity_x), deg_to_rad(sensitivity_y))
+	else:
+		player.rotate_y(-motion.x * deg_to_rad(sensitivity))
+		rotation.x = clampf(rotation.x - motion.y * deg_to_rad(sensitivity), -deg_to_rad(89.0), deg_to_rad(89.0))
+
+
+func _limit(pitch: float) -> float:
+	return clampf(pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+
+
+func change_view(third: bool, angles: Vector2, repair: bool = false) -> void:
+	if transitioning or third == third_person:
+		return
+	_duration = transition_time
+	if repair:
+		_duration = repair_exit_time if third else repair_entry_time
+	_pending_look = Vector2.ZERO
+	third_person = third
+	transitioning = true
+	_start = Vector2(player.rotation.y, rotation.x)
+	_end = Vector2(angles.x, _limit(angles.y) if third else angles.y)
+
+
+func _physics_process(delta: float) -> void:
+	if transitioning:
+		var goal: float = 1.0 if third_person else 0.0
+		_fraction = move_toward(_fraction, goal, delta / _duration)
+		var progress: float = smoothstep(0.0, 1.0, 1.0 - absf(goal - _fraction))
+		player.rotation.y = lerp_angle(_start.x, _end.x, progress)
+		rotation.x = lerpf(_start.y, _end.y, progress)
+		transitioning = _fraction != goal
+	elif third_person and not _pending_look.is_zero_approx():
+		var weight_look: float = 1.0 if orbit_smoothing == 0.0 else 1.0 - exp(-delta / orbit_smoothing)
+		var turn: Vector2 = _pending_look * weight_look
+		_pending_look -= turn
+		player.rotate_y(turn.x)
+		rotation.x = _limit(rotation.x + turn.y)
+	var weight: float = smoothstep(0.0, 1.0, _fraction)
+	position.y = lerpf(_eye_height, target_height, weight)
+	camera.fov = lerpf(_first_fov, orbit_fov, weight)
+	if weight == 0.0:
+		camera.position = Vector3.ZERO
+		arm_changed.emit(0.0)
+		return
+	# Sweep the near plane back from Dave. Retract immediately and ease back out.
+	var arm: Vector3 = Vector3(shoulder_offset, 0, distance) * weight
+	_probe.transform = Transform3D(Basis.IDENTITY, global_position)
+	_probe.motion = global_basis * arm
+	var safe: float = get_world_3d().direct_space_state.cast_motion(_probe)[0]
+	_clearance = minf(safe, lerpf(_clearance, safe, 1.0 - exp(-recovery_speed * delta)))
+	camera.position = arm * _clearance
+	arm_changed.emit(camera.position.length())

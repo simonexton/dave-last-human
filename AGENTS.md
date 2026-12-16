@@ -15,6 +15,43 @@ technical architecture, coding conventions and milestones.
 - Report any conflicts between implementation requirements
   and the Project Bible.
 
+## Creative References
+
+Consult the relevant Stage 2.1–2.3 references before working on related features.
+
+- Read `docs/WORLD_BIBLE.md` for Muddlecombe’s districts, cast, art,
+  sound and the lasting effects of repairs.
+- Read `docs/STORY_BIBLE.md` for narrative continuity, dialogue, clues
+  and reveal timing. Keep internal spoilers out of menus, store copy
+  and early objectives.
+- Read `docs/CHARACTERS.md` alongside the world, story and map references
+  for relevant gameplay, dialogue, quests, character work and environmental
+  storytelling. Dave, Nigel and Professor Arthur Pemberton are established.
+  Treat the eight additional residents, their names, prop text and optional
+  storylines as proposals. Keep required mystery clues accessible without
+  completing optional stories.
+- Read `docs/WORLD_MAP.md` for proposed layout, routes, sightlines
+  and greybox dimensions. Treat these as proposals for playtesting.
+- For level design, terrain, traversal and placement, use layout B in
+  `docs/LEVEL_DESIGN.md` where it differs from layout A. Review
+  `docs/VALLEY_PLAN.png` and `docs/VALLEY_PLAN.svg` for composition.
+  Use `docs/VALLEY_ROUTES.json` for proposed pump-relative XYZ positions
+  and elevations in metres (+X east, +Y up, −Z north). Keep it design-only.
+- Plan continuous outdoor walks across eight connected districts and
+  selected enterable buildings. Start on foot. A gentle day/night cycle
+  is planned for later. Unlockable transport remains optional.
+  The opening greybox needs separate approval and its own F6 test scene.
+  Preserve F5, the menu and the existing playable village.
+- Review `docs/MUDDLECOMBE.png` for visual character and landmark
+  relationships. Use the written references for distances, routes
+  and the state of the village on Dave’s first morning.
+
+The story bible records approved decisions on the disappearance,
+chapter arc and ending that PROJECT_BIBLE.md still lists as TBD.
+Distinguish approved direction from working proposals and open questions.
+Check PROGRESS.md for implemented features. Creative planning alone
+does not authorise implementation or changes to the existing village.
+
 ## Phase Completion Reports
 
 After completing each development phase, provide a

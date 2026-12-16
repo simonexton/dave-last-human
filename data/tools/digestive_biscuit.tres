@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="def"]
 [ext_resource type="PackedScene" path="res://scenes/tools/digestive_biscuit.tscn" id="model"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/icons/tools/digestive.svg" id="icon"]
+
 [resource]
 script = ExtResource("def")
+inventory_icon = ExtResource("icon")
 id = &"digestive_biscuit"
 display_name = "Digestive Biscuit"
 description = "A plain digestive. Excellent with tea."
@@ -14,3 +17,6 @@ rotation_offset = Vector3(-12, -18, 11)
 scale = Vector3(1, 1, 1)
 motion = 3
 use_duration = 0.78
+hand_position = Vector3(0.02, 0, -0.03)
+hand_rotation_degrees = Vector3(0, 25, 0)
+hand_scale = Vector3(0.7, 0.7, 0.7)

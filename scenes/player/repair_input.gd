@@ -1,6 +1,8 @@
 extends Node
 
 signal notice_requested(message: String)
+signal tool_hint(required: ToolDefinition)
+signal step_finished(turns: int)
 
 @export var tools: ToolController
 var _held: Interactable
@@ -12,6 +14,7 @@ func _ready() -> void:
 	tools.tool_used.connect(_used)
 	tools.tool_changed.connect(_cancel)
 	tools.presentation.contact.connect(_contact)
+	get_window().focus_exited.connect(_cancel)
 
 
 func _cancel(_tool: ToolDefinition = null) -> void:
@@ -21,6 +24,8 @@ func _cancel(_tool: ToolDefinition = null) -> void:
 
 func _pressed(target: Interactable) -> void:
 	_held = null
+	if not tools.ray.active_repair or tools.ray.suspended:
+		return
 	if not target or not target.enabled or not target.repair:
 		return
 	var step: RepairStepDefinition = target.repair.current_step()
@@ -29,6 +34,8 @@ func _pressed(target: Interactable) -> void:
 
 
 func _used(tool_id: StringName, target: Interactable) -> void:
+	if not tools.ray.active_repair or tools.ray.suspended:
+		return
 	if not target or not target.enabled or not target.repair:
 		return
 	var repair: Repairable = target.repair
@@ -38,6 +45,7 @@ func _used(tool_id: StringName, target: Interactable) -> void:
 	if step.required_tool != tools.equipped:
 		var hint: String = repair.hint(tool_id)
 		if not hint.is_empty():
+			tool_hint.emit(step.required_tool)
 			tools.ray.observation_requested.emit(hint)
 	elif step.matches(tools.equipped, tools.ray.get_collider() as Node):
 		tools.presentation.focused_use = true
@@ -46,10 +54,10 @@ func _used(tool_id: StringName, target: Interactable) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not tools.ray.active_repair or tools.ray.suspended or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_cancel()
 		return
-	if not Input.is_action_pressed(&"use_tool"):
+	if not Input.is_action_pressed(&"primary_interact"):
 		_held = null
 	if not is_instance_valid(_held) or _held != tools.ray.current_target() or not _held.enabled:
 		return
@@ -64,7 +72,7 @@ func _physics_process(delta: float) -> void:
 func _contact() -> void:
 	var target: Interactable = _pending
 	_pending = null
-	if is_instance_valid(target) and target.enabled and target == tools.ray.current_target():
+	if is_instance_valid(target) and target.enabled and target.repair == tools.ray.active_repair and target == tools.ray.current_target():
 		_advance(target.repair, RepairStepDefinition.Action.CLICK, 0.0)
 
 
@@ -74,6 +82,7 @@ func _advance(repair: Repairable, action: RepairStepDefinition.Action, delta: fl
 	if not line.is_empty():
 		tools.ray.observation_requested.emit(line)
 	if step != repair.current_step():
+		step_finished.emit(step.action_count if action == RepairStepDefinition.Action.CLICK else 0)
 		_held = null
 		if not repair.current_step():
 			notice_requested.emit(repair.definition.completion_notice)

@@ -3,6 +3,7 @@ extends Resource
 
 @export var id: StringName
 @export var inspection_line: String
+@export var repair_prompt: String = "Resume repair"
 @export var steps: Array[RepairStepDefinition] = []
 @export var completion_notice: String
 @export var completed_inspection: String

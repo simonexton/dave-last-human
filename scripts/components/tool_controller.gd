@@ -16,10 +16,10 @@ var _slot: int = -1
 func _ready() -> void:
 	tool_changed.connect(presentation.show_tool)
 	tool_changed.connect(ray.set_tool)
+	ray.tool_requested.connect(_use)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Children receive unhandled input before Player handles mouse recapture.
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventMouseMotion or not event.is_pressed() or event.is_echo():
@@ -30,17 +30,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cycle(1)
 	elif event.is_action_pressed(&"previous_tool"):
 		_cycle(-1)
-	elif event.is_action_pressed(&"use_tool"):
-		if equipped:
-			use_pressed.emit(ray.current_target())
-		if equipped and presentation.try_use():
-			tool_used.emit(equipped.id, ray.current_target())
 	else:
 		for index: int in range(tools.size()):
 			var action: StringName = StringName("tool_slot_%d" % (index + 1))
 			if InputMap.has_action(action) and event.is_action_pressed(action):
 				_select(-1 if index == _slot else index)
 				return
+
+
+func _use(target: Interactable) -> void:
+	if equipped:
+		use_pressed.emit(target)
+		if presentation.try_use():
+			tool_used.emit(equipped.id, target)
 
 
 func _cycle(step: int) -> void:
