@@ -17,7 +17,15 @@ technical architecture, coding conventions and milestones.
 
 ## Creative References
 
-Consult the relevant Stage 2.1–2.3 references before working on related features.
+Consult the relevant Stage 2.1–2.4 references before working on related features.
+
+- For environments, assets, materials, lighting, character presentation
+  and world building, read `docs/ART_DIRECTION.md` and `docs/ASSET_LIBRARY.md`.
+  The six approved plates in `docs/concepts/` establish the visual direction.
+  Use Plate 01 (Village Green) as the primary benchmark. Check silhouettes
+  at exploration distance and working parts up close. Keep plates out of runtime.
+  Treat dimensions and production order as proposals. Follow the library’s
+  handoff, in-game review and rights checks before adopting replacements.
 
 - Read `docs/WORLD_BIBLE.md` for Muddlecombe’s districts, cast, art,
   sound and the lasting effects of repairs.

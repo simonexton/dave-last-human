@@ -1,0 +1,121 @@
+# Dave: Last Human | Asset library
+
+**Stage 2.4 · Production checklist · Edition 1**
+
+Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an asset or a small related set. Tick it once the intended version passes an in-game review. An existing placeholder can stay in use until its replacement passes. The order below is a production proposal, not a request to change the build.
+
+## Stage 2.5 | First three tests
+
+### 1 · Nigel V2 — character and animation
+
+- [ ] `nigel_v2` · Plate 01 · Hero wildlife
+
+**Reference brief.** One plump, bottom-heavy mallard on a plain pale backdrop, full body in a three-quarter side view. Keep both orange feet visible and separated, head upright, wings folded, small curled tail. Forest green head, clean cream neck ring, chestnut bib, warm grey flanks, blue wing flash, mustard bill and two glossy beads for eyes. Leave off the vest, water, scenery and ground base. Match the current duck’s attitude.
+
+**Prepare.** Keep the existing Nigel as a fallback. Measure his in-game standing height, foot contact and drinking reach against the actual trough. Plan independent head, bill, feet and wing movement. Inspect for fused toes, a sealed bill and a neck that cannot bend. Shape or rig those parts in Blender as needed. Leave an attachment point for the future vest.
+
+**Accept when** his feet stay down through the waddle, his bill touches the water without passing through stone, his look towards Dave reads from behind the player, and his eyes remain visible in shade. Test both the menu and the first pump encounter. Keep existing waypoints, signals, subtitles, timing and one-time state.
+
+### 2 · Straight wall — modular fit
+
+- [ ] `wall_stone_straight_a` · Plate 06, top left · First boundary module
+
+**Reference brief.** One level, straight section of rounded honey limestone with a slightly uneven cap and sparse golden lichen. Both ends visible. Leave flowers, grass and ground separate.
+
+**Trial dimensions.** 2 m long along local X, 0.45 m thick, 0.9 m high. Origin at ground level in the centre. Snap ends at X ±1 m. Keep the end profile compatible with the next piece. Preserve the original model and adjust a working copy in Blender. Use a simple box collider.
+
+**Accept when** five pieces make a 10 m run without gaps or flickering seams. Test from both sides on a 3 m lane, including a turn with the 4.5 m camera arm. Check the repair ray cannot pass through stone. If the camera crowds Dave, test a wider bend before changing the camera globally.
+
+### 3 · English oak — canopy and performance
+
+- [ ] `tree_oak_a` · Plate 05, top left · First canopy study
+
+**Reference brief.** Broad uneven crown, two to four principal limbs, stout twisting trunk, exposed root flare and distinct overlapping leaf masses. Show the entire outline including the roots. Leave ground plants separate.
+
+**Trial dimensions.** Start around 8 m tall with a 9 m crown. Ground origin at trunk centre. Use simple trunk collision and avoid camera collision on small leaves. Keep a version with simplified crown masses for hillsides.
+
+**Accept when** the oak is recognisable in silhouette, Dave can pass under the chosen route, the clock remains visible from the bend and distant copies retain the crown shape. Compare the same camera view with one and then twenty instances. Record frame time, test resolution and hardware before setting budgets.
+
+## Opening route | Next production batches
+
+### Campsite and return journey · Plate 02
+
+- [ ] `van_exterior` — seafoam and cream body, wheels, roof rack, mirrors and clear step. Separate sliding door and test headroom with Dave.
+- [ ] `van_interior` — birch cupboards, workbench, gingham curtains, sleeping area and trophy shelf. Block out reach and camera clearance first.
+- [ ] `van_tea_set` — empty kettle, separate lid, carrier and two enamel mugs. Align handle pivots and hand grips.
+- [ ] `van_radio` — vintage case, dial and switches. Allow an inactive and working state.
+- [ ] `camp_chair` — striped deckchair with seat and foot markers for a future seated pose.
+- [ ] `camp_reception` — timber hut, stable door, counter, bell and arrow notice. Keep text editable.
+- [ ] `camp_props` — jug, unsigned arrivals sheet, tent, bedroll, picnic blanket and spare peg tin.
+
+### Lane and green · Plates 01, 02, 05 and 06
+
+- [ ] `lane_surface` — compacted gravel, worn centre, quieter verges and bend transitions.
+- [ ] `pump_body` — green casting, spout and brass bands. Preserve the existing outlet marker.
+- [ ] `pump_working_parts` — separate bolt, pivot, lever, wooden grip, grime and removable web patches.
+- [ ] `pump_trough` — hollow limestone rim, water plane and duck access. Test splash and fill positions.
+- [ ] `green_pad` — worn gravel oval, scattered setts and two edge variants.
+- [ ] `green_clock` — tower silhouette, editable face and independent hands. Stopped time 3:17.
+- [ ] `green_pond` — bank, shallow edge, water surface, reeds and clear player return route.
+- [ ] `green_furniture` — parish board, bench and editable repair tag. Leave Nigel’s path open.
+- [ ] `hill_dome_proxy` — distinctive pale dome for the distant ridge sightline.
+
+### Vegetation kit · Plate 05, left to right
+
+The oak is tracked in the first batch. Build remaining pieces as their locations need them.
+
+- [ ] `tree_willow_pollard` — knuckled crown beside pond and mill.
+- [ ] `tree_apple_blossom` — leaning form for gardens and allotments.
+- [ ] `tree_birch` — slender pale trunks on woodland edges.
+- [ ] `hedge_box` — trimmed straight run with compatible ends.
+- [ ] `hedge_hawthorn` — informal flowering lane edge.
+- [ ] `shrub_dog_rose` — garden and wall accent.
+- [ ] `fern_bracken` — shaded clumps.
+- [ ] `grass_meadow` — low and tall tufts, slight colour variation.
+- [ ] `flower_daisy` — small pale clusters at camp and green.
+- [ ] `flower_buttercup` — yellow meadow scatter.
+- [ ] `flower_foxglove` — upright verge accents away from the repair view.
+- [ ] `flower_bluebell` — woodland drifts.
+- [ ] `reeds_bulrush` — pond and mill edge groups.
+
+### Boundary kit · Plate 06, left to right
+
+The straight wall is tracked in the first batch. Reuse its end profile and material.
+
+- [ ] `wall_stone_corner` — right-angle return with two snap points.
+- [ ] `wall_stone_slope` — stepped course and upright caps. Fit to measured terrain.
+- [ ] `post_limestone` — capped pier with hinge sockets.
+- [ ] `fence_rail` — rough timber three-rail section.
+- [ ] `fence_picket` — cottage pickets with slightly varied tops.
+- [ ] `fence_hazel` — woven allotment hurdle.
+- [ ] `stile_timber` — steps and handpost. Keep an alternative walkable path.
+- [ ] `gate_farm` — five bars and diagonal braces.
+- [ ] `gate_footpath` — low oak gate at reception.
+- [ ] `gate_cottage` — teal planks and ring latch.
+- [ ] `gate_iron` — green ironwork with a simplified collider.
+
+For every functional gate, use separate posts and leaf, a hinge-axis origin and a clear swing arc. Check the latch from both approaches.
+
+## Later batches | Schedule after route testing
+
+- [ ] **Dave V3** — retain V2 as fallback. Review hair, silhouette, joints, tool sockets and finger poses separately. Test idle, walk, run and jump.
+- [ ] **Tools** — spanner, duster, tape and digestive. Match hand and first-person offsets independently. Verify the handle stays in the palm through movement.
+- [ ] **Cottage kit · 03** — low stone shell, two-storey gable and limewashed shell. Interchangeable doors, window boxes, chimneys, porch, pantiles, slate and thatch.
+- [ ] **Resident details · 03** — ceramic frogs, blue watering can, roses and vegetable bed.
+- [ ] **High Street · 04** — bakery, ironmonger, post office and pub façades. Build the phone box with separate door, handset and dial. Proofread editable signage.
+- [ ] **Shop props · 04** — striped awning, two paper bags, loaves, brush, watering cans, post bike, panniers, pub bench and drake sign.
+- [ ] **Distant districts** — greenhouse, sheds, mill wheel, footbridge, workshop, station canopy and observatory. Confirm their layouts before detailed production.
+
+## Handoff standard
+
+1. Keep the untouched generation, source reference and licence record together outside the Godot import tree. Record tool, date, project ID, visibility and rights evidence. Flag unresolved commercial clearance before release.
+2. Save an editable Blender working copy and a versioned GLB. Use 1 unit per metre. Check scale, axes, normals, textures, pivots and material slots. Preserve skeletal transforms when testing rigs.
+3. Keep approved runtime models under the existing asset structure. Use a Godot wrapper scene for scripts, collision, markers and interaction. Avoid editing imported internals or changing gameplay identifiers.
+4. Test in a separate scene before switching production references. Record triangle count, texture sizes and measured performance. Use existing assets where they meet the brief.
+5. Log each candidate in the table. Keep the previous working variant until the replacement passes. A visual approval does not imply technical or commercial clearance.
+
+| Candidate | Source and version | Mesh / textures | Runtime test | Clearance | Decision |
+|---|---|---|---|---|---|
+| Nigel V2 | Pending | — | Menu and pump | Pending | Planned |
+| Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
+| Oak A | Pending | — | One and twenty instances | Pending | Planned |
