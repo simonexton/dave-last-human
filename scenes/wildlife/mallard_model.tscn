@@ -1,0 +1,298 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/wildlife/mallard_model.gd" id="pose"]
+
+[sub_resource type="SphereMesh" id="Clay"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.045, 0.34, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Down"]
+albedo_color = Color(0.69, 0.665, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Wing"]
+albedo_color = Color(0.48, 0.45, 0.41, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Brown"]
+albedo_color = Color(0.53, 0.255, 0.15, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Cream"]
+albedo_color = Color(0.98, 0.945, 0.82, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+albedo_color = Color(0.048, 0.044, 0.051, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.99, 0.695, 0.105, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Orange"]
+albedo_color = Color(0.95, 0.37, 0.06, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Blue"]
+albedo_color = Color(0.15, 0.27, 0.48, 1)
+roughness = 0.85
+
+[node name="Model" type="Node3D"]
+script = ExtResource("pose")
+
+[node name="Body" type="Node3D" parent="."]
+position = Vector3(0, 0.36, 0)
+
+[node name="Belly" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0, 0.035)
+scale = Vector3(0.282, 0.265, 0.4)
+mesh = SubResource("Clay")
+material_override = SubResource("Down")
+
+[node name="Breast" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.048, -0.166)
+scale = Vector3(0.248, 0.237, 0.207)
+mesh = SubResource("Clay")
+material_override = SubResource("Brown")
+
+[node name="Tail" type="Node3D" parent="Body"]
+position = Vector3(0, 0.082, 0.33)
+
+[node name="Plume0" type="MeshInstance3D" parent="Body/Tail"]
+position = Vector3(-0.058, 0.044, 0.081)
+rotation = Vector3(-0.45, -0.22, 0)
+scale = Vector3(0.075, 0.053, 0.155)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="Plume1" type="MeshInstance3D" parent="Body/Tail"]
+position = Vector3(0, 0.044, 0.081)
+rotation = Vector3(-0.45, 0, 0)
+scale = Vector3(0.075, 0.053, 0.155)
+mesh = SubResource("Clay")
+material_override = SubResource("Ink")
+
+[node name="Plume2" type="MeshInstance3D" parent="Body/Tail"]
+position = Vector3(0.058, 0.044, 0.081)
+rotation = Vector3(-0.45, 0.22, 0)
+scale = Vector3(0.075, 0.053, 0.155)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="Neck" type="Node3D" parent="."]
+position = Vector3(0, 0.565, -0.194)
+
+[node name="Ruff" type="MeshInstance3D" parent="Neck"]
+position = Vector3(0, -0.034, 0)
+scale = Vector3(0.138, 0.141, 0.128)
+mesh = SubResource("Clay")
+material_override = SubResource("Brown")
+
+[node name="Collar" type="MeshInstance3D" parent="Neck"]
+position = Vector3(0, 0.035, 0)
+scale = Vector3(0.13, 0.032, 0.122)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="Throat" type="MeshInstance3D" parent="Neck"]
+position = Vector3(0, 0.091, 0)
+scale = Vector3(0.127, 0.103, 0.119)
+mesh = SubResource("Clay")
+material_override = SubResource("Green")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 0.765, -0.23)
+
+[node name="Crown" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.185, 0.163, 0.181)
+mesh = SubResource("Clay")
+material_override = SubResource("Green")
+
+[node name="Beak" type="Node3D" parent="Head"]
+position = Vector3(0, -0.045, -0.134)
+
+[node name="Upper" type="MeshInstance3D" parent="Head/Beak"]
+position = Vector3(0, 0.008, -0.102)
+scale = Vector3(0.11, 0.036, 0.117)
+mesh = SubResource("Clay")
+material_override = SubResource("Gold")
+
+[node name="Jaw" type="Node3D" parent="Head/Beak"]
+position = Vector3(0, -0.012, 0)
+
+[node name="Lower" type="MeshInstance3D" parent="Head/Beak/Jaw"]
+position = Vector3(0, -0.004, -0.103)
+scale = Vector3(0.101, 0.022, 0.11)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Tip" type="Node3D" parent="Head/Beak"]
+position = Vector3(0, 0, -0.216)
+
+[node name="LeftWing" type="Node3D" parent="Body"]
+position = Vector3(-0.222, 0.033, 0.018)
+
+[node name="Coverts" type="MeshInstance3D" parent="Body/LeftWing"]
+position = Vector3(-0.012, 0, 0.048)
+rotation = Vector3(-0.14, 0, 0)
+scale = Vector3(0.084, 0.166, 0.286)
+mesh = SubResource("Clay")
+material_override = SubResource("Wing")
+
+[node name="Stripe" type="MeshInstance3D" parent="Body/LeftWing"]
+position = Vector3(-0.052, -0.054, 0.124)
+rotation = Vector3(-0.17, 0, 0)
+scale = Vector3(0.04, 0.058, 0.137)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="Speculum" type="MeshInstance3D" parent="Body/LeftWing"]
+position = Vector3(-0.06, -0.049, 0.127)
+rotation = Vector3(-0.17, 0, 0)
+scale = Vector3(0.04, 0.044, 0.132)
+mesh = SubResource("Clay")
+material_override = SubResource("Blue")
+
+[node name="LeftEye" type="Node3D" parent="Head"]
+position = Vector3(-0.131, 0.023, -0.12)
+
+[node name="Bead" type="MeshInstance3D" parent="Head/LeftEye"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.032, 0.034, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Ink")
+
+[node name="Glint" type="MeshInstance3D" parent="Head/LeftEye"]
+position = Vector3(-0.017, 0.014, -0.021)
+scale = Vector3(0.009, 0.009, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="NostrilLeft" type="MeshInstance3D" parent="Head/Beak"]
+position = Vector3(-0.047, 0.038, -0.076)
+scale = Vector3(0.009, 0.005, 0.017)
+mesh = SubResource("Clay")
+material_override = SubResource("Brown")
+
+[node name="LeftFoot" type="Node3D" parent="."]
+position = Vector3(-0.107, 0, 0)
+
+[node name="Ankle" type="MeshInstance3D" parent="LeftFoot"]
+position = Vector3(0, 0.096, 0)
+scale = Vector3(0.036, 0.09, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Web" type="MeshInstance3D" parent="LeftFoot"]
+position = Vector3(0, 0.027, -0.054)
+scale = Vector3(0.082, 0.024, 0.105)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe0" type="MeshInstance3D" parent="LeftFoot"]
+position = Vector3(-0.041, 0.026, -0.082)
+rotation = Vector3(0, 0.39, 0)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe1" type="MeshInstance3D" parent="LeftFoot"]
+position = Vector3(0, 0.026, -0.082)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe2" type="MeshInstance3D" parent="LeftFoot"]
+position = Vector3(0.041, 0.026, -0.082)
+rotation = Vector3(0, -0.39, 0)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="RightWing" type="Node3D" parent="Body"]
+position = Vector3(0.222, 0.033, 0.018)
+
+[node name="Coverts" type="MeshInstance3D" parent="Body/RightWing"]
+position = Vector3(0.012, 0, 0.048)
+rotation = Vector3(-0.14, 0, 0)
+scale = Vector3(0.084, 0.166, 0.286)
+mesh = SubResource("Clay")
+material_override = SubResource("Wing")
+
+[node name="Stripe" type="MeshInstance3D" parent="Body/RightWing"]
+position = Vector3(0.052, -0.054, 0.124)
+rotation = Vector3(-0.17, 0, 0)
+scale = Vector3(0.04, 0.058, 0.137)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="Speculum" type="MeshInstance3D" parent="Body/RightWing"]
+position = Vector3(0.06, -0.049, 0.127)
+rotation = Vector3(-0.17, 0, 0)
+scale = Vector3(0.04, 0.044, 0.132)
+mesh = SubResource("Clay")
+material_override = SubResource("Blue")
+
+[node name="RightEye" type="Node3D" parent="Head"]
+position = Vector3(0.131, 0.023, -0.12)
+
+[node name="Bead" type="MeshInstance3D" parent="Head/RightEye"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.032, 0.034, 0.032)
+mesh = SubResource("Clay")
+material_override = SubResource("Ink")
+
+[node name="Glint" type="MeshInstance3D" parent="Head/RightEye"]
+position = Vector3(0.017, 0.014, -0.021)
+scale = Vector3(0.009, 0.009, 0.009)
+mesh = SubResource("Clay")
+material_override = SubResource("Cream")
+
+[node name="NostrilRight" type="MeshInstance3D" parent="Head/Beak"]
+position = Vector3(0.047, 0.038, -0.076)
+scale = Vector3(0.009, 0.005, 0.017)
+mesh = SubResource("Clay")
+material_override = SubResource("Brown")
+
+[node name="RightFoot" type="Node3D" parent="."]
+position = Vector3(0.107, 0, 0)
+
+[node name="Ankle" type="MeshInstance3D" parent="RightFoot"]
+position = Vector3(0, 0.096, 0)
+scale = Vector3(0.036, 0.09, 0.038)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Web" type="MeshInstance3D" parent="RightFoot"]
+position = Vector3(0, 0.027, -0.054)
+scale = Vector3(0.082, 0.024, 0.105)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe0" type="MeshInstance3D" parent="RightFoot"]
+position = Vector3(-0.041, 0.026, -0.082)
+rotation = Vector3(0, 0.39, 0)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe1" type="MeshInstance3D" parent="RightFoot"]
+position = Vector3(0, 0.026, -0.082)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")
+
+[node name="Toe2" type="MeshInstance3D" parent="RightFoot"]
+position = Vector3(0.041, 0.026, -0.082)
+rotation = Vector3(0, -0.39, 0)
+scale = Vector3(0.033, 0.024, 0.1)
+mesh = SubResource("Clay")
+material_override = SubResource("Orange")

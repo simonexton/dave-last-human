@@ -1,3 +1,4 @@
+class_name InspectionHud
 extends CanvasLayer
 
 const FOCUS_TIME: float = 0.14
@@ -44,6 +45,10 @@ func show_prompt(action: String, contextual: bool) -> void:
 	_focus.tween_property(prompt, "modulate:a", 1.0 if available else 0.0, FOCUS_TIME)
 	var size: float = 1.4 if available else 1.0
 	_focus.tween_property(crosshair, "scale", Vector2.ONE * size, FOCUS_TIME)
+
+
+func is_speaking() -> bool:
+	return _speech != null and _speech.is_running()
 
 
 func show_observation(line: String) -> void:

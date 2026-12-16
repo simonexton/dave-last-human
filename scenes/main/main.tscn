@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/village/village.tscn" id="village"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scenes/wildlife/duck_encounter.gd" id="encounter"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0"]
 sky_top_color = Color(0.23, 0.56, 0.88, 1)
@@ -51,4 +52,35 @@ rotation = Vector3(0, 0, 0)
 position = Vector3(0, 0.02, 32)
 rotation = Vector3(0, 0, 0)
 
+[node name="DuckEncounter" type="Node3D" parent="." node_paths=PackedStringArray("hud")]
+script = ExtResource("encounter")
+hud = NodePath("../Player/Hud")
+
+[node name="Route" type="Node3D" parent="DuckEncounter"]
+
+[node name="Hidden" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(-1.6, 0, -17)
+
+[node name="Corner" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(0.75, 0, -16.95)
+
+[node name="Gap" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(1, 0, -15.75)
+
+[node name="Green" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(1.85, 0.007, -10.5)
+
+[node name="Pause" type="Marker3D" parent="DuckEncounter/Route" groups=["curious_pause"]]
+position = Vector3(2.22, 0.007, -7.4)
+
+[node name="Turn" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(2.22, 0.007, -4.92)
+
+[node name="Approach" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(1.84, 0.007, -4.37)
+
+[node name="Drink" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(0.7137, 0.015, -4.8212)
+
+[connection signal="first_operated" from="Village/VillagePump/Interactable" to="DuckEncounter" method="on_first_operation"]
 [connection signal="observation_requested" from="Village/VillagePump/Interactable" to="Player/Hud" method="show_observation"]

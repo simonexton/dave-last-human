@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/wildlife/mallard_model.tscn" id="model"]
+[ext_resource type="Script" path="res://scenes/wildlife/nigel.gd" id="duck"]
+[ext_resource type="Script" path="res://scenes/wildlife/duck_audio.gd" id="audio"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
+
+[sub_resource type="SphereShape3D" id="Body"]
+radius = 0.33
+
+[sub_resource type="SphereShape3D" id="Head"]
+radius = 0.19
+
+[sub_resource type="StandardMaterial3D" id="Foam"]
+albedo_color = Color(0.78, 0.95, 1, 1)
+
+[sub_resource type="TorusMesh" id="Ring"]
+material = SubResource("Foam")
+inner_radius = 0.108
+outer_radius = 0.12
+rings = 32
+ring_segments = 6
+
+[node name="Nigel" type="Area3D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("duck")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="BodyTarget" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.36, 0)
+shape = SubResource("Body")
+
+[node name="HeadTarget" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.765, -0.23)
+shape = SubResource("Head")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+enabled = false
+interaction_id = &"nigel"
+display_name = "Duck"
+observations = Array[String](["Well, that's one resident accounted for.", "Seems to have made himself at home.", "Not much of a conversationalist.", "Looks like a Nigel."])
+
+[node name="Ripple" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("Ring")
+
+[node name="Audio" type="Node3D" parent="."]
+script = ExtResource("audio")
+
+[node name="Arrival" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.7, -0.2)
+volume_db = -9
+unit_size = 7
+pitch_scale = 1.09
+max_db = -7
+max_distance = 25
+
+[node name="Response" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.7, -0.2)
+volume_db = -10
+unit_size = 2.6
+pitch_scale = 0.95
+max_db = 0
+max_distance = 12
+
+[node name="Idle" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.7, -0.2)
+volume_db = -17
+unit_size = 2
+pitch_scale = 1
+max_db = 0
+max_distance = 12
+
+[node name="Sip" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.7, -0.2)
+volume_db = -17
+unit_size = 2
+pitch_scale = 1
+max_db = 0
+max_distance = 12
+
+[node name="Step" type="AudioStreamPlayer3D" parent="Audio"]
+position = Vector3(0, 0.05, -0.2)
+volume_db = -19
+unit_size = 1.8
+pitch_scale = 1
+max_db = 0
+max_distance = 12

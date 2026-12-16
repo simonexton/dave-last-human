@@ -1,6 +1,6 @@
 # dave-last-human
 
-## Milestone 1, Phase 1.5
+## Milestone 1, Phase 1.5b
 
 Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`) and press **F5**. The main scene is `scenes/main/main.tscn`. No plugins are required.
 
@@ -24,6 +24,12 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 After tightening the bolt, press **E** to pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
 
 The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius and fill height. Assign a stream to any of the six 3D players under Audio to override its generated sound.
+
+### First wildlife encounter
+
+After Dave finishes his first running-water observation, listen for a quack. Look towards the right end of the trough. If you leave, the exchange waits until you return within five metres and can see the duck. After the exchange, aim at the duck and press **E** to inspect him.
+
+Edit the timing and route markers under DuckEncounter in Main. Keep the last approach aligned with the trough's short side. The duck's Audio players expose individual volumes and optional replacement streams.
 
 ### Editing repairs
 
