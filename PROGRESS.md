@@ -2,9 +2,9 @@
 
 ## Current Development Status
 
-Playable Milestone 1 greybox. **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). No plugins required.
+Playable Milestone 1 greybox. [Art](../Art/START_HERE.md) · [Workspace](../Dave%20Last%20Human.code-workspace) **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). No plugins required.
 
-Player-approved phases include 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await review.**
+Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await review.**
 
 ## Completed Phases
 

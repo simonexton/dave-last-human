@@ -72,9 +72,9 @@ Use these working swatches to start a scene. Judge them together in Godot under 
 
 ## Review before accepting an asset
 
-1. Compare a Godot screenshot at the normal 4.5 m camera distance with the closest plate. Does the silhouette still read?
+1. Compare the live F6 scene at the normal 4.5 m camera distance with the closest plate. Does the silhouette still read?
 2. Orbit and approach from the other side. Check the heel of a wall, back of a sign or underside of a wing for holes, seams and baked highlights.
 3. At repair distance, check prompts, reach, joint motion and a clear line of sight. Test 16:9 and ultrawide with the HUD on.
-4. Revisit after the interaction. Record the before and after, performance on the test machine and any remaining defects in the asset checklist.
+4. Revisit after the interaction. Compare both states in Godot and note performance and remaining defects. Use the [asset workflow](../../Art/Docs/Workflow.md) for review media and temporary files.
 
 The six originals live in `docs/concepts/`. Keep the reference board out of the runtime import pipeline. Use a clean single-subject reference for each future image-to-3D test.

@@ -146,7 +146,7 @@ Reserve collision layers for world geometry, player, interactables and optional 
 
 Read relevant files before changing code. Implement one coherent feature at a time; avoid speculative refactors and dependencies. Update the bible when an approved architectural decision changes. Use Git, commit project settings and Godot UID/import sidecar files where generated and intended for version control; ignore `.godot/`, local exports, caches and secrets. Never commit Steam credentials or signing keys.
 
-Run a Godot headless import/check and an interactive smoke test when available. Example from project root (adjust executable name): `godot --headless --path . --editor --import`. This is not a substitute for gameplay testing. Report changed files, verification results and any untested behaviour; never claim a test passed if it was not run.
+Run a Godot headless import/check and an interactive smoke test when available. From the workspace parent, use a writable editor profile outside Game and an absolute project path. In PowerShell run `godot --headless --path (Resolve-Path ./Game).Path --import`. This is not a substitute for gameplay testing. Report changed files, verification results and any untested behaviour; never claim a test passed if it was not run.
 
 ## 4. Clean Godot Project Folder Structure
 
@@ -154,7 +154,7 @@ Proposed structure; create folders as needed, not as empty architecture for its 
 
 ```text
 project.godot
-PROJECT_BIBLE.md
+docs/PROJECT_BIBLE.md
 README.md
 AGENTS.md                     # Optional Codex entry point; references this bible
 assets/
@@ -197,7 +197,7 @@ docs/                        # ADRs, narrative notes, asset licences
 source_art/                  # Optional .blend files; include .gdignore
 ```
 
-Feature-specific scripts live beside their scenes; only shared code goes in `scripts/`. Use lowercase filenames and descriptive IDs such as `village_pump`, `tighten_handle`, `van_radio`. Avoid renaming stable IDs after shipping without a migration. Runtime saves belong in `user://`, not `res://`. Keep `AGENTS.md` concise and explicitly instruct Codex to read `PROJECT_BIBLE.md` before project work.
+Feature-specific scripts live beside their scenes; only shared code goes in `scripts/`. Use lowercase filenames and descriptive IDs such as `village_pump`, `tighten_handle`, `van_radio`. Avoid renaming stable IDs after shipping without a migration. Runtime saves belong in `user://`, not `res://`. Keep `AGENTS.md` concise and explicitly instruct Codex to read `docs/PROJECT_BIBLE.md` before project work.
 
 ## 5. Milestone 1 — Greybox Vertical Slice
 

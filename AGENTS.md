@@ -1,9 +1,9 @@
 # Project Instructions
 
 Before implementing, modifying or refactoring any feature,
-read PROJECT_BIBLE.md in full.
+read [docs/PROJECT_BIBLE.md](docs/PROJECT_BIBLE.md) in full.
 
-PROJECT_BIBLE.md defines the game's creative vision,
+`docs/PROJECT_BIBLE.md` defines the game's creative vision,
 technical architecture, coding conventions and milestones.
 
 - Follow the established design pillars.
@@ -55,25 +55,48 @@ Consult the relevant Stage 2.1–2.4 references before working on related featur
   and the state of the village on Dave’s first morning.
 
 The story bible records approved decisions on the disappearance,
-chapter arc and ending that PROJECT_BIBLE.md still lists as TBD.
+chapter arc and ending that `docs/PROJECT_BIBLE.md` still lists as TBD.
 Distinguish approved direction from working proposals and open questions.
 Check PROGRESS.md for implemented features. Creative planning alone
 does not authorise implementation or changes to the existing village.
 
+## Workspace housekeeping
+
+- Keep AGENTS.md, PROGRESS.md and README.md at the Game root. Store
+  development briefs in [Art/Docs/Briefs](../Art/Docs/Briefs/) and permanent
+  project guidance in docs/. Reference briefs without copying them into Game.
+- Launch automated Godot checks from outside Game with an absolute
+  `--path` to Game. Keep normal writable editor data paths outside the
+  project. On Windows verify APPDATA and LOCALAPPDATA are accessible.
+  If sandbox access fails, use an approved launch with a writable profile.
+- Keep automation scripts, captures, logs and other temporary outputs in
+  the relevant Scratch directory or a job-specific system temp directory.
+  Apply the same cleanup rules as for asset production. Preserve .godot/,
+  import metadata and UID files.
+
 ## Asset production
 
-- Before any asset work, open `C:\Users\info\Documents\Game Development\Dave Last Human Art\START_HERE.md`,
-  the relevant asset’s `INDEX.md` and `Docs/Workflow.md`. On another machine,
-  locate the established art root first. Keep production outside Godot.
-- Use the same Source, References, Blender, Review, Scripts, History and
-  Scratch folders for each asset. Work in a fresh candidate copy using
-  portable relative paths. Preserve originals and dependencies. Never purge.
-- Retain the approved master until player acceptance. Archive the previous
-  version and job materials under `History/<stage>_<description>/` before
-  promotion. Keep one combined preview and concise notes in Review.
-- At handoff verify links and assets, update both the asset index and
-  START_HERE.md, and distinguish Blender approval, Godot test and live use.
-  Publish only to established Godot paths during authorised integration.
+- Open [the art dashboard](../Art/START_HERE.md), the relevant asset INDEX.md
+  and [the workflow](../Art/Docs/Workflow.md) before asset work. Keep Art outside
+  Game. Use Source, References, Blender, Review, Scripts, History and Scratch.
+- Keep original assets, rights evidence, one approved master, one development
+  candidate, recoverable approved versions and reusable utilities. Use stable
+  names and portable relative paths. Reuse tools and folders. Preserve the
+  master until player acceptance and archive it before promotion.
+- Use dedicated Godot F6 scenes for visual review. Validate with Blender Python,
+  Godot and automated checks. Keep results concise. Generate media only on
+  explicit request or when necessary to diagnose a defect. Skip automatic
+  videos, frame sequences, HTML players, GIFs, contact sheets and screenshots.
+- Track temporary outputs in the asset’s existing Scratch folder. Automatically
+  remove only verified current-job temporary files after successful checks.
+  Keep needed failure evidence. Never clean pre-existing files without explicit
+  authorisation. This supersedes older preview and render retention rules.
+- Maintain one concise asset index and update START_HERE.md at handoff.
+  Distinguish Blender approval, Godot tests and live use. Preserve runtime
+  assets and publish to established paths only during authorised integration.
+  Add review documentation only for lasting information.
+- Include technical results, the F6 scene path, interactive test steps and keys
+  in the concise stage summary alongside changes and known issues.
 
 ## Phase Completion Reports
 

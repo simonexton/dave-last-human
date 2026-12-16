@@ -108,6 +108,8 @@ For every functional gate, use separate posts and leaf, a hinge-axis origin and 
 
 ## Handoff standard
 
+Follow the [Godot-first workflow](../../Art/Docs/Workflow.md). Reuse an isolated F6 scene and existing utilities. Keep validation concise. Preserve approved checkpoints and dependencies. Skip preview media unless requested or needed for diagnosis.
+
 1. Keep the untouched generation, source reference and licence record together outside the Godot import tree. Record tool, date, project ID, visibility and rights evidence. Flag unresolved commercial clearance before release.
 2. Save an editable Blender working copy and a versioned GLB. Use 1 unit per metre. Check scale, axes, normals, textures, pivots and material slots. Preserve skeletal transforms when testing rigs.
 3. Keep approved runtime models under the existing asset structure. Use a Godot wrapper scene for scripts, collision, markers and interaction. Avoid editing imported internals or changing gameplay identifiers.
