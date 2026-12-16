@@ -8,19 +8,20 @@ Player-approved phases include 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 
 
 ## Completed Phases
 
-- **1.1–1.3 Exploration.** Walk, sprint, jump and inspect objects. Numbers and wheel select tools. Q unequips.
+- **1.1–1.3 Exploration.** Walk, sprint, jump, inspect. Numbers/wheel select tools. Q unequips.
 - **1.4 Repairs.** Dust for 4 seconds, then turn the brass bolt three times. Losing aim pauses cleaning. Wrong tools trigger hints.
 - **1.5 Water pump.** Any tool works. Three strokes fill the trough in 5.4 seconds. Repeats skip priming.
-- **1.5b Wildlife.** After the pump observation Nigel arrives, drinks and unlocks four inspections. Dialogue requires proximity and visibility.
+- **1.5b Wildlife.** After pump dialogue Nigel drinks and unlocks four inspections. Dialogue requires proximity and visibility.
 - **1.5c–1.5d Camera.** Third-person shoulder view, contextual markers, proximity fading and first-person repairs. V toggles development views. Repair exits preserve progress and tools.
 - **1.5e Dave V2.** Rigged 1.75 m Dave with procedural fallback.
 - **1.5f HUD.** Illustrated tools, H controls, repair feedback and subtitles support scaling and reduced motion.
-- **1.5f.1–2 Interaction.** Left-click inspects, enters repair, resumes, operates or uses tools. E also interacts. The tooltip combines tool keys and right-click exit.
+- **1.5f.1–2 Interaction.** Left-click inspects, starts/resumes repairs, operates or uses tools. E interacts. Tooltips show tool keys and right-click exit.
 - **1.5g Menus.** F5 opens menu. F6 runs Main directly. Escape exits repairs before pausing.
 - **2.1 World and story planned.** Five chapters. Visitor map guides atmosphere.
 - **2.2 Characters planned.** Dave, Nigel and Professor Arthur Pemberton established. Eight other residents and optional stories proposed.
 - **2.3 Level design planned.** Proposed 500×500 m layout B connects eight walkable districts without shortcuts. Opening greybox unbuilt. Check camera clearance, terrain seams and Nigel’s trough alignment.
 - **Stage 2.4 Art direction complete.** Six plates approved. Primary benchmark is Village Green.
+- **2.5.6c approved. 2.5.7a awaits review.** F6 `tests/nigel/nigel_review.tscn` previews ten Nigel V2 clips, Dave and a test-only basin. Gameplay/menu retain placeholder Nigel.
 
 ## Current Architecture
 
@@ -38,7 +39,7 @@ Resources define tools and steps. Each `Repairable` owns progress. Pump operatio
 
 - Temporary logo and standing Dave await final artwork, deckchair and tea.
 - Repair progress, trough fill and Nigel last for the current session. Save/load remains planned.
-- Pump sounds were reported inaudible. All six now route through SFX to Master. Adjusted levels still need speaker testing.
+- Previously inaudible pump sounds now route through SFX to Master. Verify all six on speakers.
 - The drinking pose and final marker depend on the current trough dimensions and water height.
 - Feet may slide. Dave’s grip needs refinement. Tools follow the hand but fingers do not close around handles. Camera obstruction shapes are approximate.
 
@@ -48,4 +49,4 @@ Check menu framing, focus, fullscreen, VSync, ambient levels, HUD readability, h
 
 ## Next Planned Phase
 
-**Stage 2.5 — 3D Asset Production.** Await player feedback and explicit owner approval before implementation.
+Await player review and owner approval before integration.

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/nigel/nigel_v2.glb" id="model"]
+
+[node name="NigelV2" type="Node3D"]
+
+; Centre the wrapper on the stationary ground bone. Forward is local +Z.
+[node name="Visual" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, -0.005)

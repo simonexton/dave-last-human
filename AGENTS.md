@@ -60,6 +60,21 @@ Distinguish approved direction from working proposals and open questions.
 Check PROGRESS.md for implemented features. Creative planning alone
 does not authorise implementation or changes to the existing village.
 
+## Asset production
+
+- Before any asset work, open `C:\Users\info\Documents\Game Development\Dave Last Human Art\START_HERE.md`,
+  the relevant asset’s `INDEX.md` and `Docs/Workflow.md`. On another machine,
+  locate the established art root first. Keep production outside Godot.
+- Use the same Source, References, Blender, Review, Scripts, History and
+  Scratch folders for each asset. Work in a fresh candidate copy using
+  portable relative paths. Preserve originals and dependencies. Never purge.
+- Retain the approved master until player acceptance. Archive the previous
+  version and job materials under `History/<stage>_<description>/` before
+  promotion. Keep one combined preview and concise notes in Review.
+- At handoff verify links and assets, update both the asset index and
+  START_HERE.md, and distinguish Blender approval, Godot test and live use.
+  Publish only to established Godot paths during authorised integration.
+
 ## Phase Completion Reports
 
 After completing each development phase, provide a
