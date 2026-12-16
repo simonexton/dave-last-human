@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/repairable.gd" id="repair"]
+[ext_resource type="Resource" path="res://data/repairs/village_pump.tres" id="definition"]
+[ext_resource type="Script" path="res://scenes/world/landmarks/pump_visuals.gd" id="visuals"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
 [ext_resource type="Material" path="res://assets/materials/iron.tres" id="iron"]
 [ext_resource type="Material" path="res://assets/materials/brass.tres" id="brass"]
@@ -75,6 +79,45 @@ size = Vector3(1.12, 0.34, 0.16)
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(0.18, 0.28, 0.55)
 
+[sub_resource type="StandardMaterial3D" id="Mud"]
+albedo_color = Color(0.31, 0.27, 0.145, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Muck"]
+material = SubResource("Mud")
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="Thread"]
+shading_mode = 0
+albedo_color = Color(0.91, 0.87, 0.74, 1)
+
+[sub_resource type="BoxMesh" id="Silk"]
+material = SubResource("Thread")
+
+[sub_resource type="CylinderMesh" id="Nut"]
+material = ExtResource("brass")
+top_radius = 0.113
+bottom_radius = 0.113
+height = 0.1
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Slot"]
+material = ExtResource("wood")
+size = Vector3(0.135, 0.022, 0.009)
+
+[sub_resource type="SphereShape3D" id="BoltTarget"]
+radius = 0.225
+
+[sub_resource type="SphereMesh" id="Speck"]
+material = ExtResource("stone")
+radius = 0.009
+height = 0.018
+radial_segments = 6
+rings = 3
+
 [node name="VillagePump" type="StaticBody3D"]
 collision_mask = 2
 
@@ -119,19 +162,442 @@ mesh = SubResource("CylinderMesh_6")
 position = Vector3(0, 1.15, 0.66)
 mesh = SubResource("CylinderMesh_7")
 
-[node name="Lever" type="MeshInstance3D" parent="."]
-position = Vector3(0.53, 1.45, 0)
+[node name="Handle" type="Node3D" parent="."]
+position = Vector3(0.25, 1.55, 0)
 rotation = Vector3(0, 0, -0.28)
+
+[node name="Lever" type="MeshInstance3D" parent="Handle"]
+position = Vector3(0.32, 0, 0)
 mesh = SubResource("BoxMesh_8")
 
-[node name="Grip" type="MeshInstance3D" parent="."]
-position = Vector3(1.07, 1.32, 0)
+[node name="Grip" type="MeshInstance3D" parent="Handle"]
+position = Vector3(0.86, 0, 0)
 mesh = SubResource("BoxMesh_9")
 
 [node name="HandleCollision" type="CollisionShape3D" parent="."]
 position = Vector3(0.69, 1.43, 0)
+rotation = Vector3(0, 0, -0.28)
 shape = SubResource("BoxShape3D_10")
 
 [node name="NozzleCollision" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.18, 0.46)
 shape = SubResource("BoxShape3D_11")
+
+[node name="Interactable" type="Node" parent="." node_paths=PackedStringArray("repair")]
+script = ExtResource("inspect")
+repair = NodePath("../Repairable")
+interaction_id = &"village_pump"
+display_name = "Village Water Pump"
+observations = Array[String](["Well, that's thoroughly buggered.","Looks like somebody's had a go at fixing this. Unfortunately.","Could probably sort that out with a spanner."])
+
+[node name="Repairable" type="Node" parent="."]
+script = ExtResource("repair")
+definition = ExtResource("definition")
+
+[node name="Visuals" type="Node" parent="."]
+script = ExtResource("visuals")
+
+[node name="Bolt" type="Area3D" parent="." groups=["repair_part"]]
+position = Vector3(0.25, 1.55, 0.128)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Target" type="CollisionShape3D" parent="Bolt"]
+shape = SubResource("BoltTarget")
+
+[node name="Head" type="Node3D" parent="Bolt"]
+
+[node name="Hex" type="MeshInstance3D" parent="Bolt/Head"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Nut")
+
+[node name="Slot" type="MeshInstance3D" parent="Bolt/Head"]
+position = Vector3(0, 0, 0.051)
+mesh = SubResource("Slot")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0.14, 1.36, 0.24)
+emitting = false
+amount = 14
+lifetime = 0.52
+mesh = SubResource("Speck")
+emission_shape = 3
+emission_box_extents = Vector3(0.23, 0.28, 0.1)
+direction = Vector3(0, 1, 0)
+spread = 78.0
+gravity = Vector3(0, -0.63, 0)
+initial_velocity_min = 0.24
+initial_velocity_max = 0.7
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+
+[node name="Dirt" type="Node3D" parent="."]
+
+[node name="Patch0" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0, 0.38, 0.195)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.123, 0.104, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch1" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.13172, 0.461, -0.14379)
+rotation = Vector3(0, 2.4, 0.31)
+scale = Vector3(0.123, 0.132, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch2" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.19425, 0.542, 0.01706)
+rotation = Vector3(0, 4.8, 0.62)
+scale = Vector3(0.123, 0.16, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch3" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.15477, 0.623, 0.11863)
+rotation = Vector3(0, 7.2, 0.93)
+scale = Vector3(0.123, 0.104, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch4" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.03399, 0.704, -0.19201)
+rotation = Vector3(0, 9.6, 1.24)
+scale = Vector3(0.123, 0.132, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch5" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.10463, 0.785, 0.16455)
+rotation = Vector3(0, 12, 1.55)
+scale = Vector3(0.123, 0.16, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch6" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.1883, 0.866, -0.05066)
+rotation = Vector3(0, 14.4, 1.86)
+scale = Vector3(0.123, 0.104, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch7" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.17308, 0.947, -0.08983)
+rotation = Vector3(0, 16.8, 2.17)
+scale = Vector3(0.123, 0.132, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch8" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.06695, 1.028, 0.18315)
+rotation = Vector3(0, 19.2, 2.48)
+scale = Vector3(0.123, 0.16, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch9" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.07434, 1.109, -0.18027)
+rotation = Vector3(0, 21.6, 2.79)
+scale = Vector3(0.123, 0.104, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch10" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.17659, 1.19, 0.08271)
+rotation = Vector3(0, 24, 3.1)
+scale = Vector3(0.123, 0.132, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch11" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.18609, 1.271, 0.05829)
+rotation = Vector3(0, 26.4, 3.41)
+scale = Vector3(0.123, 0.16, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch12" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.09785, 1.352, -0.16867)
+rotation = Vector3(0, 28.8, 3.72)
+scale = Vector3(0.123, 0.104, 0.033)
+mesh = SubResource("Muck")
+
+[node name="Patch13" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(-0.04178, 1.433, 0.19047)
+rotation = Vector3(0, 31.2, 4.03)
+scale = Vector3(0.123, 0.132, 0.033)
+mesh = SubResource("Muck")
+
+[node name="SpoutDirt" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0, 1.254, 0.66)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.098, 0.093, 0.108)
+mesh = SubResource("Muck")
+
+[node name="LeverDirt" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.53, 1.46, 0.051)
+rotation = Vector3(0, 0, -0.28)
+scale = Vector3(0.19, 0.054, 0.028)
+mesh = SubResource("Muck")
+
+[node name="BoltDirt" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.258, 1.55, 0.194)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.142, 0.127, 0.046)
+mesh = SubResource("Muck")
+
+[node name="BoltCrust" type="MeshInstance3D" parent="Dirt"]
+position = Vector3(0.25, 1.55, 0.221)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.11, 0.112, 0.04)
+mesh = SubResource("Muck")
+
+[node name="Web" type="Node3D" parent="."]
+position = Vector3(0.204, 1.54, 0.074)
+
+[node name="Spoke0" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.24507, -0.07047, 0)
+rotation = Vector3(0, 0, -0.28)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.21898, -0.13067, 0)
+rotation = Vector3(0, 0, -0.538)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.13457, -0.05833, 0)
+rotation = Vector3(0, 0, -1.9798)
+scale = Vector3(0.03805, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.26915, -0.11666, 0)
+rotation = Vector3(0, 0, -1.9798)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.40372, -0.17499, 0)
+rotation = Vector3(0, 0, -1.9798)
+scale = Vector3(0.11416, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.17839, -0.18221, 0)
+rotation = Vector3(0, 0, -0.796)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.11524, -0.09074, 0)
+rotation = Vector3(0, 0, -2.2378)
+scale = Vector3(0.03805, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.23047, -0.18147, 0)
+rotation = Vector3(0, 0, -2.2378)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.34571, -0.27221, 0)
+rotation = Vector3(0, 0, -2.2378)
+scale = Vector3(0.11416, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.12599, -0.2217, 0)
+rotation = Vector3(0, 0, -1.054)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.08827, -0.11713, 0)
+rotation = Vector3(0, 0, -2.4958)
+scale = Vector3(0.03805, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.17654, -0.23427, 0)
+rotation = Vector3(0, 0, -2.4958)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.26482, -0.3514, 0)
+rotation = Vector3(0, 0, -2.4958)
+scale = Vector3(0.11416, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke4" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.06526, -0.24651, 0)
+rotation = Vector3(0, 0, -1.312)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.05546, -0.13578, 0)
+rotation = Vector3(0, 0, -2.7538)
+scale = Vector3(0.03805, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.11093, -0.27156, 0)
+rotation = Vector3(0, 0, -2.7538)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.16639, -0.40734, 0)
+rotation = Vector3(0, 0, -2.7538)
+scale = Vector3(0.11416, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke5" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.0002, -0.255, 0)
+rotation = Vector3(0, 0, -1.57)
+scale = Vector3(0.51, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x1" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.01898, -0.14544, 0)
+rotation = Vector3(0, 0, -3.0118)
+scale = Vector3(0.03805, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x2" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.03797, -0.29087, 0)
+rotation = Vector3(0, 0, -3.0118)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x3" type="MeshInstance3D" parent="Web"]
+position = Vector3(0.05695, -0.43631, 0)
+rotation = Vector3(0, 0, -3.0118)
+scale = Vector3(0.11416, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="SmallWeb" type="Node3D" parent="."]
+position = Vector3(-0.04, 1.24, 0.2)
+
+[node name="Spoke0" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.16338, -0.04698, 0)
+rotation = Vector3(0, 0, -2.86159)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.14598, -0.08711, 0)
+rotation = Vector3(0, 0, -2.60359)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.08972, -0.03889, 0)
+rotation = Vector3(0, 0, -1.1618)
+scale = Vector3(0.02537, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.17943, -0.07777, 0)
+rotation = Vector3(0, 0, -1.1618)
+scale = Vector3(0.05074, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand1x3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.26915, -0.11666, 0)
+rotation = Vector3(0, 0, -1.1618)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.11893, -0.12148, 0)
+rotation = Vector3(0, 0, -2.34559)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.07682, -0.06049, 0)
+rotation = Vector3(0, 0, -0.9038)
+scale = Vector3(0.02537, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.15365, -0.12098, 0)
+rotation = Vector3(0, 0, -0.9038)
+scale = Vector3(0.05074, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand2x3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.23047, -0.18147, 0)
+rotation = Vector3(0, 0, -0.9038)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.084, -0.1478, 0)
+rotation = Vector3(0, 0, -2.08759)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.05885, -0.07809, 0)
+rotation = Vector3(0, 0, -0.6458)
+scale = Vector3(0.02537, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.1177, -0.15618, 0)
+rotation = Vector3(0, 0, -0.6458)
+scale = Vector3(0.05074, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand3x3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.17654, -0.23427, 0)
+rotation = Vector3(0, 0, -0.6458)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke4" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.04351, -0.16434, 0)
+rotation = Vector3(0, 0, -1.82959)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.03698, -0.09052, 0)
+rotation = Vector3(0, 0, -0.3878)
+scale = Vector3(0.02537, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.07395, -0.18104, 0)
+rotation = Vector3(0, 0, -0.3878)
+scale = Vector3(0.05074, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand4x3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.11093, -0.27156, 0)
+rotation = Vector3(0, 0, -0.3878)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Spoke5" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.00014, -0.17, 0)
+rotation = Vector3(0, 0, -1.57159)
+scale = Vector3(0.34, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x1" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.01266, -0.09696, 0)
+rotation = Vector3(0, 0, -0.1298)
+scale = Vector3(0.02537, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x2" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.02531, -0.19392, 0)
+rotation = Vector3(0, 0, -0.1298)
+scale = Vector3(0.05074, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[node name="Strand5x3" type="MeshInstance3D" parent="SmallWeb"]
+position = Vector3(-0.03797, -0.29087, 0)
+rotation = Vector3(0, 0, -0.1298)
+scale = Vector3(0.0761, 0.006, 0.006)
+mesh = SubResource("Silk")
+
+[connection signal="progress_changed" from="Repairable" to="Visuals" method="show_progress"]

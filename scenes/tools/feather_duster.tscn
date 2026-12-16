@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0"]
+albedo_color = Color(0.784, 0.537, 0.325, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = SubResource("StandardMaterial3D_0")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.38
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.655, 0.706, 0.741, 1)
+roughness = 0.55
+metallic = 0.38
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_2")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.061
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.839, 0.486, 0.267, 1)
+roughness = 0.55
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+material = SubResource("StandardMaterial3D_4")
+radius = 1
+height = 2
+radial_segments = 20
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(1.000, 0.922, 0.729, 1)
+roughness = 0.55
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = SubResource("StandardMaterial3D_6")
+radius = 1
+height = 2
+radial_segments = 20
+rings = 6
+
+[node name="FeatherDuster" type="Node3D"]
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Ferrule" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.085, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Plume0" type="MeshInstance3D" parent="."]
+position = Vector3(0.055, 0.196, 0)
+mesh = SubResource("SphereMesh_5")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(0, 0, -0.39)
+
+[node name="Plume1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.04056, 0.218, 0.03715)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(0.26343, 0, 0.28758)
+
+[node name="Plume2" type="MeshInstance3D" parent="."]
+position = Vector3(0.00481, 0.24, -0.05479)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(-0.3885, 0, -0.03412)
+
+[node name="Plume3" type="MeshInstance3D" parent="."]
+position = Vector3(0.03346, 0.196, 0.04365)
+mesh = SubResource("SphereMesh_5")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(0.30953, 0, -0.23726)
+
+[node name="Plume4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.05416, 0.218, -0.00959)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(-0.06799, 0, 0.38403)
+
+[node name="Plume5" type="MeshInstance3D" parent="."]
+position = Vector3(0.04641, 0.24, -0.02951)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(-0.20926, 0, -0.3291)
+
+[node name="Plume6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.01429, 0.196, 0.05311)
+mesh = SubResource("SphereMesh_5")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(0.37661, 0, 0.10133)
+
+[node name="Plume7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02534, 0.218, -0.04882)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.13, 0.043)
+rotation = Vector3(-0.34615, 0, 0.17966)
+
+[node name="Plume8" type="MeshInstance3D" parent="."]
+position = Vector3(0.02348, 0.24, 0.00858)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.18, 0.043)
+rotation = Vector3(0.13389, 0, -0.3663)
+
+[node name="Plume9" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02311, 0.196, 0.00953)
+mesh = SubResource("SphereMesh_5")
+scale = Vector3(0.041, 0.18, 0.043)
+rotation = Vector3(0.14869, 0, 0.36054)
+
+[node name="Plume10" type="MeshInstance3D" parent="."]
+position = Vector3(0.0106, 0.218, -0.02264)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.18, 0.043)
+rotation = Vector3(-0.35318, 0, -0.16543)
+
+[node name="Plume11" type="MeshInstance3D" parent="."]
+position = Vector3(0.00747, 0.24, 0.02386)
+mesh = SubResource("SphereMesh_7")
+scale = Vector3(0.041, 0.18, 0.043)
+rotation = Vector3(0.37217, 0, -0.11657)

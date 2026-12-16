@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0"]
+albedo_color = Color(0.655, 0.706, 0.741, 1)
+roughness = 0.55
+metallic = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.694, 0.518, 0.337, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.843, 0.871, 0.882, 1)
+roughness = 0.55
+metallic = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("StandardMaterial3D_2")
+size = Vector3(0.14, 0.006, 0.092)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_0")
+size = Vector3(0.041, 0.006, 0.092)
+
+[node name="DuctTape" type="Node3D"]
+
+[node name="Ring" type="CSGCombiner3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation = Vector3(1.5708, 0, 0)
+
+
+[node name="Roll" type="CSGCylinder3D" parent="Ring"]
+position = Vector3(0, 0, 0)
+radius = 0.13
+height = 0.094
+sides = 48
+operation = 0
+material = SubResource("StandardMaterial3D_0")
+
+[node name="Core" type="CSGCylinder3D" parent="Ring"]
+position = Vector3(0, 0, 0)
+radius = 0.079
+height = 0.097
+sides = 48
+operation = 0
+material = SubResource("StandardMaterial3D_1")
+
+[node name="Opening" type="CSGCylinder3D" parent="Ring"]
+position = Vector3(0, 0, 0)
+radius = 0.068
+height = 0.12
+sides = 48
+operation = 2
+material = SubResource("StandardMaterial3D_1")
+
+[node name="LooseEnd" type="MeshInstance3D" parent="."]
+position = Vector3(0.084, 0.126, 0)
+rotation = Vector3(0, 0, 0.09)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Lift" type="MeshInstance3D" parent="."]
+position = Vector3(0.167, 0.141, 0)
+rotation = Vector3(0, 0, 0.51)
+mesh = SubResource("BoxMesh_4")

@@ -1,6 +1,31 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/player/repair_input.gd" id="repair_input"]
+[ext_resource type="Script" path="res://scenes/player/repair_indicator.gd" id="indicator"]
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+
+[ext_resource type="Script" path="res://scenes/player/interaction_ray.gd" id="ray"]
+[ext_resource type="Script" path="res://scenes/player/inspection_hud.gd" id="hud"]
+
+[ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/components/tool_controller.gd" id="controller"]
+[ext_resource type="Script" path="res://scenes/player/tool_presentation.gd" id="presentation"]
+[ext_resource type="Script" path="res://scenes/player/tool_label.gd" id="label"]
+[ext_resource type="Resource" path="res://data/tools/adjustable_spanner.tres" id="adjustable_spanner"]
+[ext_resource type="Resource" path="res://data/tools/feather_duster.tres" id="feather_duster"]
+[ext_resource type="Resource" path="res://data/tools/duct_tape.tres" id="duct_tape"]
+[ext_resource type="Resource" path="res://data/tools/digestive_biscuit.tres" id="digestive_biscuit"]
+
+[sub_resource type="StyleBoxFlat" id="Caption"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.09, 0.075, 0.06, 0.74)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.34
@@ -31,7 +56,33 @@ position = Vector3(0, 1.65, 0)
 current = true
 near = 0.05
 
+[node name="InteractionRay" type="RayCast3D" parent="CameraPivot/Camera3D"]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 13
+collide_with_areas = true
+script = ExtResource("ray")
+
+[node name="ToolPresentation" type="Node3D" parent="CameraPivot/Camera3D" node_paths=PackedStringArray("player")]
+scale = Vector3(0.3, 0.3, 0.3)
+script = ExtResource("presentation")
+player = NodePath("../../..")
+
+[node name="Lift" type="Node3D" parent="CameraPivot/Camera3D/ToolPresentation"]
+
+[node name="Grip" type="Node3D" parent="CameraPivot/Camera3D/ToolPresentation/Lift"]
+
+[node name="ToolController" type="Node" parent="." node_paths=PackedStringArray("ray", "presentation")]
+script = ExtResource("controller")
+tools = Array[ExtResource("definition")]([ExtResource("adjustable_spanner"), ExtResource("feather_duster"), ExtResource("duct_tape"), ExtResource("digestive_biscuit")])
+ray = NodePath("../CameraPivot/Camera3D/InteractionRay")
+presentation = NodePath("../CameraPivot/Camera3D/ToolPresentation")
+
+[node name="RepairInput" type="Node" parent="." node_paths=PackedStringArray("tools")]
+script = ExtResource("repair_input")
+tools = NodePath("../ToolController")
+
 [node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
 
 [node name="Crosshair" type="Panel" parent="Hud"]
 anchors_preset = 8
@@ -47,3 +98,84 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Dot")
+pivot_offset = Vector2(2.5, 2.5)
+
+[node name="Prompt" type="Label" parent="Hud"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 17.0
+offset_bottom = 17.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 0.82)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Caption" type="CenterContainer" parent="Hud"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_top = 0.89
+anchor_right = 0.5
+anchor_bottom = 0.89
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Subtitle" type="Label" parent="Hud/Caption"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.89, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Caption")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ToolName" type="Label" parent="Hud"]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -26.0
+offset_left = -330.0
+offset_top = -54.0
+offset_bottom = -22.0
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.065, 0.04, 0.82)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+script = ExtResource("label")
+
+[node name="RepairIndicator" type="Control" parent="Hud"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_right = 52.0
+offset_top = 48.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("indicator")
+
+[node name="Notice" type="Label" parent="Hud"]
+modulate = Color(1, 1, 1, 0)
+anchor_right = 1.0
+anchor_top = 0.23
+anchor_bottom = 0.23
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.05, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 23
+
+[connection signal="notice_requested" from="RepairInput" to="Hud" method="show_notice"]
+[connection signal="indicator_changed" from="CameraPivot/Camera3D/InteractionRay" to="Hud/RepairIndicator" method="update_progress"]
+[connection signal="tool_changed" from="ToolController" to="Hud/ToolName" method="show_name"]
+[connection signal="prompt_changed" from="CameraPivot/Camera3D/InteractionRay" to="Hud" method="show_prompt"]
+[connection signal="observation_requested" from="CameraPivot/Camera3D/InteractionRay" to="Hud" method="show_observation"]

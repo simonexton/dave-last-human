@@ -14,3 +14,19 @@ technical architecture, coding conventions and milestones.
   decisions without project owner approval.
 - Report any conflicts between implementation requirements
   and the Project Bible.
+
+## Phase Completion Reports
+
+After completing each development phase, provide a
+short Markdown summary containing:
+
+- Features implemented
+- Key architectural decisions (if relevant)
+- Known issues or limitations
+
+Keep the entire report under 150 words.
+
+Do not include file lists, code snippets or detailed
+technical explanations unless requested.
+
+Do not automatically begin the next phase.

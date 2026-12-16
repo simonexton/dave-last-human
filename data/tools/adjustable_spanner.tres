@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="def"]
+[ext_resource type="PackedScene" path="res://scenes/tools/adjustable_spanner.tscn" id="model"]
+
+[resource]
+script = ExtResource("def")
+id = &"adjustable_spanner"
+display_name = "Adjustable Spanner"
+description = "An adjustable jaw and a well-worn rubber grip."
+held_model = ExtResource("model")
+position_offset = Vector3(0.36, -0.265, -0.5)
+rotation_offset = Vector3(-13, -18, 22)
+scale = Vector3(1, 1, 1)
+motion = 0
+use_duration = 0.68

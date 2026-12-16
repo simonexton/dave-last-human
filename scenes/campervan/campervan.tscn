@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
 [ext_resource type="Material" path="res://assets/materials/teal.tres" id="teal"]
 [ext_resource type="Material" path="res://assets/materials/paint.tres" id="paint"]
 [ext_resource type="Material" path="res://assets/materials/cream.tres" id="cream"]
@@ -211,3 +212,9 @@ mesh = SubResource("BoxMesh_10")
 [node name="Plate" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.78, 2.42)
 mesh = SubResource("BoxMesh_12")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+interaction_id = &"campervan"
+display_name = "Campervan"
+observations = Array[String](["She's done 143,000 miles. Approximately twelve of them without incident.","Home sweet home.","Really ought to get that MOT sorted."])

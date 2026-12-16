@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
 [ext_resource type="Material" path="res://assets/materials/cream.tres" id="cream"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
 [ext_resource type="Material" path="res://assets/materials/tile.tres" id="tile"]
@@ -306,3 +307,8 @@ mesh = SubResource("BoxMesh_21")
 [node name="Ridge" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.8, 0)
 mesh = SubResource("BoxMesh_22")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+display_name = "Cottage"
+observations = Array[String](["Nobody home. Mind you, I haven't knocked.","Nice curtains.","Bit quiet around here today."])

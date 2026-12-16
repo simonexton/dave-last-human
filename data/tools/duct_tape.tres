@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="def"]
+[ext_resource type="PackedScene" path="res://scenes/tools/duct_tape.tscn" id="model"]
+
+[resource]
+script = ExtResource("def")
+id = &"duct_tape"
+display_name = "Duct Tape"
+description = "Silver tape with the end already found."
+held_model = ExtResource("model")
+position_offset = Vector3(0.353, -0.205, -0.5)
+rotation_offset = Vector3(12, -25, -12)
+scale = Vector3(0.82, 0.82, 0.82)
+motion = 2
+use_duration = 0.46

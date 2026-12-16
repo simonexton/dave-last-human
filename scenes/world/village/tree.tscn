@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
 [ext_resource type="Material" path="res://assets/materials/wood.tres" id="wood"]
 [ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
 [ext_resource type="Material" path="res://assets/materials/pine.tres" id="pine"]
@@ -63,3 +64,8 @@ scale = Vector3(1.58, 1.6, 1.45)
 position = Vector3(0.91, 5.46, 0.49)
 mesh = SubResource("SphereMesh_4")
 scale = Vector3(1.61, 1.91, 1.58)
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+display_name = "Tree"
+observations = Array[String](["Yep. Tree.","Probably been here longer than I have."])
