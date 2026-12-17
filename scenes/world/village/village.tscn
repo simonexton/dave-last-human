@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cxdl1x5rracmg"]
 
-[ext_resource type="Material" path="res://assets/materials/grass.tres" id="grass"]
-[ext_resource type="Material" path="res://assets/materials/lane.tres" id="lane"]
-[ext_resource type="Material" path="res://assets/materials/green.tres" id="green"]
-[ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
-[ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
 [ext_resource type="PackedScene" path="res://scenes/campervan/campervan.tscn" id="campervan"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/cottage.tscn" id="cottage"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/crate.tscn" id="crate"]
-[ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall.tscn" id="stone_wall"]
-[ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
-[ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/materials/grass.tres" id="grass"]
+[ext_resource type="Material" path="res://assets/materials/green.tres" id="green"]
 [ext_resource type="Material" path="res://assets/materials/hill.tres" id="hill"]
+[ext_resource type="Material" path="res://assets/materials/lane.tres" id="lane"]
+[ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall.tscn" id="stone_wall"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
 material = ExtResource("grass")
@@ -108,650 +108,467 @@ rings = 1
 
 [sub_resource type="SphereMesh" id="SphereMesh_21"]
 material = ExtResource("leaf")
-radius = 1
-height = 2
+radius = 1.0
+height = 2.0
 radial_segments = 12
 rings = 6
 
 [sub_resource type="SphereMesh" id="SphereMesh_22"]
 material = ExtResource("hill")
-radius = 1
-height = 2
+radius = 1.0
+height = 2.0
 radial_segments = 12
 rings = 6
 
-[node name="Village" type="Node3D"]
+[node name="Village" type="Node3D" unique_id=132445255]
 
-[node name="Field" type="StaticBody3D" parent="."]
-position = Vector3(0, 0, 0)
+[node name="Field" type="StaticBody3D" parent="." unique_id=211061247]
 collision_mask = 2
 
-[node name="Ground" type="MeshInstance3D" parent="Field"]
-position = Vector3(0, -0.25, 0)
+[node name="Ground" type="MeshInstance3D" parent="Field" unique_id=1422487755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 mesh = SubResource("BoxMesh_0")
 
-[node name="GroundCollision" type="CollisionShape3D" parent="Field"]
-position = Vector3(0, -0.25, 0)
+[node name="GroundCollision" type="CollisionShape3D" parent="Field" unique_id=518302399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_1")
 
-[node name="WestCollision" type="CollisionShape3D" parent="Field"]
-position = Vector3(-50.25, 5, 0)
+[node name="WestCollision" type="CollisionShape3D" parent="Field" unique_id=588487998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.25, 5, 0)
 shape = SubResource("BoxShape3D_2")
 
-[node name="NorthCollision" type="CollisionShape3D" parent="Field"]
-position = Vector3(0, 5, -50.25)
+[node name="NorthCollision" type="CollisionShape3D" parent="Field" unique_id=806422471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -50.25)
 shape = SubResource("BoxShape3D_3")
 
-[node name="EastCollision" type="CollisionShape3D" parent="Field"]
-position = Vector3(50.25, 5, 0)
+[node name="EastCollision" type="CollisionShape3D" parent="Field" unique_id=780892511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.25, 5, 0)
 shape = SubResource("BoxShape3D_2")
 
-[node name="SouthCollision" type="CollisionShape3D" parent="Field"]
-position = Vector3(0, 5, 50.25)
+[node name="SouthCollision" type="CollisionShape3D" parent="Field" unique_id=982808011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50.25)
 shape = SubResource("BoxShape3D_3")
 
-[node name="Lane" type="Node3D" parent="."]
-position = Vector3(0, 0, 0)
+[node name="Lane" type="Node3D" parent="." unique_id=1504530650]
 
-
-[node name="Stretch1" type="MeshInstance3D" parent="Lane"]
-position = Vector3(0, 0.002, 40.5)
-rotation = Vector3(0, 3.14159, 0)
+[node name="Stretch1" type="MeshInstance3D" parent="Lane" unique_id=2009900650]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, 0.002, 40.5)
 mesh = SubResource("BoxMesh_4")
 
-[node name="Stretch2" type="MeshInstance3D" parent="Lane"]
-position = Vector3(0.3, 0.002, 28.5)
-rotation = Vector3(0, 3.02216, 0)
+[node name="Stretch2" type="MeshInstance3D" parent="Lane" unique_id=2131082094]
+transform = Transform3D(-0.9928764, 0, 0.119148865, 0, 1, 0, -0.119148865, 0, -0.9928764, 0.3, 0.002, 28.5)
 mesh = SubResource("BoxMesh_5")
 
-[node name="Bend2" type="MeshInstance3D" parent="Lane"]
-position = Vector3(0, 0.004, 31)
+[node name="Bend2" type="MeshInstance3D" parent="Lane" unique_id=2089645994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 31)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch3" type="MeshInstance3D" parent="Lane"]
-position = Vector3(1.75, 0.002, 22.5)
-rotation = Vector3(0, 2.82413, 0)
+[node name="Stretch3" type="MeshInstance3D" parent="Lane" unique_id=2147015010]
+transform = Transform3D(-0.95003057, 0, 0.31215695, 0, 1, 0, -0.31215695, 0, -0.95003057, 1.75, 0.002, 22.5)
 mesh = SubResource("BoxMesh_7")
 
-[node name="Bend3" type="MeshInstance3D" parent="Lane"]
-position = Vector3(0.6, 0.004, 26)
+[node name="Bend3" type="MeshInstance3D" parent="Lane" unique_id=1331267331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.004, 26)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch4" type="MeshInstance3D" parent="Lane"]
-position = Vector3(2.95, 0.002, 17)
-rotation = Vector3(0, 3.1166, 0)
+[node name="Stretch4" type="MeshInstance3D" parent="Lane" unique_id=465121215]
+transform = Transform3D(-0.9996877, 0, 0.024990015, 0, 1, 0, -0.024990015, 0, -0.9996877, 2.95, 0.002, 17)
 mesh = SubResource("BoxMesh_8")
 
-[node name="Bend4" type="MeshInstance3D" parent="Lane"]
-position = Vector3(2.9, 0.004, 19)
+[node name="Bend4" type="MeshInstance3D" parent="Lane" unique_id=195628175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.004, 19)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch5" type="MeshInstance3D" parent="Lane"]
-position = Vector3(2.5, 0.002, 13.5)
-rotation = Vector3(0, -2.81984, 0)
+[node name="Stretch5" type="MeshInstance3D" parent="Lane" unique_id=1256105348]
+transform = Transform3D(-0.9486826, 0, -0.3162298, 0, 1, 0, 0.3162298, 0, -0.9486826, 2.5, 0.002, 13.5)
 mesh = SubResource("BoxMesh_9")
 
-[node name="Bend5" type="MeshInstance3D" parent="Lane"]
-position = Vector3(3, 0.004, 15)
+[node name="Bend5" type="MeshInstance3D" parent="Lane" unique_id=1465030331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.004, 15)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch6" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-1.5, 0.002, 8)
-rotation = Vector3(0, -2.42276, 0)
+[node name="Stretch6" type="MeshInstance3D" parent="Lane" unique_id=14688299]
+transform = Transform3D(-0.752575, 0, -0.6585066, 0, 1, 0, 0.6585066, 0, -0.752575, -1.5, 0.002, 8)
 mesh = SubResource("BoxMesh_10")
 
-[node name="Bend6" type="MeshInstance3D" parent="Lane"]
-position = Vector3(2, 0.004, 12)
+[node name="Bend6" type="MeshInstance3D" parent="Lane" unique_id=74966841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.004, 12)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch7" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-6.5, 0.002, 2)
-rotation = Vector3(0, -2.49809, 0)
+[node name="Stretch7" type="MeshInstance3D" parent="Lane" unique_id=171546459]
+transform = Transform3D(-0.7999991, 0, -0.6000012, 0, 1, 0, 0.6000012, 0, -0.7999991, -6.5, 0.002, 2)
 mesh = SubResource("BoxMesh_11")
 
-[node name="Bend7" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-5, 0.004, 4)
+[node name="Bend7" type="MeshInstance3D" parent="Lane" unique_id=1234045332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.004, 4)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch8" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-9, 0.002, -2.5)
-rotation = Vector3(0, -2.76109, 0)
+[node name="Stretch8" type="MeshInstance3D" parent="Lane" unique_id=117312051]
+transform = Transform3D(-0.92847806, 0, -0.37138718, 0, 1, 0, 0.37138718, 0, -0.92847806, -9, 0.002, -2.5)
 mesh = SubResource("BoxMesh_12")
 
-[node name="Bend8" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-8, 0.004, 0)
+[node name="Bend8" type="MeshInstance3D" parent="Lane" unique_id=784530016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.004, 0)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch9" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-10, 0.002, -8.5)
-rotation = Vector3(0, 3.14159, 0)
+[node name="Stretch9" type="MeshInstance3D" parent="Lane" unique_id=1125246759]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, -10, 0.002, -8.5)
 mesh = SubResource("BoxMesh_13")
 
-[node name="Bend9" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-10, 0.004, -5)
+[node name="Bend9" type="MeshInstance3D" parent="Lane" unique_id=2015280326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.004, -5)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch10" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-9, 0.002, -14.5)
-rotation = Vector3(0, 2.76109, 0)
+[node name="Stretch10" type="MeshInstance3D" parent="Lane" unique_id=817899232]
+transform = Transform3D(-0.92847806, 0, 0.37138718, 0, 1, 0, -0.37138718, 0, -0.92847806, -9, 0.002, -14.5)
 mesh = SubResource("BoxMesh_12")
 
-[node name="Bend10" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-10, 0.004, -12)
+[node name="Bend10" type="MeshInstance3D" parent="Lane" unique_id=953394616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.004, -12)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch11" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-5.5, 0.002, -20)
-rotation = Vector3(0, 2.44685, 0)
+[node name="Stretch11" type="MeshInstance3D" parent="Lane" unique_id=2041274463]
+transform = Transform3D(-0.7682185, 0, 0.64018774, 0, 1, 0, -0.64018774, 0, -0.7682185, -5.5, 0.002, -20)
 mesh = SubResource("BoxMesh_14")
 
-[node name="Bend11" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-8, 0.004, -17)
+[node name="Bend11" type="MeshInstance3D" parent="Lane" unique_id=607659740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.004, -17)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch12" type="MeshInstance3D" parent="Lane"]
-position = Vector3(1.5, 0.002, -26)
-rotation = Vector3(0, 2.1588, 0)
+[node name="Stretch12" type="MeshInstance3D" parent="Lane" unique_id=163274576]
+transform = Transform3D(-0.554701, 0, 0.8320498, 0, 1, 0, -0.8320498, 0, -0.554701, 1.5, 0.002, -26)
 mesh = SubResource("BoxMesh_15")
 
-[node name="Bend12" type="MeshInstance3D" parent="Lane"]
-position = Vector3(-3, 0.004, -23)
+[node name="Bend12" type="MeshInstance3D" parent="Lane" unique_id=147550391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.004, -23)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch13" type="MeshInstance3D" parent="Lane"]
-position = Vector3(7.5, 0.002, -31.5)
-rotation = Vector3(0, 2.60117, 0)
+[node name="Stretch13" type="MeshInstance3D" parent="Lane" unique_id=790456383]
+transform = Transform3D(-0.8574913, 0, 0.5144984, 0, 1, 0, -0.5144984, 0, -0.8574913, 7.5, 0.002, -31.5)
 mesh = SubResource("BoxMesh_16")
 
-[node name="Bend13" type="MeshInstance3D" parent="Lane"]
-position = Vector3(6, 0.004, -29)
+[node name="Bend13" type="MeshInstance3D" parent="Lane" unique_id=2094312822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.004, -29)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch14" type="MeshInstance3D" parent="Lane"]
-position = Vector3(9.5, 0.002, -37)
-rotation = Vector3(0, 2.97644, 0)
+[node name="Stretch14" type="MeshInstance3D" parent="Lane" unique_id=515765792]
+transform = Transform3D(-0.9863933, 0, 0.16440296, 0, 1, 0, -0.16440296, 0, -0.9863933, 9.5, 0.002, -37)
 mesh = SubResource("BoxMesh_17")
 
-[node name="Bend14" type="MeshInstance3D" parent="Lane"]
-position = Vector3(9, 0.004, -34)
+[node name="Bend14" type="MeshInstance3D" parent="Lane" unique_id=1500958878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.004, -34)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Stretch15" type="MeshInstance3D" parent="Lane"]
-position = Vector3(9.5, 0.002, -45)
-rotation = Vector3(0, -3.04192, 0)
+[node name="Stretch15" type="MeshInstance3D" parent="Lane" unique_id=313817769]
+transform = Transform3D(-0.9950368, 0, -0.09950776, 0, 1, 0, 0.09950776, 0, -0.9950368, 9.5, 0.002, -45)
 mesh = SubResource("BoxMesh_18")
 
-[node name="Bend15" type="MeshInstance3D" parent="Lane"]
-position = Vector3(10, 0.004, -40)
+[node name="Bend15" type="MeshInstance3D" parent="Lane" unique_id=803025657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.004, -40)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="VillageGreen" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.002, -9)
+[node name="VillageGreen" type="MeshInstance3D" parent="." unique_id=197987201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -9)
 mesh = SubResource("CylinderMesh_19")
 
-[node name="PumpApron" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.008, -6)
+[node name="PumpApron" type="MeshInstance3D" parent="." unique_id=298803598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, -6)
 mesh = SubResource("CylinderMesh_20")
 
-[node name="VillagePump" parent="." instance=ExtResource("village_pump")]
-position = Vector3(0, 0.015, -6)
-rotation = Vector3(0, -0.38, 0)
+[node name="VillagePump" parent="." unique_id=562387958 instance=ExtResource("village_pump")]
+transform = Transform3D(0.9286646, 0, -0.37092048, 0, 1, 0, 0.37092048, 0, 0.9286646, 0, 0.015, -6)
 
+[node name="TelephoneBox" parent="." unique_id=849909949 instance=ExtResource("telephone_box")]
+transform = Transform3D(0.18964083, 0, -0.98185354, 0, 1, 0, 0.98185354, 0, 0.18964083, 6.55, 0, -3.58)
 
-[node name="TelephoneBox" parent="." instance=ExtResource("telephone_box")]
-position = Vector3(6.55, 0, -3.58)
-rotation = Vector3(0, -1.38, 0)
+[node name="Campervan" parent="." unique_id=1794006599 instance=ExtResource("campervan")]
+transform = Transform3D(0.96638995, 0, 0.25708055, 0, 1, 0, -0.25708055, 0, 0.96638995, -3.75, 0, 26)
 
-[node name="Campervan" parent="." instance=ExtResource("campervan")]
-position = Vector3(-3.75, 0, 26)
-rotation = Vector3(0, 0.26, 0)
+[node name="RoseCottage" parent="." unique_id=814765363 instance=ExtResource("cottage")]
+transform = Transform3D(0.990216, 0, -0.13954312, 0, 1, 0, 0.13954312, 0, 0.990216, 1, 0, -21)
 
+[node name="AppleCottage" parent="." unique_id=868277830 instance=ExtResource("cottage")]
+transform = Transform3D(0.2481754, 0, -0.96871513, 0, 1, 0, 0.96871513, 0, 0.2481754, 12, 0, -9)
 
-[node name="RoseCottage" parent="." instance=ExtResource("cottage")]
-position = Vector3(1, 0, -21)
-rotation = Vector3(0, -0.14, 0)
+[node name="MillCottage" parent="." unique_id=2101804933 instance=ExtResource("cottage")]
+transform = Transform3D(0.3901517, 0, 0.92075056, 0, 1, 0, -0.92075056, 0, 0.3901517, -18, 0, -8)
 
+[node name="Crate0" parent="." unique_id=1966533738 instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 20)
 
-[node name="AppleCottage" parent="." instance=ExtResource("cottage")]
-position = Vector3(12, 0, -9)
-rotation = Vector3(0, -1.32, 0)
+[node name="Crate1" parent="." unique_id=1986147569 instance=ExtResource("crate")]
+transform = Transform3D(0.97366637, 0, 0.22797753, 0, 1, 0, -0.22797753, 0, 0.97366637, 5.4, 0, 25)
 
+[node name="Crate2" parent="." unique_id=1190807875 instance=ExtResource("crate")]
+transform = Transform3D(0.8960525, 0, 0.44394812, 0, 1, 0, -0.44394812, 0, 0.8960525, 6.35, 0, 25.3)
 
-[node name="MillCottage" parent="." instance=ExtResource("cottage")]
-position = Vector3(-18, 0, -8)
-rotation = Vector3(0, 1.17, 0)
+[node name="Crate3" parent="." unique_id=1692099061 instance=ExtResource("crate")]
+transform = Transform3D(0.771246, 0, 0.6365372, 0, 1, 0, -0.6365372, 0, 0.771246, 6.1, 0, 24.3)
 
+[node name="Crate4" parent="." unique_id=156474219 instance=ExtResource("crate")]
+transform = Transform3D(0.6058201, 0, 0.7956016, 0, 1, 0, -0.7956016, 0, 0.6058201, 4, 0, -13)
 
-[node name="Crate0" parent="." instance=ExtResource("crate")]
-position = Vector3(-5, 0, 20)
-rotation = Vector3(0, 0, 0)
+[node name="Wall1" parent="." unique_id=1625340863 instance=ExtResource("stone_wall")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, -2, 0, 17)
 
+[node name="Wall2" parent="." unique_id=1157010411 instance=ExtResource("stone_wall")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, -2, 0, 13)
 
-[node name="Crate1" parent="." instance=ExtResource("crate")]
-position = Vector3(5.4, 0, 25)
-rotation = Vector3(0, 0.23, 0)
+[node name="Wall3" parent="." unique_id=154529819 instance=ExtResource("stone_wall")]
+transform = Transform3D(-0.6736996, 0, 0.7390053, 0, 1, 0, -0.7390053, 0, -0.6736996, -3.35, 0, 9.52)
 
+[node name="Wall4" parent="." unique_id=455948236 instance=ExtResource("stone_wall")]
+transform = Transform3D(-0.6736996, 0, 0.7390053, 0, 1, 0, -0.7390053, 0, -0.6736996, -6.0448, 0, 6.56398)
 
-[node name="Crate2" parent="." instance=ExtResource("crate")]
-position = Vector3(6.35, 0, 25.3)
-rotation = Vector3(0, 0.46, 0)
+[node name="Wall5" parent="." unique_id=984431193 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.25785008, 0, 0.9661849, 0, 1, 0, -0.9661849, 0, 0.25785008, 5.1, 0, 35)
 
+[node name="Wall6" parent="." unique_id=361784171 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.25785008, 0, 0.9661849, 0, 1, 0, -0.9661849, 0, 0.25785008, 6.1314, 0, 31.13526)
 
-[node name="Crate3" parent="." instance=ExtResource("crate")]
-position = Vector3(6.1, 0, 24.3)
-rotation = Vector3(0, 0.69, 0)
+[node name="Wall7" parent="." unique_id=1278905055 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.25785008, 0, 0.9661849, 0, 1, 0, -0.9661849, 0, 0.25785008, 7.1628, 0, 27.27052)
 
+[node name="Wall8" parent="." unique_id=1978632325 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 7.7, 0, 21)
 
-[node name="Crate4" parent="." instance=ExtResource("crate")]
-position = Vector3(4, 0, -13)
-rotation = Vector3(0, 0.92, 0)
+[node name="Wall9" parent="." unique_id=19859865 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 7.70319, 0, 17)
 
+[node name="Wall10" parent="." unique_id=350860640 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 7.70637, 0, 13)
 
-[node name="Wall1" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-2, 0, 17)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Wall11" parent="." unique_id=805716732 instance=ExtResource("stone_wall")]
+transform = Transform3D(-0.7097925, 0, 0.70441085, 0, 1, 0, -0.70441085, 0, -0.7097925, 6.6, 0, 11.5)
 
+[node name="Wall12" parent="." unique_id=609335410 instance=ExtResource("stone_wall")]
+transform = Transform3D(-0.7097925, 0, 0.70441085, 0, 1, 0, -0.70441085, 0, -0.7097925, 3.76083, 0, 8.68236)
 
-[node name="Wall2" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-2, 0, 13)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Wall13" parent="." unique_id=269396806 instance=ExtResource("stone_wall")]
+transform = Transform3D(-0.7097925, 0, 0.70441085, 0, 1, 0, -0.70441085, 0, -0.7097925, 0.92166, 0, 5.86471)
 
+[node name="Wall14" parent="." unique_id=392691734 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 3)
 
-[node name="Wall3" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-3.35, 0, 9.52)
-rotation = Vector3(0, 2.31, 0)
+[node name="Wall15" parent="." unique_id=1973063311 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 3)
 
+[node name="Wall16" parent="." unique_id=557678827 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 3)
 
-[node name="Wall4" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-6.0448, 0, 6.56398)
-rotation = Vector3(0, 2.31, 0)
+[node name="Wall17" parent="." unique_id=483369412 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.9915619, 0, 0.12963414, 0, 1, 0, -0.12963414, 0, 0.9915619, 10, 0, -2)
 
+[node name="Wall18" parent="." unique_id=2005538473 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.9915619, 0, 0.12963414, 0, 1, 0, -0.12963414, 0, 0.9915619, 13.96625, 0, -2.51854)
 
-[node name="Wall5" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(5.1, 0, 35)
-rotation = Vector3(0, 1.31, 0)
+[node name="Wall19" parent="." unique_id=1810161029 instance=ExtResource("stone_wall")]
+transform = Transform3D(0.9915619, 0, 0.12963414, 0, 1, 0, -0.12963414, 0, 0.9915619, 17.9325, 0, -3.03707)
 
+[node name="Wall20" parent="." unique_id=1363452519 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
 
-[node name="Wall6" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(6.1314, 0, 31.13526)
-rotation = Vector3(0, 1.31, 0)
+[node name="Wall21" parent="." unique_id=626186349 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -16)
 
+[node name="Wall22" parent="." unique_id=35648346 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
 
-[node name="Wall7" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(7.1628, 0, 27.27052)
-rotation = Vector3(0, 1.31, 0)
+[node name="Wall23" parent="." unique_id=1172637008 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -15)
 
+[node name="Wall24" parent="." unique_id=1407124617 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -15)
 
-[node name="Wall8" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(7.7, 0, 21)
-rotation = Vector3(0, 1.57, 0)
+[node name="Wall25" parent="." unique_id=1091885369 instance=ExtResource("stone_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -15)
 
+[node name="Oak0" parent="." unique_id=726084798 instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 28)
 
-[node name="Wall9" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(7.70319, 0, 17)
-rotation = Vector3(0, 1.57, 0)
+[node name="Oak1" parent="." unique_id=1284605063 instance=ExtResource("tree")]
+transform = Transform3D(-0.25631094, 0, 0.9665944, 0, 1, 0, -0.9665944, 0, -0.25631094, 9, 0, 28)
 
+[node name="Oak2" parent="." unique_id=1578333954 instance=ExtResource("tree")]
+transform = Transform3D(-0.86860937, 0, -0.49549744, 0, 1, 0, 0.49549744, 0, -0.86860937, -6, 0, 15)
 
-[node name="Wall10" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(7.70637, 0, 13)
-rotation = Vector3(0, 1.57, 0)
+[node name="Oak3" parent="." unique_id=2144436188 instance=ExtResource("tree")]
+transform = Transform3D(0.7015789, 0, -0.71259177, 0, 1, 0, 0.71259177, 0, 0.7015789, 10, 0, 17)
 
+[node name="Oak4" parent="." unique_id=1026288567 instance=ExtResource("tree")]
+transform = Transform3D(0.50896454, 0, 0.86078745, 0, 1, 0, -0.86078745, 0, 0.50896454, -11, 0, 7)
 
-[node name="Wall11" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(6.6, 0, 11.5)
-rotation = Vector3(0, 2.36, 0)
+[node name="Oak5" parent="." unique_id=1517071100 instance=ExtResource("tree")]
+transform = Transform3D(-0.9624854, 0, 0.2713336, 0, 1, 0, -0.2713336, 0, -0.9624854, 9, 0, 6)
 
+[node name="Oak6" parent="." unique_id=1598474585 instance=ExtResource("tree")]
+transform = Transform3D(-0.015574115, 0, -0.9998787, 0, 1, 0, 0.9998787, 0, -0.015574115, -15, 0, -1)
 
-[node name="Wall12" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(3.76083, 0, 8.68236)
-rotation = Vector3(0, 2.36, 0)
+[node name="Oak7" parent="." unique_id=1505364259 instance=ExtResource("tree")]
+transform = Transform3D(0.97046876, 0, 0.24122682, 0, 1, 0, -0.24122682, 0, 0.97046876, 6, 0, -11)
 
+[node name="Oak8" parent="." unique_id=1444806316 instance=ExtResource("tree")]
+transform = Transform3D(-0.48191017, 0, 0.87622064, 0, 1, 0, -0.87622064, 0, -0.48191017, -5, 0, -13)
 
-[node name="Wall13" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(0.92166, 0, 5.86471)
-rotation = Vector3(0, 2.36, 0)
+[node name="Oak9" parent="." unique_id=1016526437 instance=ExtResource("tree")]
+transform = Transform3D(-0.7234318, 0, -0.69039583, 0, 1, 0, 0.69039583, 0, -0.7234318, 16, 0, -17)
 
+[node name="Oak10" parent="." unique_id=1208584929 instance=ExtResource("tree")]
+transform = Transform3D(0.85275614, 0, -0.52230924, 0, 1, 0, 0.52230924, 0, 0.85275614, -13, 0, -21)
 
-[node name="Wall14" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-21, 0, 3)
-rotation = Vector3(0, 0, 0)
+[node name="Oak11" parent="." unique_id=1893347020 instance=ExtResource("tree")]
+transform = Transform3D(0.28629056, 0, 0.9581429, 0, 1, 0, -0.9581429, 0, 0.28629056, 9, 0, -25)
 
+[node name="Oak12" parent="." unique_id=554464330 instance=ExtResource("tree")]
+transform = Transform3D(-0.9995149, 0, 0.031144453, 0, 1, 0, -0.031144453, 0, -0.9995149, -7, 0, -29)
 
-[node name="Wall15" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-17, 0, 3)
-rotation = Vector3(0, 0, 0)
+[node name="Oak13" parent="." unique_id=665799197 instance=ExtResource("tree")]
+transform = Transform3D(0.2260843, 0, -0.97410774, 0, 1, 0, 0.97410774, 0, 0.2260843, -23, 0, -10)
 
+[node name="Oak14" parent="." unique_id=1937491954 instance=ExtResource("tree")]
+transform = Transform3D(0.88361925, 0, 0.4682062, 0, 1, 0, -0.4682062, 0, 0.88361925, 17, 0, 0)
 
-[node name="Wall16" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-13, 0, 3)
-rotation = Vector3(0, 0, 0)
+[node name="Oak15" parent="." unique_id=637000390 instance=ExtResource("tree")]
+transform = Transform3D(-0.6790467, 0, 0.7340951, 0, 1, 0, -0.7340951, 0, -0.6790467, 5, 0, 41)
 
+[node name="Oak16" parent="." unique_id=463654477 instance=ExtResource("tree")]
+transform = Transform3D(-0.5355252, 0, -0.84451926, 0, 1, 0, 0.84451926, 0, -0.5355252, -12, 0, 36)
 
-[node name="Wall17" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(10, 0, -2)
-rotation = Vector3(0, 0.13, 0)
+[node name="Oak17" parent="." unique_id=286367707 instance=ExtResource("tree")]
+transform = Transform3D(0.9535685, 0, -0.30117625, 0, 1, 0, 0.30117625, 0, 0.9535685, 13, 0, 37)
 
+[node name="Oak18" parent="." unique_id=1194284525 instance=ExtResource("tree")]
+transform = Transform3D(0.046707235, 0, 0.99890864, 0, 1, 0, -0.99890864, 0, 0.046707235, 26, 0, 0)
 
-[node name="Wall18" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(13.96625, 0, -2.51854)
-rotation = Vector3(0, 0.13, 0)
+[node name="Oak19" parent="." unique_id=1631054490 instance=ExtResource("tree")]
+transform = Transform3D(-0.97751063, 0, -0.21088602, 0, 1, 0, 0.21088602, 0, -0.97751063, -21.17373, 0, 19.39544)
 
+[node name="Oak20" parent="." unique_id=1758322594 instance=ExtResource("tree")]
+transform = Transform3D(0.45438612, 0, -0.8908048, 0, 1, 0, 0.8908048, 0, 0.45438612, 20.77085, 0, 27.09809)
 
-[node name="Wall19" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(17.9325, 0, -3.03707)
-rotation = Vector3(0, 0.13, 0)
+[node name="Oak21" parent="." unique_id=1914489742 instance=ExtResource("tree")]
+transform = Transform3D(0.74458164, 0, 0.66753143, 0, 1, 0, -0.66753143, 0, 0.74458164, -36.29278, 0, -6.42519)
 
+[node name="Oak22" parent="." unique_id=2137752338 instance=ExtResource("tree")]
+transform = Transform3D(-0.8360754, 0, 0.5486145, 0, 1, 0, -0.5486145, 0, -0.8360754, 33.39251, 0, -21.23296)
 
-[node name="Wall20" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-2, 0, -16)
-rotation = Vector3(0, 0, 0)
+[node name="Oak23" parent="." unique_id=1853987890 instance=ExtResource("tree")]
+transform = Transform3D(-0.3159907, 0, -0.9487623, 0, 1, 0, 0.9487623, 0, -0.3159907, 26.96904, 0, 9.85804)
 
+[node name="Oak24" parent="." unique_id=191950572 instance=ExtResource("tree")]
+transform = Transform3D(0.99806005, 0, -0.06225869, 0, 1, 0, 0.06225869, 0, 0.99806005, -29.05483, 0, 11.98216)
 
-[node name="Wall21" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(6, 0, -16)
-rotation = Vector3(0, 0, 0)
+[node name="Oak25" parent="." unique_id=1625474743 instance=ExtResource("tree")]
+transform = Transform3D(-0.19563657, 0, 0.9806765, 0, 1, 0, -0.9806765, 0, -0.19563657, -34.22889, 0, -19.85652)
 
+[node name="Oak26" parent="." unique_id=1473715638 instance=ExtResource("tree")]
+transform = Transform3D(-0.8977718, 0, -0.44046092, 0, 1, 0, 0.44046092, 0, -0.8977718, 41.30377, 0, -9.05982)
 
-[node name="Wall22" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(10, 0, -16)
-rotation = Vector3(0, 0, 0)
+[node name="Oak27" parent="." unique_id=137346590 instance=ExtResource("tree")]
+transform = Transform3D(0.6558543, 0, -0.7548875, 0, 1, 0, 0.7548875, 0, 0.6558543, 24.01991, 0, 20.26818)
 
+[node name="Oak28" parent="." unique_id=61373321 instance=ExtResource("tree")]
+transform = Transform3D(0.56156594, 0, 0.827432, 0, 1, 0, -0.827432, 0, 0.56156594, -34.11458, 0, 1.38938)
 
-[node name="Wall23" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-21, 0, -15)
-rotation = Vector3(0, 0, 0)
+[node name="Oak29" parent="." unique_id=1981696978 instance=ExtResource("tree")]
+transform = Transform3D(-0.94372594, 0, 0.3307285, 0, 1, 0, -0.3307285, 0, -0.94372594, 26.14263, 0, -25.98099)
 
+[node name="Oak30" parent="." unique_id=98765318 instance=ExtResource("tree")]
+transform = Transform3D(-0.07779124, 0, -0.9969697, 0, 1, 0, 0.9969697, 0, -0.07779124, -27.06896, 0, -32.4862)
 
-[node name="Wall24" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-17, 0, -15)
-rotation = Vector3(0, 0, 0)
+[node name="Oak31" parent="." unique_id=536938806 instance=ExtResource("tree")]
+transform = Transform3D(0.9836044, 0, 0.18033968, 0, 1, 0, -0.18033968, 0, 0.9836044, 35.93844, 0, -16.5628)
 
+[node name="Oak32" parent="." unique_id=1202281501 instance=ExtResource("tree")]
+transform = Transform3D(-0.42642552, 0, 0.90452266, 0, 1, 0, -0.90452266, 0, -0.42642552, 18.49847, 0, -28.69741)
 
-[node name="Wall25" parent="." instance=ExtResource("stone_wall")]
-position = Vector3(-13, 0, -15)
-rotation = Vector3(0, 0, 0)
+[node name="Oak33" parent="." unique_id=472713115 instance=ExtResource("tree")]
+transform = Transform3D(-0.7650103, 0, -0.644018, 0, 1, 0, 0.644018, 0, -0.7650103, -31.25666, 0, -24.26765)
 
+[node name="Oak34" parent="." unique_id=1852015607 instance=ExtResource("tree")]
+transform = Transform3D(0.81858575, 0, -0.57438433, 0, 1, 0, 0.57438433, 0, 0.81858575, 42.14567, 0, -3.43864)
 
-[node name="Oak0" parent="." instance=ExtResource("tree")]
-position = Vector3(-8, 0, 28)
-rotation = Vector3(0, 0, 0)
+[node name="Oak35" parent="." unique_id=1581982018 instance=ExtResource("tree")]
+transform = Transform3D(0.3453825, 0, 0.938462, 0, 1, 0, -0.938462, 0, 0.3453825, -22.46763, 0, -35.823)
 
+[node name="DistantHills" type="Node3D" parent="." unique_id=1683396933]
 
-[node name="Oak1" parent="." instance=ExtResource("tree")]
-position = Vector3(9, 0, 28)
-rotation = Vector3(0, 1.83, 0)
-
-
-[node name="Oak2" parent="." instance=ExtResource("tree")]
-position = Vector3(-6, 0, 15)
-rotation = Vector3(0, 3.66, 0)
-
-
-[node name="Oak3" parent="." instance=ExtResource("tree")]
-position = Vector3(10, 0, 17)
-rotation = Vector3(0, 5.49, 0)
-
-
-[node name="Oak4" parent="." instance=ExtResource("tree")]
-position = Vector3(-11, 0, 7)
-rotation = Vector3(0, 7.32, 0)
-
-
-[node name="Oak5" parent="." instance=ExtResource("tree")]
-position = Vector3(9, 0, 6)
-rotation = Vector3(0, 9.15, 0)
-
-
-[node name="Oak6" parent="." instance=ExtResource("tree")]
-position = Vector3(-15, 0, -1)
-rotation = Vector3(0, 10.98, 0)
-
-
-[node name="Oak7" parent="." instance=ExtResource("tree")]
-position = Vector3(6, 0, -11)
-rotation = Vector3(0, 12.81, 0)
-
-
-[node name="Oak8" parent="." instance=ExtResource("tree")]
-position = Vector3(-5, 0, -13)
-rotation = Vector3(0, 14.64, 0)
-
-
-[node name="Oak9" parent="." instance=ExtResource("tree")]
-position = Vector3(16, 0, -17)
-rotation = Vector3(0, 16.47, 0)
-
-
-[node name="Oak10" parent="." instance=ExtResource("tree")]
-position = Vector3(-13, 0, -21)
-rotation = Vector3(0, 18.3, 0)
-
-
-[node name="Oak11" parent="." instance=ExtResource("tree")]
-position = Vector3(9, 0, -25)
-rotation = Vector3(0, 20.13, 0)
-
-
-[node name="Oak12" parent="." instance=ExtResource("tree")]
-position = Vector3(-7, 0, -29)
-rotation = Vector3(0, 21.96, 0)
-
-
-[node name="Oak13" parent="." instance=ExtResource("tree")]
-position = Vector3(-23, 0, -10)
-rotation = Vector3(0, 23.79, 0)
-
-
-[node name="Oak14" parent="." instance=ExtResource("tree")]
-position = Vector3(17, 0, 0)
-rotation = Vector3(0, 25.62, 0)
-
-
-[node name="Oak15" parent="." instance=ExtResource("tree")]
-position = Vector3(5, 0, 41)
-rotation = Vector3(0, 27.45, 0)
-
-
-[node name="Oak16" parent="." instance=ExtResource("tree")]
-position = Vector3(-12, 0, 36)
-rotation = Vector3(0, 29.28, 0)
-
-
-[node name="Oak17" parent="." instance=ExtResource("tree")]
-position = Vector3(13, 0, 37)
-rotation = Vector3(0, 31.11, 0)
-
-
-[node name="Oak18" parent="." instance=ExtResource("tree")]
-position = Vector3(26, 0, 0)
-rotation = Vector3(0, 32.94, 0)
-
-
-[node name="Oak19" parent="." instance=ExtResource("tree")]
-position = Vector3(-21.17373, 0, 19.39544)
-rotation = Vector3(0, 34.77, 0)
-
-
-[node name="Oak20" parent="." instance=ExtResource("tree")]
-position = Vector3(20.77085, 0, 27.09809)
-rotation = Vector3(0, 36.6, 0)
-
-
-[node name="Oak21" parent="." instance=ExtResource("tree")]
-position = Vector3(-36.29278, 0, -6.42519)
-rotation = Vector3(0, 38.43, 0)
-
-
-[node name="Oak22" parent="." instance=ExtResource("tree")]
-position = Vector3(33.39251, 0, -21.23296)
-rotation = Vector3(0, 40.26, 0)
-
-
-[node name="Oak23" parent="." instance=ExtResource("tree")]
-position = Vector3(26.96904, 0, 9.85804)
-rotation = Vector3(0, 42.09, 0)
-
-
-[node name="Oak24" parent="." instance=ExtResource("tree")]
-position = Vector3(-29.05483, 0, 11.98216)
-rotation = Vector3(0, 43.92, 0)
-
-
-[node name="Oak25" parent="." instance=ExtResource("tree")]
-position = Vector3(-34.22889, 0, -19.85652)
-rotation = Vector3(0, 45.75, 0)
-
-
-[node name="Oak26" parent="." instance=ExtResource("tree")]
-position = Vector3(41.30377, 0, -9.05982)
-rotation = Vector3(0, 47.58, 0)
-
-
-[node name="Oak27" parent="." instance=ExtResource("tree")]
-position = Vector3(24.01991, 0, 20.26818)
-rotation = Vector3(0, 49.41, 0)
-
-
-[node name="Oak28" parent="." instance=ExtResource("tree")]
-position = Vector3(-34.11458, 0, 1.38938)
-rotation = Vector3(0, 51.24, 0)
-
-
-[node name="Oak29" parent="." instance=ExtResource("tree")]
-position = Vector3(26.14263, 0, -25.98099)
-rotation = Vector3(0, 53.07, 0)
-
-
-[node name="Oak30" parent="." instance=ExtResource("tree")]
-position = Vector3(-27.06896, 0, -32.4862)
-rotation = Vector3(0, 54.9, 0)
-
-
-[node name="Oak31" parent="." instance=ExtResource("tree")]
-position = Vector3(35.93844, 0, -16.5628)
-rotation = Vector3(0, 56.73, 0)
-
-
-[node name="Oak32" parent="." instance=ExtResource("tree")]
-position = Vector3(18.49847, 0, -28.69741)
-rotation = Vector3(0, 58.56, 0)
-
-
-[node name="Oak33" parent="." instance=ExtResource("tree")]
-position = Vector3(-31.25666, 0, -24.26765)
-rotation = Vector3(0, 60.39, 0)
-
-
-[node name="Oak34" parent="." instance=ExtResource("tree")]
-position = Vector3(42.14567, 0, -3.43864)
-rotation = Vector3(0, 62.22, 0)
-
-
-[node name="Oak35" parent="." instance=ExtResource("tree")]
-position = Vector3(-22.46763, 0, -35.823)
-rotation = Vector3(0, 64.05, 0)
-
-
-[node name="DistantHills" type="Node3D" parent="."]
-position = Vector3(0, 0, 0)
-
-
-[node name="Hill0" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(98, -3, 0)
+[node name="Hill0" type="MeshInstance3D" parent="DistantHills" unique_id=576090389]
+transform = Transform3D(25, 0, 0, 0, 11, 0, 0, 0, 25, 98, -3, 0)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 11, 25)
 
-[node name="Hill1" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(93.20354, -3, 30.28367)
+[node name="Hill1" type="MeshInstance3D" parent="DistantHills" unique_id=1354176160]
+transform = Transform3D(25, 0, 0, 0, 13, 0, 0, 0, 25, 93.20354, -3, 30.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 13, 25)
 
-[node name="Hill2" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(79.28367, -3, 57.60295)
+[node name="Hill2" type="MeshInstance3D" parent="DistantHills" unique_id=292116520]
+transform = Transform3D(25, 0, 0, 0, 15, 0, 0, 0, 25, 79.28367, -3, 57.60295)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 15, 25)
 
-[node name="Hill3" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(57.60295, -3, 79.28367)
+[node name="Hill3" type="MeshInstance3D" parent="DistantHills" unique_id=845140758]
+transform = Transform3D(25, 0, 0, 0, 17, 0, 0, 0, 25, 57.60295, -3, 79.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 17, 25)
 
-[node name="Hill4" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(30.28367, -3, 93.20354)
+[node name="Hill4" type="MeshInstance3D" parent="DistantHills" unique_id=626822518]
+transform = Transform3D(25, 0, 0, 0, 19, 0, 0, 0, 25, 30.28367, -3, 93.20354)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 19, 25)
 
-[node name="Hill5" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(0, -3, 98)
+[node name="Hill5" type="MeshInstance3D" parent="DistantHills" unique_id=1700652427]
+transform = Transform3D(25, 0, 0, 0, 11, 0, 0, 0, 25, 0, -3, 98)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 11, 25)
 
-[node name="Hill6" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-30.28367, -3, 93.20354)
+[node name="Hill6" type="MeshInstance3D" parent="DistantHills" unique_id=444953152]
+transform = Transform3D(25, 0, 0, 0, 13, 0, 0, 0, 25, -30.28367, -3, 93.20354)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 13, 25)
 
-[node name="Hill7" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-57.60295, -3, 79.28367)
+[node name="Hill7" type="MeshInstance3D" parent="DistantHills" unique_id=881907861]
+transform = Transform3D(25, 0, 0, 0, 15, 0, 0, 0, 25, -57.60295, -3, 79.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 15, 25)
 
-[node name="Hill8" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-79.28367, -3, 57.60295)
+[node name="Hill8" type="MeshInstance3D" parent="DistantHills" unique_id=1159551280]
+transform = Transform3D(25, 0, 0, 0, 17, 0, 0, 0, 25, -79.28367, -3, 57.60295)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 17, 25)
 
-[node name="Hill9" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-93.20354, -3, 30.28367)
+[node name="Hill9" type="MeshInstance3D" parent="DistantHills" unique_id=185224035]
+transform = Transform3D(25, 0, 0, 0, 19, 0, 0, 0, 25, -93.20354, -3, 30.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 19, 25)
 
-[node name="Hill10" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-98, -3, 0)
+[node name="Hill10" type="MeshInstance3D" parent="DistantHills" unique_id=572588721]
+transform = Transform3D(25, 0, 0, 0, 11, 0, 0, 0, 25, -98, -3, 0)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 11, 25)
 
-[node name="Hill11" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-93.20354, -3, -30.28367)
+[node name="Hill11" type="MeshInstance3D" parent="DistantHills" unique_id=2085823094]
+transform = Transform3D(25, 0, 0, 0, 13, 0, 0, 0, 25, -93.20354, -3, -30.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 13, 25)
 
-[node name="Hill12" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-79.28367, -3, -57.60295)
+[node name="Hill12" type="MeshInstance3D" parent="DistantHills" unique_id=1501276983]
+transform = Transform3D(25, 0, 0, 0, 15, 0, 0, 0, 25, -79.28367, -3, -57.60295)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 15, 25)
 
-[node name="Hill13" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-57.60295, -3, -79.28367)
+[node name="Hill13" type="MeshInstance3D" parent="DistantHills" unique_id=731935904]
+transform = Transform3D(25, 0, 0, 0, 17, 0, 0, 0, 25, -57.60295, -3, -79.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 17, 25)
 
-[node name="Hill14" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(-30.28367, -3, -93.20354)
+[node name="Hill14" type="MeshInstance3D" parent="DistantHills" unique_id=1134879112]
+transform = Transform3D(25, 0, 0, 0, 19, 0, 0, 0, 25, -30.28367, -3, -93.20354)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 19, 25)
 
-[node name="Hill15" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(0, -3, -98)
+[node name="Hill15" type="MeshInstance3D" parent="DistantHills" unique_id=1894976153]
+transform = Transform3D(25, 0, 0, 0, 11, 0, 0, 0, 25, 0, -3, -98)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 11, 25)
 
-[node name="Hill16" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(30.28367, -3, -93.20354)
+[node name="Hill16" type="MeshInstance3D" parent="DistantHills" unique_id=1432111120]
+transform = Transform3D(25, 0, 0, 0, 13, 0, 0, 0, 25, 30.28367, -3, -93.20354)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 13, 25)
 
-[node name="Hill17" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(57.60295, -3, -79.28367)
+[node name="Hill17" type="MeshInstance3D" parent="DistantHills" unique_id=304436196]
+transform = Transform3D(25, 0, 0, 0, 15, 0, 0, 0, 25, 57.60295, -3, -79.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 15, 25)
 
-[node name="Hill18" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(79.28367, -3, -57.60295)
+[node name="Hill18" type="MeshInstance3D" parent="DistantHills" unique_id=1781087152]
+transform = Transform3D(25, 0, 0, 0, 17, 0, 0, 0, 25, 79.28367, -3, -57.60295)
 mesh = SubResource("SphereMesh_21")
-scale = Vector3(25, 17, 25)
 
-[node name="Hill19" type="MeshInstance3D" parent="DistantHills"]
-position = Vector3(93.20354, -3, -30.28367)
+[node name="Hill19" type="MeshInstance3D" parent="DistantHills" unique_id=1640918809]
+transform = Transform3D(25, 0, 0, 0, 19, 0, 0, 0, 25, 93.20354, -3, -30.28367)
 mesh = SubResource("SphereMesh_22")
-scale = Vector3(25, 19, 25)

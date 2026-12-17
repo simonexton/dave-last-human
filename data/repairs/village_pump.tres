@@ -1,17 +1,15 @@
-[gd_resource type="Resource" script_class="RepairDefinition" format=3]
+[gd_resource type="Resource" script_class="RepairDefinition" format=3 uid="uid://71ykqkmndp71"]
 
-[ext_resource type="Script" path="res://scripts/resources/repair_definition.gd" id="definition"]
-[ext_resource type="Script" path="res://scripts/resources/repair_step_definition.gd" id="step"]
+[ext_resource type="Script" uid="uid://b2xwa5qu2bhgo" path="res://scripts/resources/repair_definition.gd" id="definition"]
 [ext_resource type="Resource" path="res://data/tools/feather_duster.tres" id="duster"]
 [ext_resource type="Resource" path="res://data/tools/adjustable_spanner.tres" id="spanner"]
+[ext_resource type="Script" uid="uid://sc7057hf2rsd" path="res://scripts/resources/repair_step_definition.gd" id="step"]
 
 [sub_resource type="Resource" id="clean"]
 script = ExtResource("step")
 id = &"clean"
-action = 0
 required_tool = ExtResource("duster")
 prompt = "Hold to clean"
-duration = 4.0
 observation = "Ah. There's the problem."
 wrong_tool_hint = "Don't think that's going to shift it."
 
@@ -23,16 +21,16 @@ required_tool = ExtResource("spanner")
 target = &"Bolt"
 prompt = "Tighten bolt"
 aim_hint = "Aim at the brass bolt"
-action_count = 3
 observation = "There. That'll outlast me."
 wrong_tool_hint = "Needs something with a bit more bite."
 
 [resource]
 script = ExtResource("definition")
 id = &"village_pump"
-repair_prompt = "Resume repair"
 inspection_line = "Blimey. Looks like it's been maintained by the spiders."
 steps = Array[ExtResource("step")]([SubResource("clean"), SubResource("tighten")])
 completion_notice = "Water pump repaired"
 completed_inspection = "There. That'll outlast me."
-tool_hints = Dictionary[StringName, String]({&"digestive_biscuit": "Let's not waste a perfectly good digestive."})
+tool_hints = Dictionary[StringName, String]({
+&"digestive_biscuit": "Let's not waste a perfectly good digestive."
+})
