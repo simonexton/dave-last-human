@@ -10,6 +10,48 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
+- **Stage 2.10.4 [dynamic skies](docs/ART_DIRECTION.md#dynamic-skies--2104) live for player review.** F5 → Settings → Display → Time of Day. Both menus preview Morning, Afternoon, Sunset and Night. Existing Night Mode saves map to Morning or Night. Tested all transition pairs, interrupted previews while paused, isolated settings round trips, lamps, cloud drift, sun alignment, fullscreen/windowed camera rotation, ground routes, Dave's movement and tools, bench, pump repair and operation, Nigel drinking and following. Review sky seams, cloud shapes, shadow motion and night readability visually.
+
+<details>
+<summary>2.10.4 rendered measurements</summary>
+
+RTX 3080 Ti, same D3D12 pump view and sampling method as below. Each entry is GPU median / p95 in ms and FPS. Additional ultrawide samples at +0.50 rad pitch face the sky. Memory is total reported video allocation, including renderer caches. The mipmapped RG8 cloud field itself occupies about 0.67 MiB.
+
+| Pixels | Morning | Afternoon | Sunset | Night | MiB |
+|---|---:|---:|---:|---:|---:|
+| 1920 × 1080 | 1.542/1.556 · 115.49 | 2.454/2.528 · 115.02 | 3.077/3.235 · 116.47 | 2.578/3.018 · 116.58 | 1348.1 |
+| 2560 × 1440 | 2.302/2.338 · 115.71 | 2.992/3.024 · 116.39 | 4.140/4.164 · 116.01 | 3.421/3.441 · 116.27 | 1479.7 |
+| 5120 × 2160 | 5.473/5.495 · 117.37 | 5.441/5.465 · 117.25 | 9.861/9.933 · 98.92 | 8.395/8.481 · 114.27 | 2021.1 |
+| 5120 × 2160 sky | 3.662/3.673 · 116.88 | 3.649/3.659 · 117.63 | 5.428/5.455 · 117.15 | 4.831/4.862 · 117.04 | 2021.1 |
+
+Matched pre-change Night medians were 2.855, 3.244 and 8.035 ms respectively. Reported memory rose by 73.8, 75.1 and 75.0 MiB. Sunset was the most expensive pump view. The gameplay checks used the normal startup scene and Play with automated inputs and direct repair steps. GPU colour sums sampled the sky without saving imagery.
+
+</details>
+
+- **Stage 2.10.3b [daylight and rendering](docs/ART_DIRECTION.md#development-lighting--2103b) passed player visual review.** The current lighting, colour balance, shadows and rendering settings are the approved development baseline. Cooler fill, lighter haze, short contact shadows, half-resolution SSAO, 2× MSAA and 8× anisotropy. The night palette and 1.8 s preview remain intact. Tested preview reversal, fullscreen and windowed HUD, all five surfaces, movement, bench, pump repair and operation, Nigel's arrival and 3.59 mm bill immersion.
+
+<details>
+<summary>2.10.3b matched rendering measurements and rollback reference</summary>
+
+Godot 4.8 Forward+ D3D12, RTX 3080 Ti, VSync on at 120 Hz, native 3D scale. Menu Play, stationary pump view from (−0.8, 0.02, −3), yaw −0.1, pitch −0.23 radians. Each cell gives baseline → current over 100 frames per profile after settling. FPS from median frame interval. GPU timing covers the viewport. Draw calls and primitives are frame medians. Video memory is Godot's reported allocation in MiB. Clocks, warmup and VSync limit small-difference comparisons.
+
+| Pixels | Mode | FPS | GPU median ms | GPU p95 ms | Draws | Primitives | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1152 × 648 | Day | 115.77 → 115.98 | 0.535 → 0.854 | 2.796 → 0.859 | 549 → 590 | 381326 → 458306 | 1132.9 → 1174.7 |
+| 1152 × 648 | Night | 114.88 → 117.52 | 0.657 → 2.230 | 3.034 → 3.947 | 550 → 590 | 381326 → 458306 | 1132.9 → 1174.7 |
+| 1920 × 1080 | Day | 115.71 → 115.82 | 1.804 → 2.362 | 1.855 → 2.457 | 546 → 585 | 478941 → 579164 | 1172.4 → 1274.3 |
+| 1920 × 1080 | Night | 115.62 → 115.13 | 2.512 → 2.899 | 2.765 → 3.206 | 547 → 585 | 478941 → 579164 | 1172.4 → 1274.3 |
+| 2560 × 1440 | Day | 115.22 → 115.30 | 2.326 → 2.560 | 2.361 → 2.922 | 546 → 585 | 504329 → 605876 | 1231.0 → 1404.6 |
+| 2560 × 1440 | Night | 116.06 → 114.81 | 2.788 → 3.176 | 3.179 → 3.301 | 547 → 585 | 504329 → 605876 | 1231.0 → 1404.6 |
+| 5120 × 2160 | Day | 116.69 → 117.05 | 2.604 → 5.363 | 2.628 → 5.387 | 605 → 628 | 659301 → 746550 | 1448.5 → 1946.1 |
+| 5120 × 2160 | Night | 116.55 → 116.59 | 3.336 → 7.880 | 3.354 → 7.944 | 604 → 628 | 659301 → 746550 | 1448.5 → 1946.1 |
+
+Daytime 2× → 4× MSAA trials measured 2.479 → 2.657 ms at 1080p (+68 MiB) and 5.345 → 5.807 ms ultrawide (+420 MiB). In the bicycle view, 4× reduced the aggregate high-frequency edge signal by about 2%. At 1080p disabling split blending saved 38 draws and 100223 primitives. Disabling SSAO measured 2.455 ms versus a preceding 2.571 ms. Contact shadow and bias timing differences were within run variability. Test on lower-end hardware before selecting presets.
+
+The three implementation files matched Git revision `4b0f4278` before this stage. Compare just the lighting hunks in `scenes/main/main.tscn`, `scenes/world/environment_lighting.gd` and `project.godot` for rollback. Original daylight used sun RGB (1, .84, .62), 1.45, 1.3°, Color ambient (1, .9, .78), .84 with stored sky mix .55, horizon (.94, .87, .71), fog (1, .91, .76) at .0028. Original rendering used Soft Low, bias 2.0, unblended splits, 4× filtering and no MSAA, SSAO or contact shadows.
+
+</details>
+
 - **Stage 2.10.2 [stone surfaces](../Art/Environment/GroundSurfaces/INDEX.md) live for F5 review.** Temporary cobbles on the west lane opposite Mill Cottage, a reusable flagstone strip along its frontage and irregular stone on the existing pump apron. Original collision, routes and water markers preserved. Rendered Play checks covered day/night, lamp range, orbit, traversal, repair, operation and Nigel's approach and sip (bill 3.59 mm below water). Check stone scale, blended edges and distant shimmer visually. These placements are for development only.
 
 - **Dave V2 close-camera fix awaiting F5 review.** A wall reduced the orbit arm to 0.97 m and applied 58% transparency to the double-sided mesh while its nearest vertex remained 0.59 m away (near plane 0.05 m). Partial fades now discard the same pixels across all layers and keep depth testing. Normal views retain the original material. Rendered Play checks passed for obstruction and recovery, movement, jumping, perspective changes and sitting. Separate CPU skinning tests across 18 clips found local sleeve/hoodie intersections, including in relaxed idle and walking. Some contacts are visible from oblique angles. No rig, weights, clips, camera or source edits. Recheck those folds during mesh refinement.

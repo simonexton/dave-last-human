@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/atmosphere_profile.gd" id="profile"]
+
+[sub_resource type="ProceduralSkyMaterial" id="colours"]
+sky_top_color = Color(0.20784, 0.49804, 0.80784, 1)
+sky_horizon_color = Color(0.85098, 0.91373, 1, 1)
+ground_horizon_color = Color(0.85098, 0.91373, 1, 1)
+sky_curve = 0.23
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("colours")
+
+[sub_resource type="Environment" id="fill"]
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.83922, 0.90196, 1, 1)
+ambient_light_sky_contribution = 0.54
+ambient_light_energy = 0.61
+fog_enabled = true
+fog_light_color = Color(0.83137, 0.90196, 0.97255, 1)
+fog_density = 0.00135
+fog_sky_affect = 0.1
+
+[resource]
+script = ExtResource("profile")
+lighting = SubResource("fill")
+azimuth = -12
+elevation = 56
+light_colour = Color(1, 0.97647, 0.92941, 1)
+energy = 1.38
+angular_size = 0.7
+zenith = Color(0.07059, 0.40784, 0.80784, 1)
+middle = Color(0.31765, 0.61961, 0.96471, 1)
+horizon = Color(1, 0.96078, 0.88235, 1)
+highlight = Color(1, 0.9451, 0.8549, 1)
+shadow = Color(0.56863, 0.64314, 0.82745, 1)
+coverage = 0.456
+density = 1
+cloud_scale = 1.52

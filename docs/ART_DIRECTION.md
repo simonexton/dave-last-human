@@ -70,6 +70,18 @@ Use these working swatches to start a scene. Judge them together in Godot under 
 - **Motion:** Keep the camera smooth. Give wildlife a pause before a reaction. Move foliage tips gently and leave the trunk still. Respect reduced motion settings.
 - **Humour:** Let props deliver the joke before Dave speaks. Avoid repeated jokes on generic scenery.
 
+### Development lighting · 2.10.3b
+
+For F5 review against the Village Green and ground references, use the playable daylight profile. The menu has separate art lighting. Sun #FFF1DC at 1.30 and 0.8° retains its original angle. Sky ambient #CBDDF0 at 0.60 mixes 60% sky. Horizon #DCE7EB and fog #D8E3E8 at 0.002 keep the distance cool. Filmic exposure 0.84 and white point 4 remain fixed. Sky fill fades to zero before night switches to its original fixed ambient colour. Both modes share the rendering enhancements.
+
+The 4096 directional map uses four blended cascades over 65 m, Soft Medium filtering, normal bias 1.25 and short contact shadows. Medium half-resolution SSAO uses radius 0.35 m, intensity 0.8, power 1.2 and detail 0.5. Review boots, wheels, stone joints and clothing folds in motion with 2× MSAA and 8× anisotropic filtering. Keep texture colours independent from the lighting trial.
+
+## Dynamic skies · 2.10.4
+
+Compare the four [sky studies](../../Art/Environment/Skies/References/) in F5 using Display → Time of Day. Morning keeps the approved scene lighting under scattered cornflower skies. Afternoon raises the sun to 56° over fuller cumulus. Sunset pairs 8° sunlight with cool fill and 42% amber lamp power. Night retains the cool fixed fill and full lamp power under a 30° moon. Check cloud edges against the roofs, stars during rotation and the readability of the pump in shadow.
+
+Tune each profile on EnvironmentLighting. The morning light and fog come from the scene. Wind speed controls a continuous drift independently of the 2.5 s lighting blend. A far-depth shader samples a curved cloud layer in world directions. The separate procedural sky supplies stable indirect light and reflections. Clouds obscure the disc visually and cast no ground shadows. Time stays fixed until selected.
+
 ## Review before accepting an asset
 
 1. Launch the playable game with F5. Compare the asset at normal gameplay distance with the closest plate. Does the silhouette still read?

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/atmosphere_profile.gd" id="profile"]
+[ext_resource type="Environment" path="res://scenes/world/night.tres" id="fill"]
+
+[resource]
+script = ExtResource("profile")
+lighting = ExtResource("fill")
+azimuth = -42
+elevation = 30
+light_colour = Color(0.67843, 0.78039, 0.92941, 1)
+energy = 0.34
+angular_size = 2.2
+lamps = 1
+zenith = Color(0.02745, 0.07843, 0.18824, 1)
+middle = Color(0.07059, 0.21176, 0.45098, 1)
+horizon = Color(0.3451, 0.52157, 0.7451, 1)
+disc = Color(0.78431, 0.88627, 1, 1)
+moon = 1
+highlight = Color(0.45098, 0.58039, 0.76078, 1)
+shadow = Color(0.08627, 0.14902, 0.29412, 1)
+coverage = 0.34
+density = 0.68
+cloud_scale = 1.14
+wisps = 0.94

@@ -3,12 +3,16 @@ extends Node
 signal changed
 signal camera_distance_previewed(metres: float)
 signal night_mode_previewed(enabled: bool)
+signal time_of_day_previewed(profile: int)
+
+enum TimeOfDay { MORNING, AFTERNOON, SUNSET, NIGHT }
+const TIMES: Array[String] = ["Morning", "Afternoon", "Sunset", "Night"]
 
 const PATH: String = "user://settings.cfg"
 const BUSES: Array[StringName] = [&"Master", &"SFX", &"Ambience", &"UI"]
 const DEFAULTS: Dictionary[String, int] = {
 	"Master": 100, "SFX": 100, "Ambience": 100, "UI": 100,
-	"fullscreen": 0, "vsync": 1, "hud": 100, "night_mode": 0,
+	"fullscreen": 0, "vsync": 1, "hud": 100, "time_of_day": TimeOfDay.MORNING,
 	"sensitivity": 100, "camera_distance": 35, "invert": 0, "hints": 1,
 	"reduced": 0, "size": 1, "subtitles": 1
 }
@@ -34,6 +38,7 @@ func bounds(key: String) -> Vector2i:
 		"sensitivity": return Vector2i(10, 300)
 		"camera_distance": return Vector2i(25, 55) # Decimetres
 		"size": return Vector2i(0, 2)
+		"time_of_day": return Vector2i(0, TIMES.size() - 1)
 		_: return Vector2i(0, 1)
 
 
@@ -42,6 +47,10 @@ func read_config(path: String) -> Dictionary[String, int]:
 	var config: ConfigFile = ConfigFile.new()
 	if not FileAccess.file_exists(path) or config.load(path) != OK:
 		return loaded
+	if not config.has_section_key("preferences", "time_of_day"):
+		var legacy: Variant = config.get_value("preferences", "night_mode", 0)
+		if (legacy is int or legacy is bool) and bool(legacy):
+			loaded["time_of_day"] = TimeOfDay.NIGHT
 	for key: String in loaded:
 		var raw: Variant = config.get_value("preferences", key, loaded[key])
 		var limits: Vector2i = bounds(key)
@@ -69,13 +78,18 @@ func commit(draft: Dictionary[String, int]) -> bool:
 func _apply() -> void:
 	preview_audio(values)
 	preview_camera(values["camera_distance"])
-	night_mode_previewed.emit(bool(values["night_mode"]))
+	preview_time(values["time_of_day"])
 	if DisplayServer.get_name() != "headless":
 		var fullscreen: bool = DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 		if fullscreen != bool(values["fullscreen"]):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if values["vsync"] else DisplayServer.VSYNC_DISABLED)
 	changed.emit()
+
+
+func preview_time(profile: int) -> void:
+	time_of_day_previewed.emit(profile)
+	night_mode_previewed.emit(profile == TimeOfDay.NIGHT)
 
 
 func preview_camera(decimetres: int) -> void:

@@ -6,7 +6,7 @@ Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). 
 
 Settings are available from both menus. Apply saves preferences to `user://settings.cfg`. Returning to the main menu or quitting discards session progress.
 
-Under Display, **Night Mode** previews moonlight and warm village lamps. Apply keeps the choice across launches. Cancel restores the saved lighting. Restore Defaults selects daylight. Reduced motion skips the lighting fade.
+Under Display, cycle **Time of Day** through Morning, Afternoon, Sunset and Night. Apply saves the selection across launches. Cancel restores the saved lighting. Restore Defaults selects Morning. Reduced motion skips the lighting fade. Old Night Mode preferences carry over to Night or Morning.
 
 Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Left-click once to inspect the pump and enter first-person repair. Release the button before working. Equip the feather duster with **2** and hold left click to sweep away grime and cobwebs. Release or switch tools to pause, then resume with the duster. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
 

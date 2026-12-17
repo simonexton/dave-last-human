@@ -26,7 +26,7 @@ func _ready() -> void:
 	_section(left, "Display")
 	_field(left, "fullscreen", "Fullscreen")
 	_field(left, "vsync", "VSync")
-	_field(left, "night_mode", "Night Mode")
+	_field(left, "time_of_day", "Time of Day")
 	_field(left, "hud", "HUD scale")
 	_section(right, "Controls")
 	_field(right, "sensitivity", "Mouse sensitivity")
@@ -76,7 +76,7 @@ func _field(column: VBoxContainer, key: String, title: String) -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(caption)
 	var limits: Vector2i = Preferences.bounds(key)
-	if limits.y > 2:
+	if limits.y > 2 and key != "time_of_day":
 		var slider: HSlider = HSlider.new()
 		slider.min_value = limits.x
 		slider.max_value = limits.y
@@ -112,7 +112,7 @@ func _populate(source: Dictionary[String, int]) -> void:
 		_refresh(key)
 	Preferences.preview_audio(draft)
 	Preferences.preview_camera(draft["camera_distance"])
-	Preferences.night_mode_previewed.emit(bool(draft["night_mode"]))
+	Preferences.preview_time(draft["time_of_day"])
 
 
 func _refresh(key: String) -> void:
@@ -124,8 +124,11 @@ func _refresh(key: String) -> void:
 		readout.text = "%.1f m" % (draft[key] * 0.1) if key == "camera_distance" else "%d%%" % draft[key]
 	else:
 		var button: Button = field as Button
-		button.text = SIZES[draft[key]] if key == "size" else ("On" if draft[key] else "Off")
-		button.theme_type_variation = &"Pine" if draft[key] or key == "size" else &"Choice"
+		match key:
+			"time_of_day": button.text = Preferences.TIMES[draft[key]]
+			"size": button.text = SIZES[draft[key]]
+			_: button.text = "On" if draft[key] else "Off"
+		button.theme_type_variation = &"Pine" if draft[key] or key in ["size", "time_of_day"] else &"Choice"
 
 
 func _slide(value: float, key: String) -> void:
@@ -168,8 +171,8 @@ func _preview(active: bool) -> void:
 func _cycle(key: String) -> void:
 	draft[key] = (draft[key] + 1) % (Preferences.bounds(key).y + 1)
 	_refresh(key)
-	if key == "night_mode":
-		Preferences.night_mode_previewed.emit(bool(draft[key]))
+	if key == "time_of_day":
+		Preferences.preview_time(draft[key])
 	clicked.emit()
 
 
@@ -182,7 +185,7 @@ func restore() -> void:
 func cancel() -> void:
 	Preferences.preview_audio(Preferences.values)
 	Preferences.preview_camera(Preferences.values["camera_distance"])
-	Preferences.night_mode_previewed.emit(bool(Preferences.values["night_mode"]))
+	Preferences.preview_time(Preferences.values["time_of_day"])
 	closed.emit()
 
 
