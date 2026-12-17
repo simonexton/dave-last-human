@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://assets/materials/lane.tres" id="lane"]
 [ext_resource type="Material" path="res://assets/materials/green.tres" id="green"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
 [ext_resource type="PackedScene" path="res://scenes/campervan/campervan.tscn" id="campervan"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/cottage.tscn" id="cottage"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/crate.tscn" id="crate"]
@@ -296,6 +297,10 @@ mesh = SubResource("CylinderMesh_20")
 position = Vector3(0, 0.015, -6)
 rotation = Vector3(0, -0.38, 0)
 
+
+[node name="TelephoneBox" parent="." instance=ExtResource("telephone_box")]
+position = Vector3(6.55, 0, -3.58)
+rotation = Vector3(0, -1.38, 0)
 
 [node name="Campervan" parent="." instance=ExtResource("campervan")]
 position = Vector3(-3.75, 0, 26)

@@ -102,23 +102,27 @@ For every functional gate, use separate posts and leaf, a hinge-axis origin and 
 - [ ] **Tools** — spanner, duster, tape and digestive. Match hand and first-person offsets independently. Verify the handle stays in the palm through movement.
 - [ ] **Cottage kit · 03** — low stone shell, two-storey gable and limewashed shell. Interchangeable doors, window boxes, chimneys, porch, pantiles, slate and thatch.
 - [ ] **Resident details · 03** — ceramic frogs, blue watering can, roses and vegetable bed.
-- [ ] **High Street · 04** — bakery, ironmonger, post office and pub façades. Build the phone box with separate door, handset and dial. Proofread editable signage.
+- [ ] **High Street · 04** — bakery, ironmonger, post office and pub façades. The live 2.9.1 phone box is a closed exterior. Separate the door and add an interior, handset and dial for future interaction. Proofread editable signage.
 - [ ] **Shop props · 04** — striped awning, two paper bags, loaves, brush, watering cans, post bike, panniers, pub bench and drake sign.
 - [ ] **Distant districts** — greenhouse, sheds, mill wheel, footbridge, workshop, station canopy and observatory. Confirm their layouts before detailed production.
 
 ## Handoff standard
 
-Follow the [Godot-first workflow](../../Art/Docs/Workflow.md). Reuse an isolated F6 scene and existing utilities. Keep validation concise. Preserve approved checkpoints and dependencies. Skip preview media unless requested or needed for diagnosis.
+Follow the [end-to-end workflow](../../Art/Docs/Workflow.md). For playable requests, complete preparation, integration and F5 verification in one task. Reuse existing utilities and preserve approved checkpoints and dependencies. Create review tools or media only on explicit player request, including during diagnosis.
 
 1. Keep the untouched generation, source reference and licence record together outside the Godot import tree. Record tool, date, project ID, visibility and rights evidence. Flag unresolved commercial clearance before release.
 2. Save an editable Blender working copy and a versioned GLB. Use 1 unit per metre. Check scale, axes, normals, textures, pivots and material slots. Preserve skeletal transforms when testing rigs.
-3. Keep approved runtime models under the existing asset structure. Use a Godot wrapper scene for scripts, collision, markers and interaction. Avoid editing imported internals or changing gameplay identifiers.
-4. Test in a separate scene before switching production references. Record triangle count, texture sizes and measured performance. Use existing assets where they meet the brief.
+3. Keep runtime assets self-contained in Game. Integrate candidates into existing gameplay scenes, using wrappers where helpful for scripts, collision, markers and interaction. Preserve gameplay identifiers and imported internals.
+4. Test the affected gameplay through F5 and run relevant automated regression checks. Record triangle count, texture sizes and measured performance where available. Resolve defects and retest before handoff.
 5. Log each candidate in the table. Keep the previous working variant until the replacement passes. A visual approval does not imply technical or commercial clearance.
 
 | Candidate | Source and version | Mesh / textures | Runtime test | Clearance | Decision |
 |---|---|---|---|---|---|
 | Nigel V2 | [2.5.7a GLB](../../Art/Characters/Nigel/INDEX.md) | 22,740 triangles, two 4K maps and one 2K packed map | F6 approved, 2.5.7b menu and pump integrated | Pending | Awaiting live review |
 | Adjustable spanner | [2.7.1 Tripo candidate](../../Art/Tools/Spanner/INDEX.md) | 19,602 triangles, 3 × 4K maps | F5 movement, both views and pump repair | Pending | Awaiting player approval |
+| Feather duster | [Tripo candidate](../../Art/Tools/FeatherDuster/INDEX.md) | 9,900 triangles, 4 × 4K maps packed into 3 runtime textures | Both views, movement, pump cleaning and reduced motion | Pending | Awaiting player approval |
+| Duct tape | [Stage 2.7 Tripo roll](../../Art/Tools/DuctTape/INDEX.md) | 1,518 triangles, 3 × 1K runtime textures | Both views, movement, tool switching and pump | Pending | Awaiting player approval |
+| Digestive biscuit | [Stage 2.7 Tripo candidate](../../Art/Tools/Biscuit/INDEX.md) | Original 1,898 triangles, 3 × 1K maps | Both views, movement and tool switching | Pending | Awaiting player approval |
+| Red telephone box | [2.9.1 Tripo exterior](../../Art/Environment/TelephoneBox/INDEX.md) | 11,065 triangles, 3 × 2K runtime textures | Village Green, four approaches and camera | Pending | Awaiting player approval |
 | Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
 | Oak A | Pending | — | One and twenty instances | Pending | Planned |

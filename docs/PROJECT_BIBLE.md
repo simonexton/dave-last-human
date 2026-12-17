@@ -151,7 +151,7 @@ Reserve collision layers for world geometry, player, interactables and optional 
 
 Read relevant files before changing code. Implement one coherent feature at a time; avoid speculative refactors and dependencies. Update the bible when an approved architectural decision changes. Use Git, commit project settings and Godot UID/import sidecar files where generated and intended for version control; ignore `.godot/`, local exports, caches and secrets. Never commit Steam credentials or signing keys.
 
-Run a Godot headless import/check and an interactive smoke test when available. From the workspace parent, use a writable editor profile outside Game and an absolute project path. In PowerShell run `godot --headless --path (Resolve-Path ./Game).Path --import`. This is not a substitute for gameplay testing. Report changed files, verification results and any untested behaviour; never claim a test passed if it was not run.
+Follow the [end-to-end development conventions](../AGENTS.md#end-to-end-implementation). Complete authorised gameplay work through live integration and normal F5 access in the same task. Run relevant automated checks and exercise the affected gameplay through F5 when available. From the workspace parent, use a writable editor profile outside Game and an absolute project path. In PowerShell run `godot --headless --path (Resolve-Path ./Game).Path --import`. Report changes, verification results, unresolved issues, untested behaviour and concise F5 instructions.
 
 ## 4. Clean Godot Project Folder Structure
 

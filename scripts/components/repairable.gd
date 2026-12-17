@@ -4,6 +4,7 @@ extends Node
 signal progress_changed(step_id: StringName, fraction: float)
 signal completed(repair_id: StringName)
 
+@export var focus: Node3D
 @export var definition: RepairDefinition
 
 # Instance state only. The ordered definition remains shared and immutable.

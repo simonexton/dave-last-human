@@ -30,6 +30,10 @@ var _route: Array[Marker3D] = []
 
 
 func _ready() -> void:
+	# Finish the approach straight along the approved drinking axis.
+	var stance: Node3D = pump.get_node("../Model/NigelDrinkPosition") as Node3D
+	$Route/Drink.global_position = stance.global_position
+	$Route/Approach.global_position = stance.global_position - stance.global_basis.z * 0.74
 	for node: Node in $Route.get_children():
 		_route.append(node as Marker3D)
 	set_physics_process(false)

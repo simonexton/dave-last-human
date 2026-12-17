@@ -7,79 +7,21 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/pump_water.tscn" id="water"]
 [ext_resource type="Script" path="res://scenes/world/landmarks/pump_audio.gd" id="audio"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
-[ext_resource type="Material" path="res://assets/materials/iron.tres" id="iron"]
-[ext_resource type="Material" path="res://assets/materials/brass.tres" id="brass"]
-[ext_resource type="Material" path="res://assets/materials/wood.tres" id="wood"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_0"]
-material = ExtResource("stone")
-top_radius = 0.46
-bottom_radius = 0.46
-height = 0.24
-radial_segments = 16
-rings = 1
+[ext_resource type="PackedScene" path="res://assets/models/environment/water_pump.glb" id="model"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
-radius = 0.46
-height = 0.24
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
-material = ExtResource("iron")
-top_radius = 0.205
-bottom_radius = 0.205
-height = 1.38
-radial_segments = 16
-rings = 1
+radius = 0.261
+height = 0.1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3"]
-radius = 0.205
-height = 1.38
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
-material = ExtResource("brass")
-top_radius = 0.245
-bottom_radius = 0.245
-height = 0.085
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
-material = ExtResource("iron")
-top_radius = 0.07
-bottom_radius = 0.3
-height = 0.21
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
-material = ExtResource("iron")
-top_radius = 0.08
-bottom_radius = 0.08
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
-material = ExtResource("brass")
-top_radius = 0.09
-bottom_radius = 0.09
-height = 0.25
-radial_segments = 16
-rings = 1
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("iron")
-size = Vector3(0.95, 0.095, 0.11)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("wood")
-size = Vector3(0.36, 0.13, 0.14)
+radius = 0.14
+height = 1.55
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(1.12, 0.34, 0.16)
+size = Vector3(0.74, 0.15, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
-size = Vector3(0.18, 0.28, 0.55)
+size = Vector3(0.14, 0.22, 0.36)
 
 [sub_resource type="StandardMaterial3D" id="Mud"]
 albedo_color = Color(0.31, 0.27, 0.145, 1)
@@ -99,17 +41,6 @@ albedo_color = Color(0.91, 0.87, 0.74, 1)
 [sub_resource type="BoxMesh" id="Silk"]
 material = SubResource("Thread")
 
-[sub_resource type="CylinderMesh" id="Nut"]
-material = ExtResource("brass")
-top_radius = 0.113
-bottom_radius = 0.113
-height = 0.1
-radial_segments = 6
-
-[sub_resource type="BoxMesh" id="Slot"]
-material = ExtResource("wood")
-size = Vector3(0.135, 0.022, 0.009)
-
 [sub_resource type="SphereShape3D" id="BoltTarget"]
 radius = 0.225
 
@@ -120,70 +51,49 @@ height = 0.018
 radial_segments = 6
 rings = 3
 
+[sub_resource type="BoxShape3D" id="MainStone"]
+size = Vector3(1.65, 0.597, 0.65)
+
+[sub_resource type="BoxShape3D" id="SmallStone"]
+size = Vector3(0.45, 0.32, 0.264)
+
+[sub_resource type="BoxShape3D" id="Flume"]
+size = Vector3(0.19, 0.067, 0.11)
+
 [node name="VillagePump" type="StaticBody3D"]
 collision_mask = 2
 
-[node name="Foot" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.12, 0)
-mesh = SubResource("CylinderMesh_0")
+[node name="Model" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, 0.095)
 
 [node name="FootCollision" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.12, 0)
+position = Vector3(0, 0.05, 0.095)
 shape = SubResource("CylinderShape3D_1")
 
-[node name="Column" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.93, 0)
-mesh = SubResource("CylinderMesh_2")
-
 [node name="ColumnCollision" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.93, 0)
+position = Vector3(0, 0.875, 0.095)
 shape = SubResource("CylinderShape3D_3")
 
-[node name="Band0" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.33, 0)
-mesh = SubResource("CylinderMesh_4")
-
-[node name="Band1" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.94, 0)
-mesh = SubResource("CylinderMesh_4")
-
-[node name="Band2" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.55, 0)
-mesh = SubResource("CylinderMesh_4")
-
-[node name="Cap" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.73, 0)
-mesh = SubResource("CylinderMesh_5")
-
-[node name="Spout" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.24, 0.39)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_6")
-
-[node name="Lip" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.15, 0.66)
-mesh = SubResource("CylinderMesh_7")
-
-[node name="Handle" type="Node3D" parent="."]
-position = Vector3(0.25, 1.55, 0)
-rotation = Vector3(0, 0, -0.28)
-
-[node name="Lever" type="MeshInstance3D" parent="Handle"]
-position = Vector3(0.32, 0, 0)
-mesh = SubResource("BoxMesh_8")
-
-[node name="Grip" type="MeshInstance3D" parent="Handle"]
-position = Vector3(0.86, 0, 0)
-mesh = SubResource("BoxMesh_9")
-
 [node name="HandleCollision" type="CollisionShape3D" parent="."]
-position = Vector3(0.69, 1.43, 0)
-rotation = Vector3(0, 0, -0.28)
+position = Vector3(0.5, 1.24, 0.231)
 shape = SubResource("BoxShape3D_10")
 
 [node name="NozzleCollision" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.18, 0.46)
+position = Vector3(0, 0.988, 0.407)
 shape = SubResource("BoxShape3D_11")
+
+[node name="MainCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2985, 0.686)
+shape = SubResource("MainStone")
+
+[node name="SmallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(1.1, 0.16, 0.698)
+shape = SubResource("SmallStone")
+
+[node name="ChannelCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.9, 0.413, 0.731)
+rotation = Vector3(0, 0, -0.386)
+shape = SubResource("Flume")
 
 [node name="Water" parent="." instance=ExtResource("water")]
 
@@ -194,15 +104,16 @@ interaction_id = &"village_pump"
 display_name = "Water Pump"
 observations = Array[String](["Well, that's thoroughly buggered.","Looks like somebody's had a go at fixing this. Unfortunately.","Could probably sort that out with a spanner."])
 
-[node name="Repairable" type="Node" parent="."]
+[node name="Repairable" type="Node" parent="." node_paths=PackedStringArray("focus")]
 script = ExtResource("repair")
+focus = NodePath("../Model/Casting/RepairBolt")
 definition = ExtResource("definition")
 
 [node name="Visuals" type="Node" parent="."]
 script = ExtResource("visuals")
 
 [node name="Bolt" type="Area3D" parent="." groups=["repair_part"]]
-position = Vector3(0.25, 1.55, 0.128)
+position = Vector3(0.13449, 1.31985, 0.267)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
@@ -210,24 +121,15 @@ monitoring = false
 [node name="Target" type="CollisionShape3D" parent="Bolt"]
 shape = SubResource("BoltTarget")
 
-[node name="Head" type="Node3D" parent="Bolt"]
-
-[node name="Hex" type="MeshInstance3D" parent="Bolt/Head"]
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("Nut")
-
-[node name="Slot" type="MeshInstance3D" parent="Bolt/Head"]
-position = Vector3(0, 0, 0.051)
-mesh = SubResource("Slot")
-
 [node name="Dust" type="CPUParticles3D" parent="."]
-position = Vector3(0.14, 1.36, 0.24)
+position = Vector3(0.10, 1.17, 0.27)
 emitting = false
-amount = 14
-lifetime = 0.52
+amount = 10
+lifetime = 0.38
+local_coords = false
 mesh = SubResource("Speck")
 emission_shape = 3
-emission_box_extents = Vector3(0.23, 0.28, 0.1)
+emission_box_extents = Vector3(0.058, 0.044, 0.024)
 direction = Vector3(0, 1, 0)
 spread = 78.0
 gravity = Vector3(0, -0.63, 0)
@@ -237,6 +139,8 @@ scale_amount_min = 0.4
 scale_amount_max = 1.0
 
 [node name="Dirt" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.095)
+scale = Vector3(0.62, 0.86, 0.62)
 
 [node name="Patch0" type="MeshInstance3D" parent="Dirt"]
 position = Vector3(0, 0.38, 0.195)
@@ -323,31 +227,33 @@ scale = Vector3(0.123, 0.132, 0.033)
 mesh = SubResource("Muck")
 
 [node name="SpoutDirt" type="MeshInstance3D" parent="Dirt"]
-position = Vector3(0, 1.254, 0.66)
+position = Vector3(0, 1.107, 0.744)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.098, 0.093, 0.108)
 mesh = SubResource("Muck")
 
 [node name="LeverDirt" type="MeshInstance3D" parent="Dirt"]
-position = Vector3(0.53, 1.46, 0.051)
-rotation = Vector3(0, 0, -0.28)
-scale = Vector3(0.19, 0.054, 0.028)
+position = Vector3(0.624, 1.38, 0.224)
+rotation = Vector3(0, 0, -0.49)
+scale = Vector3(0.145, 0.032, 0.028)
 mesh = SubResource("Muck")
 
 [node name="BoltDirt" type="MeshInstance3D" parent="Dirt"]
-position = Vector3(0.258, 1.55, 0.194)
+position = Vector3(0.217, 1.535, 0.254)
 rotation = Vector3(0, 0, 0)
-scale = Vector3(0.142, 0.127, 0.046)
+scale = Vector3(0.093, 0.068, 0.046)
 mesh = SubResource("Muck")
 
 [node name="BoltCrust" type="MeshInstance3D" parent="Dirt"]
-position = Vector3(0.25, 1.55, 0.221)
+position = Vector3(0.217, 1.535, 0.29)
 rotation = Vector3(0, 0, 0)
-scale = Vector3(0.11, 0.112, 0.04)
+scale = Vector3(0.057, 0.04, 0.04)
 mesh = SubResource("Muck")
 
 [node name="Web" type="Node3D" parent="."]
-position = Vector3(0.204, 1.54, 0.074)
+position = Vector3(0.104, 1.306, 0.235)
+rotation = Vector3(0.36, 0, 0)
+scale = Vector3(0.46, 0.46, 0.46)
 
 [node name="Spoke0" type="MeshInstance3D" parent="Web"]
 position = Vector3(0.24507, -0.07047, 0)
@@ -476,7 +382,9 @@ scale = Vector3(0.11416, 0.006, 0.006)
 mesh = SubResource("Silk")
 
 [node name="SmallWeb" type="Node3D" parent="."]
-position = Vector3(-0.04, 1.24, 0.2)
+position = Vector3(-0.035, 1.043, 0.21)
+rotation = Vector3(0, 1.57079633, 0)
+scale = Vector3(0.56, 0.56, 0.56)
 
 [node name="Spoke0" type="MeshInstance3D" parent="SmallWeb"]
 position = Vector3(-0.16338, -0.04698, 0)
@@ -608,25 +516,25 @@ mesh = SubResource("Silk")
 script = ExtResource("audio")
 
 [node name="Handle" type="AudioStreamPlayer3D" parent="Audio"]
-position = Vector3(0.25, 1.55, 0)
+position = Vector3(0.13449, 1.31985, 0.231)
 volume_db = -7
 unit_size = 2.0
 max_distance = 16.0
 
 [node name="Squeak" type="AudioStreamPlayer3D" parent="Audio"]
-position = Vector3(0.25, 1.55, 0)
+position = Vector3(0.13449, 1.31985, 0.231)
 volume_db = -15
 unit_size = 2.0
 max_distance = 16.0
 
 [node name="Sputter" type="AudioStreamPlayer3D" parent="Audio"]
-position = Vector3(0, 1.025, 0.66)
+position = Vector3(0, 0.867, 0.5207)
 volume_db = -8
 unit_size = 2.0
 max_distance = 16.0
 
 [node name="Flow" type="AudioStreamPlayer3D" parent="Audio"]
-position = Vector3(0, 1.025, 0.66)
+position = Vector3(0, 0.867, 0.5207)
 volume_db = -8
 unit_size = 2.0
 max_distance = 16.0

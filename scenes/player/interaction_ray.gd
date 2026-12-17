@@ -179,7 +179,8 @@ func _interact(target: Interactable, action: Action) -> void:
 			_previous_line = line
 			observation_requested.emit(line)
 	if is_instance_valid(target) and target.enabled and target.repair and target.repair.current_step():
-		repair_requested.emit(target.repair, point)
+		var focus: Node3D = target.repair.focus
+		repair_requested.emit(target.repair, focus.global_position if focus else point)
 
 
 func _repair_prompt(repair: Repairable) -> void:

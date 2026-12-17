@@ -83,16 +83,16 @@ position = Vector3(1.85, 0.007, -10.5)
 position = Vector3(2.22, 0.007, -7.4)
 
 [node name="Turn" type="Marker3D" parent="DuckEncounter/Route"]
-position = Vector3(2.22, 0.007, -4.92)
-
-[node name="Approach" type="Marker3D" parent="DuckEncounter/Route"]
-position = Vector3(1.84, 0.007, -4.37)
+position = Vector3(1.87, 0.007, -6.45)
 
 [node name="ApronEdge" type="Marker3D" parent="DuckEncounter/Route"]
-position = Vector3(1.125, 0.015, -4.65644)
+position = Vector3(1.560, 0.015, -6.22)
+
+[node name="Approach" type="Marker3D" parent="DuckEncounter/Route"]
+position = Vector3(1.159, 0.015, -5.933)
 
 [node name="Drink" type="Marker3D" parent="DuckEncounter/Route"]
-position = Vector3(0.7137, 0.015, -4.8212)
+position = Vector3(0.87993, 0.015, -5.2372)
 
 [node name="PauseMenu" parent="." node_paths=PackedStringArray("hud") instance=ExtResource("pause")]
 hud = NodePath("../Player/Hud")

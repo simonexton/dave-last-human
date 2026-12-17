@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/telephone_box.glb" id="kiosk"]
+
+[sub_resource type="BoxShape3D" id="case"]
+size = Vector3(0.954, 2.5, 0.91)
+
+[node name="TelephoneBox" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("kiosk")]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("case")
+
+[node name="DoorApproach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.35)

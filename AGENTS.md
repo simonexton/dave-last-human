@@ -15,6 +15,27 @@ technical architecture, coding conventions and milestones.
 - Report any conflicts between implementation requirements
   and the Project Bible.
 
+## End-to-end implementation
+
+- Complete the entire authorised feature or asset in the same task. For a
+  playable outcome, continue through normal F5 access, verification, fixes
+  and documentation. An asset, script or reusable scene alone is unfinished.
+- A request for a playable result authorises the routine production steps
+  needed to deliver it. Do not pause between Blender preparation, export,
+  Godot import and live integration for separate technical approvals.
+- Make reasonable implementation decisions independently. Reuse established
+  systems and conventions. Resolve routine import, material, animation,
+  collision and integration problems and retest until ready for player review.
+- Ask only when genuinely blocked by missing assets, significant creative
+  ambiguity, required permissions or potentially destructive changes outside
+  the authorised scope. Continue all independent work while blocked.
+- Preserve player progress, existing functionality, approved characters and
+  unrelated gameplay. Never delete original assets or user work. Do not add
+  unrelated features or redesign approved mechanics without authorisation.
+- These conventions supersede older general requirements for approval
+  between routine production steps. Specific player instructions take
+  precedence, including narrower deliverables and explicit stopping points.
+
 ## Development and testing
 
 - Use the playable game launched with **F5** as the primary environment
@@ -22,14 +43,14 @@ technical architecture, coding conventions and milestones.
   game. Implement features directly in the appropriate gameplay systems
   and existing scenes.
 - Retain and use existing developer test scenes internally when useful.
-  Obtain explicit player approval before creating or extending dedicated
-  review scenes, calibration interfaces, animation viewers, debugging HUDs,
-  testing controls or any other interactive testing feature.
+  Create or extend review scenes, calibration controls, animation viewers,
+  debugging interfaces or other interactive testing features only when
+  explicitly requested by the player.
 - Continue automated technical validation and regression testing where
   appropriate. Exercise the affected gameplay through F5 when possible.
 - Generate video previews, frame sequences, HTML players, screenshots,
-  GIFs, contact sheets or separate review documents only when explicitly
-  requested. This also applies when diagnosing defects.
+  render sequences, GIFs, contact sheets or separate review documents only
+  when explicitly requested. This also applies when diagnosing defects.
 - These conventions supersede older review and testing instructions
   in project references, briefs and asset workflows.
 
@@ -87,7 +108,8 @@ does not authorise implementation or changes to the existing village.
   `--path` to Game. Keep normal writable editor data paths outside the
   project. On Windows verify APPDATA and LOCALAPPDATA are accessible.
   If sandbox access fails, use an approved launch with a writable profile.
-- Keep automation scripts, captures, logs and other temporary outputs in
+- Keep temporary asset production files in the asset’s Scratch directory.
+  For other tasks, keep temporary scripts, captures, logs and outputs in
   the relevant Scratch directory or a job-specific system temp directory.
   Apply the same cleanup rules as for asset production. Preserve .godot/,
   import metadata and UID files.
@@ -97,10 +119,31 @@ does not authorise implementation or changes to the existing village.
 - Open [the art dashboard](../Art/START_HERE.md), the relevant asset INDEX.md
   and [the workflow](../Art/Docs/Workflow.md) before asset work. Keep Art outside
   Game. Use Source, References, Blender, Review, Scripts, History and Scratch.
+- **Tripo first.** Use Tripo for primary model generation and retopology
+  before Blender. Assume supplied assets may already be optimised. Inspect
+  the geometry and actual triangle count in light of the asset’s intended use.
+  Treat triangle budgets as flexible guidelines. Flag unusually expensive
+  assets. Never decimate automatically. Preserve suitable retopology and
+  the handcrafted miniature aesthetic. Only process geometry further or
+  rebake textures to address a specific defect or meaningful performance need.
+- **Blender.** Validate geometry, UVs and normals. Configure supplied materials
+  and textures, check resolution and correct dimensions, orientation and
+  origins. Prepare moving parts, pivots, attachments and animations as needed.
+  Maintain an editable Blender master and export a game-ready GLB from the
+  working candidate.
+- **Godot.** When live integration is requested, continue directly through
+  import, integration and verification without intermediate approval unless
+  genuinely blocked. Preserve existing architecture and functionality. Test
+  scale, collisions, interactions and appearance in normal F5 gameplay.
+- Keep runtime resources portable and self-contained in Game. Use res://
+  references without dependencies on Art, Downloads or local absolute paths.
+  Maintain reusable utilities and avoid duplicate assets, temporary files
+  and development documents that serve no lasting purpose.
 - Keep original assets, rights evidence, one approved master, one development
   candidate, recoverable approved versions and reusable utilities. Use stable
   names and portable relative paths. Reuse tools and folders. Preserve the
-  master until player acceptance and archive it before promotion.
+  master until player acceptance and archive it before promotion. Use the
+  candidate for authorised integration without waiting for master promotion.
 - Validate assets with Blender Python, Godot and automated checks as
   appropriate. Review integrated assets in the playable game using F5.
 - Track temporary outputs in the asset’s existing Scratch folder. Automatically
@@ -114,12 +157,12 @@ does not authorise implementation or changes to the existing village.
 
 ## Phase Completion Reports
 
-At the end of each stage, provide a concise Markdown summary covering
+At the end of each task, provide a concise Markdown summary covering
 
 - What changed.
-- What was tested and the results.
+- Technical verification and regression results. Identify anything unverified.
 - Any outstanding issues or limitations.
-- How to experience the changes using F5, including relevant controls.
+- How to test gameplay changes using F5, including relevant controls.
 
 Keep the entire report under 150 words.
 
@@ -135,4 +178,5 @@ Do not automatically begin the next phase.
 - Keep it focused on the current implementation, approval
   status and remaining work. Avoid an extensive changelog.
 - Preserve outstanding issues until they are resolved.
-- Never begin a subsequent phase without project owner approval.
+- Stop at the requested outcome. A new phase outside the authorised task
+  requires project owner approval.

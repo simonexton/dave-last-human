@@ -12,11 +12,29 @@ id = &"feather_duster"
 display_name = "Feather Duster"
 description = "A wooden handle with a generous tuft of feathers."
 held_model = ExtResource("model")
-position_offset = Vector3(0.36, -0.276, -0.5)
-rotation_offset = Vector3(-12, -8, 20)
-scale = Vector3(0.87, 0.87, 0.87)
+position_offset = Vector3(0.40, -0.315, -0.67)
+rotation_offset = Vector3(-14, -9, 18)
+scale = Vector3(1.04, 1.04, 1.04)
+working_point = Vector3(-0.009, 0.284, 0.003)
 motion = 1
 use_duration = 0.83
-hand_position = Vector3(0, 0.04, -0.1)
-hand_rotation_degrees = Vector3(-54, 0, 0)
-hand_scale = Vector3(0.78, 0.78, 0.78)
+hand_position = Vector3(-0.034394, -0.007841, 0.013578)
+hand_rotation_degrees = Vector3(-24.68987, 86.1196, -77.19359)
+wrist_offset = Quaternion(-0.012194, 0.095161, -0.0415, 0.994522)
+finger_pose = Dictionary[StringName, Quaternion]({
+&"Index1": Quaternion(0.353007, 0.0220345, 0.1771797, 0.9184269),
+&"Index2": Quaternion(0.4772403, -0.0556177, 0.0992642, 0.8713754),
+&"Index3": Quaternion(0.5590509, 2e-7, 0.0264339, 0.8287119),
+&"Middle1": Quaternion(0.3759378, -0.0720428, 0.1831766, 0.9054983),
+&"Middle2": Quaternion(0.4876201, -0.0706726, -0.0192082, 0.869979),
+&"Middle3": Quaternion(0.5756339, -0.0000016, -0.0696599, 0.8147353),
+&"Ring1": Quaternion(0.4306404, -0.1338375, 0.1546353, 0.8790474),
+&"Ring2": Quaternion(0.3229039, -0.0143339, -0.0425547, 0.9453659),
+&"Ring3": Quaternion(0.5192549, -5e-7, -0.0764542, 0.8511928),
+&"Pinky1": Quaternion(0.4731211, -0.1803492, 0.1421141, 0.8505494),
+&"Pinky2": Quaternion(0.2721546, 0.0429373, -0.0635722, 0.9591908),
+&"Pinky3": Quaternion(0.3070235, 3e-7, -0.0402156, 0.950852),
+&"Thumb1": Quaternion(0.4091466, 0.300524, -0.1073257, 0.8548483),
+&"Thumb2": Quaternion(-0.000136, -0.1943877, 0.1442147, 0.9702658),
+&"Thumb3": Quaternion(-0.2318403, -0.0000018, 0.0396397, 0.971946)
+})

@@ -1,15 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/world/landmarks/animal_basin.tscn" id="basin"]
 [ext_resource type="Script" path="res://scenes/world/landmarks/pump_water.gd" id="water"]
-[ext_resource type="Material" path="res://assets/materials/stone.tres" id="stone"]
-
-[sub_resource type="StandardMaterial3D" id="Cap"]
-albedo_color = Color(0.73, 0.675, 0.56, 1)
-roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="Blue"]
-albedo_color = Color(0.58, 0.87, 0.98, 1)
+albedo_color = Color(0.46, 0.81, 0.88, 1)
 roughness = 0.27
 
 [sub_resource type="SphereMesh" id="Bead"]
@@ -21,58 +15,51 @@ rings = 10
 
 [sub_resource type="Shader" id="Ripples"]
 code = "shader_type spatial;
-
-uniform vec3 water_color : source_color = vec3(0.42, 0.78, 0.9);
+render_mode depth_prepass_alpha;
+uniform vec2 impact;
+uniform float amplitude;
+varying float ring;
 
 void vertex() {
-	float wave = length(VERTEX.xz + vec2(0.0, 0.17)) * 42.0 - TIME * 4.6;
-	VERTEX.y += 0.003 * sin(wave) + 0.002 * sin(VERTEX.x * 22.0 + TIME * 2.0);
+    // Terminate the water sheet at the open channel instead of spanning its throat.
+    if (VERTEX.x > 0.695 && abs(VERTEX.z - 0.045) < 0.057 && MODEL_MATRIX[3].y > 0.455) {
+        VERTEX.x = min(VERTEX.x, 0.695);
+    }
+    float d = distance(VERTEX.xz, impact);
+    ring = sin(85.0 * d - TIME * 5.6) * exp(-5.0 * d);
+    VERTEX.y += amplitude * (ring + 0.35 * sin(27.0 * VERTEX.x + TIME * 1.9));
 }
 
 void fragment() {
-	float wave = length((UV - vec2(0.5, 0.235)) * vec2(1.14, 0.64)) * 42.0 - TIME * 4.6;
-	ALBEDO = water_color + vec3(0.065) * smoothstep(0.76, 1.0, sin(wave));
-	ROUGHNESS = 0.28;
+    float glint = smoothstep(0.12, 0.8, ring);
+    float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 3.0);
+    ALBEDO = mix(vec3(0.075, 0.37, 0.40), vec3(0.59, 0.9, 0.95), 0.18 + 0.28 * glint + 0.36 * edge);
+    ROUGHNESS = 0.32;
+    ALPHA = 0.70 + 0.16 * edge + 0.075 * glint;
 }
 "
 
 [sub_resource type="ShaderMaterial" id="WaterSurface"]
 shader = SubResource("Ripples")
+shader_parameter/impact = Vector2(0, -0.05)
+shader_parameter/amplitude = 0.0018
+
+[sub_resource type="ShaderMaterial" id="SipSurface"]
+shader = SubResource("Ripples")
+shader_parameter/impact = Vector2(-0.11, 0.041)
+shader_parameter/amplitude = 0.00038
 
 [sub_resource type="PlaneMesh" id="Pool"]
 material = SubResource("WaterSurface")
-size = Vector2(1.14, 0.64)
-subdivide_width = 46
-subdivide_depth = 28
+size = Vector2(1.49, 0.46)
+subdivide_width = 68
+subdivide_depth = 24
 
-[sub_resource type="BoxMesh" id="Base"]
-material = ExtResource("stone")
-size = Vector3(1.4, 0.24, 0.9)
-
-[sub_resource type="BoxShape3D" id="BaseShape"]
-size = Vector3(1.4, 0.24, 0.9)
-
-[sub_resource type="BoxMesh" id="Wall"]
-material = ExtResource("stone")
-size = Vector3(1.4, 0.32, 0.14)
-
-[sub_resource type="BoxShape3D" id="WallShape"]
-size = Vector3(1.4, 0.36, 0.14)
-
-[sub_resource type="BoxMesh" id="End"]
-material = ExtResource("stone")
-size = Vector3(0.14, 0.32, 0.62)
-
-[sub_resource type="BoxShape3D" id="EndShape"]
-size = Vector3(0.14, 0.36, 0.62)
-
-[sub_resource type="BoxMesh" id="Rim"]
-material = SubResource("Cap")
-size = Vector3(0.475, 0.075, 0.17)
-
-[sub_resource type="BoxMesh" id="Lip"]
-material = SubResource("Cap")
-size = Vector3(0.17, 0.074, 0.588)
+[sub_resource type="PlaneMesh" id="SmallPool"]
+material = SubResource("SipSurface")
+size = Vector2(0.384, 0.234)
+subdivide_width = 26
+subdivide_depth = 16
 
 [node name="Water" type="Node3D"]
 script = ExtResource("water")
@@ -94,88 +81,29 @@ scale_amount_min = 0.005
 scale_amount_max = 0.015
 cast_shadow = 0
 
-[node name="Trough" type="StaticBody3D" parent="."]
-position = Vector3(0, 0, 0.83)
-collision_mask = 2
-
-[node name="Surface" type="MeshInstance3D" parent="Trough"]
+[node name="Surface" type="MeshInstance3D" parent="."]
 visible = false
-position = Vector3(0, 0.245, 0)
 mesh = SubResource("Pool")
 cast_shadow = 0
 
-[node name="Floor" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0, 0.12, 0)
-mesh = SubResource("Base")
+[node name="DrinkingSurface" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("SmallPool")
+cast_shadow = 0
 
-[node name="FloorCollision" type="CollisionShape3D" parent="Trough"]
-position = Vector3(0, 0.12, 0)
-shape = SubResource("BaseShape")
+[node name="Overflow" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
 
-[node name="Front" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0, 0.4, 0.38)
-mesh = SubResource("Wall")
-
-[node name="FrontCollision" type="CollisionShape3D" parent="Trough"]
-position = Vector3(0, 0.42, 0.38)
-shape = SubResource("WallShape")
-
-[node name="Back" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0, 0.4, -0.38)
-mesh = SubResource("Wall")
-
-[node name="BackCollision" type="CollisionShape3D" parent="Trough"]
-position = Vector3(0, 0.42, -0.38)
-shape = SubResource("WallShape")
-
-[node name="Left" type="MeshInstance3D" parent="Trough"]
-position = Vector3(-0.63, 0.4, 0)
-mesh = SubResource("End")
-
-[node name="LeftCollision" type="CollisionShape3D" parent="Trough"]
-position = Vector3(-0.63, 0.42, 0)
-shape = SubResource("EndShape")
-
-[node name="Right" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0.63, 0.4, 0)
-mesh = SubResource("End")
-
-[node name="RightCollision" type="CollisionShape3D" parent="Trough"]
-position = Vector3(0.63, 0.42, 0)
-shape = SubResource("EndShape")
-
-[node name="Near0" type="MeshInstance3D" parent="Trough"]
-position = Vector3(-0.48, 0.56, 0.38)
-mesh = SubResource("Rim")
-
-[node name="Near1" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0, 0.566, 0.38)
-mesh = SubResource("Rim")
-
-[node name="Near2" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0.48, 0.56, 0.38)
-mesh = SubResource("Rim")
-
-[node name="Far0" type="MeshInstance3D" parent="Trough"]
-position = Vector3(-0.48, 0.56, -0.38)
-mesh = SubResource("Rim")
-
-[node name="Far1" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0, 0.566, -0.38)
-mesh = SubResource("Rim")
-
-[node name="Far2" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0.48, 0.56, -0.38)
-mesh = SubResource("Rim")
-
-[node name="West" type="MeshInstance3D" parent="Trough"]
-position = Vector3(-0.63, 0.56, 0)
-mesh = SubResource("Lip")
-
-[node name="East" type="MeshInstance3D" parent="Trough"]
-position = Vector3(0.63, 0.56, 0)
-mesh = SubResource("Lip")
-
-[node name="AnimalBasin" parent="." instance=ExtResource("basin")]
-position = Vector3(1.1, 0, 0.83)
-rotation = Vector3(0, -1.57079633, 0)
+[node name="OverflowSplash" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.2
+mesh = SubResource("Bead")
+direction = Vector3(0, 1, 0)
+spread = 64.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.65
+scale_amount_min = 0.002
+scale_amount_max = 0.005
+cast_shadow = 0

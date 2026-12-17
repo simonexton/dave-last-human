@@ -51,9 +51,11 @@ func _used(tool_id: StringName, target: Interactable) -> void:
 		tools.presentation.focused_use = true
 		if step.action == RepairStepDefinition.Action.CLICK:
 			_pending = target
+			tools.presentation.socket = repair.focus
 
 
 func _physics_process(delta: float) -> void:
+	tools.presentation.set_cleaning(false)
 	if not tools.ray.active_repair or tools.ray.suspended or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_cancel()
 		return
@@ -64,7 +66,9 @@ func _physics_process(delta: float) -> void:
 	var step: RepairStepDefinition = _held.repair.current_step()
 	if not step or not step.matches(tools.equipped, tools.ray.get_collider() as Node):
 		return
-	if tools.presentation.try_use():
+	if tools.equipped.motion == ToolDefinition.Motion.SWEEP:
+		tools.presentation.set_cleaning(true)
+	elif tools.presentation.try_use():
 		tools.presentation.focused_use = true
 	_advance(_held.repair, RepairStepDefinition.Action.HOLD, delta)
 

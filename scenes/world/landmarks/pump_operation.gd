@@ -8,8 +8,8 @@ signal observation_requested(line: String)
 @export_range(10.0, 55.0, 1.0, "degrees") var stroke_angle: float = 38.0
 @export var first_observation: String = "There we are. Running water. Civilisation's back on track."
 
-@onready var handle: Node3D = $"../Handle"
-@onready var collision: CollisionShape3D = $"../HandleCollision"
+@onready var handle: Node3D = $"../Model/Casting/LeverPivot"
+@onready var visuals: PumpVisuals = $"../Visuals"
 @onready var water: PumpWater = $"../Water"
 @onready var squeak: AudioStreamPlayer3D = $"../Audio/Squeak"
 @onready var clunk: AudioStreamPlayer3D = $"../Audio/Handle"
@@ -60,9 +60,7 @@ func _animate(progress: float) -> void:
 		squeak.play()
 	if angle <= -deg_to_rad(stroke_angle) * 0.97 and handle.rotation.z > -deg_to_rad(stroke_angle) * 0.97:
 		clunk.play()
-	handle.rotation.z = angle
-	collision.rotation.z = angle
-	collision.position = handle.position + handle.basis.x * 0.44
+	visuals.set_stroke(angle)
 	water.update_flow(progress, not has_operated)
 
 

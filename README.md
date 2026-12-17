@@ -6,7 +6,7 @@ Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). 
 
 Settings are available from both menus. Apply saves preferences to `user://settings.cfg`. Returning to the main menu or quitting discards session progress.
 
-Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Left-click once to inspect the pump and enter first-person repair. Release the button before working. Equip the feather duster with **2** and hold left click to clean it. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
+Start beside the campervan. Follow the lane towards the cottages and turn onto the village green to reach the pump. Left-click once to inspect the pump and enter first-person repair. Release the button before working. Equip the feather duster with **2** and hold left click to sweep away grime and cobwebs. Release or switch tools to pause, then resume with the duster. Equip the spanner with **1**, aim at the exposed brass bolt and click three times, allowing each turn to finish. Completing a repair returns you to your exploration view.
 
 | Control | Action |
 | --- | --- |
@@ -43,7 +43,7 @@ After the final turn, let the camera return to third person. Dave puts away his 
 
 After tightening the bolt, left-click the pump to make Dave pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
 
-The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius and fill height. Assign a stream to any of the six 3D players under Audio to override its generated sound.
+The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius. The [production assembly](../Art/Environment/WaterPump/INDEX.md) supplies the lever, bolt, outlet, overflow, fill and drinking markers. The main level reaches 490 mm before the channel feeds the 300 mm pool. Assign a stream to any of the six 3D players under Audio to override its generated sound.
 
 ### First wildlife encounter
 

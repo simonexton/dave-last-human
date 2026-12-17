@@ -8,6 +8,16 @@ Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await revi
 
 ## Completed Phases
 
+- **Stage 2.9.1 [red telephone box](../Art/Environment/TelephoneBox/INDEX.md) live for F5 review.** On the eastern verge of the Green by the gap at the stone wall, facing back towards the open pedestrian area. The future High Street anchor remains a proposal. The 2.5 m kiosk has separate solid collision and a door approach marker. Its closed door and opaque panes share the exterior shell. No interior, prompts, phone logic or repairs. Checked the sightline from the pump, four approaches, ground contact and camera clearance.
+
+- **Stage 2.7 [duct tape](../Art/Tools/DuctTape/INDEX.md) live for F5 review.** Slot 3 uses one 106 × 49 mm roll in both views. Local seam and tab repairs took the original 1,447 triangles to 1,518. The GLB combines four 1K maps into three textures. Rendered Godot checks passed for all tools, motion, incorrect tape use, pump repair, laughter, operation, Nigel and reset. Check the satin finish and two-finger grip visually.
+
+- **Stage 2.7 [biscuit](../Art/Tools/Biscuit/INDEX.md) live for F5 review.** Slot 4 shares one 70 × 5.6 mm model across both views. All 1,898 scaled source triangles match the GLB. The matte material uses 1K colour, normal and roughness textures. Checked the fitted grip across 689 skeleton updates, movement, tool switching and pump repair. Check the stamped face and finger contact visually.
+
+- **Production [feather duster](../Art/Tools/FeatherDuster/INDEX.md) live for F5 review.** Slot 2 uses the 480 mm candidate in both views. The exported GLB and live model both have 9,900 triangles, down from 31,802. All three embedded textures match the previous export. The original 4,998,654-triangle FBX stays in Art. Alternating strokes flex the feathers across the cleaning target. Reduced motion shortens the sweep and suppresses flex and dust. Rendered Godot checks passed for movement, wheel and Q, interrupted cleaning, tool switching, repair, laughter, both pump cycles, Nigel, pause and reset.
+
+- **2.7.5c live for F5 review.** The approved [pump assembly](../Art/Environment/WaterPump/INDEX.md) includes both stone troughs, the downhill spillway, lever, bolt and outlet. The main basin fills to 490 mm and feeds Nigel’s 300 mm pool.
+
 - **1.1–1.3 Exploration.** Walk, sprint, jump, inspect. Numbers/wheel select tools. Q unequips.
 - **1.4 Repairs.** Dust for 4 seconds, then turn the brass bolt three times. Losing aim pauses cleaning. Wrong tools trigger hints.
 - **1.5 Water pump.** Any tool works. Three strokes fill the trough in 5.4 seconds. Repeats skip priming.
@@ -59,11 +69,11 @@ Godot 4.8 F5-path checks at 60 Hz covered movement, jump, idle orbit, stopping a
 - Temporary logo and standing Dave await final artwork, deckchair and tea.
 - Repair progress, trough fill and Nigel last for the current session. Save/load remains planned.
 - Previously inaudible pump sounds now route through SFX to Master. Verify all six on speakers.
-- Keep the Drink marker aligned with the side basin’s origin and the surface 300 mm above the apron. Sampled immersion is 3.635 mm on frame 32. Recheck after placement changes.
+- The final approach and Drink marker follow NigelDrinkPosition. Keep the drinking surface 300 mm above the apron. The reduced assembly retains 3.635 mm immersion at frame 32 and 9.19 mm sampled clearance. Recheck after placement changes.
 - **Nigel work deferred.** Player observations include visible foot sliding, insufficient locomotion speed and noticeable off-camera repositioning. Redesign companion catch-up and consider a future short-distance flight animation. Technical samples below do not resolve these concerns.
 - Nigel now walks at 0.26 m/s and runs at 1.05 m/s using the hurry body motion at 1.25×. The approach takes 17.7 s including pauses. Sampled horizontal sole movement near ground contact stayed below 0.005 mm per 60 Hz frame on the approach and 0.074 mm during companion tests. Check thigh deformation, weight transfer and footfalls visually, especially on turns. The approach uses authored heights. Companion navigation assumes the current continuous Field and thin path overlays. Revisit ground sampling for slopes, interiors and new exclusion zones. Nigel may lag when watched or when no safe route exists. Dave can deliberately walk through the non-blocking inspection area.
 - **Dave animations deferred.** Revisit sitting, sleeping, waking up and folded arms during future world interaction and campervan development.
-- Dave’s shoes can still slide or intersect the ground by a few millimetres. The stance correction assumes the current clips and flat field. The spanner has a fitted pose with small finger gaps. Other tools still follow the hand without finger closure. Camera obstruction shapes are approximate.
+- Dave’s shoes can still slide or intersect the ground by a few millimetres. The stance correction assumes the current clips and flat field. The spanner has a fitted pose with small finger gaps. The duster adds a wrist adjustment and finger closure. The biscuit uses the same finger pose with its own edge grip. Tape uses its own wrist angle and two fingers inside the core. Camera obstruction shapes are approximate.
 
 ## Pending Playtesting
 
@@ -71,4 +81,6 @@ Check menu framing, focus, fullscreen, VSync, ambient levels, HUD readability, h
 
 ## Next Planned Phase
 
-Stop at 2.7.1 for F5 player approval. Automated checks passed for both views, 409 movement samples, tool cycling, unequipping, stretching, pump repair, laugh restoration and Nigel. Check close-up finger gaps, fast blends, jaw alignment and material appearance visually. The Blender file remains a candidate. Commercial rights evidence is pending.
+Await F5 player approval for the telephone box, pump and duster. Check close-up materials, cleaning, spanner alignment, water flow and Nigel’s approach at normal play speed.
+
+The 2.7.1 spanner still awaits F5 review. Automated checks passed for both views, 409 movement samples, tool cycling, unequipping, stretching, pump repair, laugh restoration and Nigel. Check close-up finger gaps, fast blends, jaw alignment and material appearance visually. The Blender file remains a candidate. Commercial rights evidence is pending.
