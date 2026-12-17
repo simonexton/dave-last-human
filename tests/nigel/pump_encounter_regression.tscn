@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/nigel/pump_encounter_regression.gd" id="runner"]
+
+[node name="PumpEncounterRegression" type="Node"]
+
+[node name="Runner" type="Node" parent="."]
+script = ExtResource("runner")

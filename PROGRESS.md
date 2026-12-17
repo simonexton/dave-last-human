@@ -8,6 +8,8 @@ Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await revi
 
 ## Completed Phases
 
+- **Nigel pump-arrival fix awaiting F5 review on Mac.** Restored Main's missing first-operation and observation signal connections. Repair still requires a separate pump test; Nigel arrives after Dave's running-water line. Mac Godot 4.8 headless regression passed through menu Play, repair, operation, delayed arrival, the full approach, repeat use without duplication and fresh-session reset. Rendered launch was declined, so visual F5 verification remains outstanding. Headless startup reported a macOS certificate warning and shutdown reported two leaked ObjectDB instances.
+
 - **Stage 2.9.1 [red telephone box](../Art/Environment/TelephoneBox/INDEX.md) live for F5 review.** On the eastern verge of the Green by the gap at the stone wall, facing back towards the open pedestrian area. The future High Street anchor remains a proposal. The 2.5 m kiosk has separate solid collision and a door approach marker. Its closed door and opaque panes share the exterior shell. No interior, prompts, phone logic or repairs. Checked the sightline from the pump, four approaches, ground contact and camera clearance.
 
 - **Stage 2.7 [duct tape](../Art/Tools/DuctTape/INDEX.md) live for F5 review.** Slot 3 uses one 106 × 49 mm roll in both views. Local seam and tab repairs took the original 1,447 triangles to 1,518. The GLB combines four 1K maps into three textures. Rendered Godot checks passed for all tools, motion, incorrect tape use, pump repair, laughter, operation, Nigel and reset. Check the satin finish and two-finger grip visually.

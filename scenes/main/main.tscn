@@ -93,3 +93,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87993, 0.015, -5.2372)
 hud = NodePath("../Player/Hud")
 
 [connection signal="pause_requested" from="Player" to="PauseMenu" method="pause_game"]
+[connection signal="first_operated" from="Village/VillagePump/Interactable" to="DuckEncounter" method="on_first_operation"]
+[connection signal="observation_requested" from="Village/VillagePump/Interactable" to="Player/Hud" method="show_observation"]
