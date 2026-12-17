@@ -27,6 +27,7 @@ signal pause_requested
 
 @onready var pivot: OrbitCamera = $CameraPivot
 @onready var perspective: PlayerPerspective = $Perspective
+@onready var seating: BenchSession = $Seating
 var dave: DavePresentation
 var _grace: float = 0.0
 var _queued: float = 0.0
@@ -59,6 +60,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if seating.active():
+		_queued = 0.0
+		_grace = 0.0
+		seating.advance(delta, walk_speed, sprint_speed)
+		return
 	var gravity: Vector3 = get_gravity()
 	var grounded: bool = is_on_floor()
 	var pressed: bool = Input.is_action_just_pressed(&"jump")

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/bollard.glb" id="iron"]
+
+[sub_resource type="CylinderShape3D" id="body"]
+height = 0.85
+radius = 0.162
+
+[node name="Bollard" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("iron")]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("body")

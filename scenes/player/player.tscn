@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
 
 [ext_resource type="Script" path="res://scenes/player/interaction_ray.gd" id="ray"]
+[ext_resource type="Script" path="res://scenes/player/bench_session.gd" id="seating"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/gameplay_hud.tscn" id="hud"]
 
 [ext_resource type="Script" path="res://scripts/resources/tool_definition.gd" id="definition"]
@@ -76,6 +77,9 @@ tools = Array[ExtResource("definition")]([ExtResource("adjustable_spanner"), Ext
 ray = NodePath("../CameraPivot/Camera3D/InteractionRay")
 presentation = NodePath("../CameraPivot/Camera3D/ToolPresentation")
 
+[node name="Seating" type="Node" parent="."]
+script = ExtResource("seating")
+
 [node name="RepairInput" type="Node" parent="." node_paths=PackedStringArray("tools")]
 script = ExtResource("repair_input")
 tools = NodePath("../ToolController")
@@ -83,6 +87,7 @@ tools = NodePath("../ToolController")
 [node name="Hud" parent="." instance=ExtResource("hud")]
 
 [connection signal="repair_view_changed" from="Perspective" to="Hud" method="repair_view"]
+[connection signal="inventory_visibility_changed" from="Seating" to="Hud" method="set_inventory_visible"]
 [connection signal="distance_adjusted" from="CameraPivot" to="Hud" method="show_camera_distance"]
 [connection signal="tool_hint" from="RepairInput" to="Hud" method="hint_tool"]
 [connection signal="step_finished" from="RepairInput" to="Hud/Layout/Crosshair" method="finish"]

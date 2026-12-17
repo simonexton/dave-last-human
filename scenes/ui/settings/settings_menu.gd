@@ -26,6 +26,7 @@ func _ready() -> void:
 	_section(left, "Display")
 	_field(left, "fullscreen", "Fullscreen")
 	_field(left, "vsync", "VSync")
+	_field(left, "night_mode", "Night Mode")
 	_field(left, "hud", "HUD scale")
 	_section(right, "Controls")
 	_field(right, "sensitivity", "Mouse sensitivity")
@@ -111,6 +112,7 @@ func _populate(source: Dictionary[String, int]) -> void:
 		_refresh(key)
 	Preferences.preview_audio(draft)
 	Preferences.preview_camera(draft["camera_distance"])
+	Preferences.night_mode_previewed.emit(bool(draft["night_mode"]))
 
 
 func _refresh(key: String) -> void:
@@ -166,6 +168,8 @@ func _preview(active: bool) -> void:
 func _cycle(key: String) -> void:
 	draft[key] = (draft[key] + 1) % (Preferences.bounds(key).y + 1)
 	_refresh(key)
+	if key == "night_mode":
+		Preferences.night_mode_previewed.emit(bool(draft[key]))
 	clicked.emit()
 
 
@@ -178,6 +182,7 @@ func restore() -> void:
 func cancel() -> void:
 	Preferences.preview_audio(Preferences.values)
 	Preferences.preview_camera(Preferences.values["camera_distance"])
+	Preferences.night_mode_previewed.emit(bool(Preferences.values["night_mode"]))
 	closed.emit()
 
 

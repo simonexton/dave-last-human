@@ -48,7 +48,7 @@ func configure(height: float, fov: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or tools.ray.seating.active():
 		return
 	if _repair and (event.is_action_pressed(&"release_mouse") or event.is_action_pressed(&"exit_repair")):
 		# Only a deliberate exit to third person can carry a reaction out.
@@ -155,7 +155,7 @@ func _personality(delta: float) -> void:
 	_complaint_wait = maxf(0.0, _complaint_wait - delta)
 	var scripted: bool = encounter != null and encounter.stage not in [Encounter.Stage.WAITING, Encounter.Stage.DONE]
 	var still: bool = player.is_on_floor() and player.get_real_velocity().length() <= 0.08
-	var available: bool = still and not scripted and not SceneFade.busy and not _celebration_pending
+	var available: bool = still and not scripted and not SceneFade.busy and not _celebration_pending and not tools.ray.seating.active()
 	var ready_for_pose: bool = available and not _repair and orbit.third_person and _free() and dave.visible and not hud.is_speaking()
 	if _complaint_pending > 0.0:
 		_complaint_pending = maxf(0.0, _complaint_pending - delta)

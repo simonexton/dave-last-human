@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or (ray.seating and ray.seating.active()):
 		return
 	if event is InputEventMouseMotion or not event.is_pressed() or event.is_echo():
 		return
@@ -43,6 +43,18 @@ func _use(target: Interactable) -> void:
 		use_pressed.emit(target)
 		if presentation.try_use():
 			tool_used.emit(equipped.id, target)
+
+
+func stow() -> int:
+	var previous: int = _slot
+	if equipped:
+		_select(-1)
+	return previous
+
+
+func restore(slot: int) -> void:
+	if not equipped and slot >= 0 and slot < tools.size():
+		_select(slot)
 
 
 func _cycle(step: int) -> void:

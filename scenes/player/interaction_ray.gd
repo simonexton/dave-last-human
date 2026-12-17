@@ -16,6 +16,7 @@ signal aim_changed(third: bool, active: bool, point: Vector2)
 var third_person: bool = false
 var suspended: bool = false
 var active_repair: Repairable
+var seating: BenchSession
 var _action: Action = Action.NONE
 var _target: Interactable
 var _step: RepairStepDefinition
@@ -63,12 +64,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	# Only unhandled press edges can arm an action. E never starts tool use.
+	if seating and seating.active():
+		if primary:
+			seating.request_stand()
+		return
 	if primary or _action in [Action.WORLD, Action.RESUME]:
 		_queued = true
 
 
 func current_target() -> Interactable:
-	if suspended:
+	if suspended or (seating and seating.active()):
 		return null
 	var body: Node = get_collider() as Node
 	if body != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -113,6 +118,14 @@ func _aim() -> Interactable:
 
 
 func _physics_process(_delta: float) -> void:
+	if seating and seating.active():
+		_queued = false
+		_target = null
+		_action = Action.NONE
+		var ready_to_stand: bool = seating.seated()
+		_set_prompt("Stand up" if ready_to_stand else "")
+		aim_changed.emit(true, ready_to_stand, get_viewport().get_visible_rect().size * Vector2(0.5, 0.73))
+		return
 	var target: Interactable = _aim()
 	_update_interaction(target)
 	var active: bool = not suspended and not _prompt.is_empty()
@@ -130,6 +143,8 @@ func _resolve(target: Interactable) -> Action:
 			return Action.REPAIR
 		return Action.NONE
 	if target and target.enabled:
+		if target is BenchSeat and (not seating or not seating.can_start(target as BenchSeat)):
+			return Action.NONE
 		if target.repair and target.repair.current_step():
 			return Action.RESUME
 		if target.is_available():
@@ -165,7 +180,7 @@ func _update_interaction(target: Interactable) -> void:
 		Action.RESUME:
 			_set_prompt(target.repair.definition.repair_prompt)
 		Action.WORLD:
-			_set_prompt("%s %s" % [target.verb, target.display_name.to_lower()])
+			_set_prompt(target.verb if target is BenchSeat else "%s %s" % [target.verb, target.display_name.to_lower()])
 		_:
 			_set_prompt("")
 
@@ -174,6 +189,9 @@ func _interact(target: Interactable, action: Action) -> void:
 	interaction_started.emit()
 	var point: Vector3 = get_collision_point()
 	if action == Action.WORLD:
+		if target is BenchSeat:
+			seating.begin(target as BenchSeat)
+			return
 		var line: String = target.interact(_previous_line)
 		if not line.is_empty():
 			_previous_line = line

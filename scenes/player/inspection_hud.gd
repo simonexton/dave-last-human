@@ -35,6 +35,7 @@ var _observation: String = ""
 var _marker: Tween
 var _toast: Tween
 var _distance_fade: Tween
+var _inventory_fade: Tween
 var _third: bool = false
 var _show_marker: bool = true
 var _empty_hand: ToolSlot = ToolSlot.new()
@@ -97,6 +98,17 @@ func _resize() -> void:
 		item.offset_bottom = -bottom_margin - slot_size - 32
 		item.reset_size()
 	_fit_subtitle()
+
+
+func set_inventory_visible(shown: bool) -> void:
+	if _inventory_fade:
+		_inventory_fade.kill()
+	var alpha: float = 1.0 if shown else 0.0
+	if reduced_motion:
+		bar.modulate.a = alpha
+		return
+	_inventory_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_inventory_fade.tween_property(bar, "modulate:a", alpha, FADE_TIME)
 
 
 func repair_view(active: bool) -> void:

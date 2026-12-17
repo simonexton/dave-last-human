@@ -139,7 +139,7 @@ Reserve collision layers for world geometry, player, interactables and optional 
 
 ### Blender → Godot asset pipeline
 
-- Dave’s visible character is a replaceable presentation scene. A future rigged Blender GLB will replace the primitive model and procedural poses. Preserve the ground origin, motion inputs and hand sockets so camera control, movement, targeting and repair progress remain independent of the rig.
+- Dave’s presentation scene owns the visual mesh, animation playback and hand sockets. Preserve V2’s 65-bone skeleton, names, hierarchy, rest pose and animation bindings. Keep new clips in separate animation resources. Gameplay uses the presentation interface and remains independent of mesh topology and materials. The planned V3 visual mesh should bind to V2 and retain the ground origin, scale and tool attachments.
 - Metric units, unit scale 1.0; **1 Blender unit = 1 metre in Godot**. Author to real-world scale with stylised proportions. Validate against a 1 m reference cube and player proxy (proposed eye height 1.65 m).
 - Apply rotation and scale before export where appropriate; preserve intentional pivots (hinges, wheels, handles). Blender is Z-up; glTF export handles coordinate conversion to Godot’s Y-up. Check forward direction in-engine; do not add compensating rotations blindly.
 - Export runtime models as glTF 2.0 binary `.glb`, with required textures/materials and animation clips. Keep editable `.blend` sources outside the Godot import tree (or in a directory containing `.gdignore`). Do not rely on live Blender imports for builds.

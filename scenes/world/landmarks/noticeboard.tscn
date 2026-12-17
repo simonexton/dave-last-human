@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/noticeboard.glb" id="board"]
+
+[sub_resource type="BoxShape3D" id="post"]
+size = Vector3(0.165, 0.89, 0.185)
+
+[sub_resource type="BoxShape3D" id="frame"]
+size = Vector3(1.39, 0.85, 0.21)
+
+[sub_resource type="BoxShape3D" id="roof"]
+size = Vector3(1.61, 0.28, 0.74)
+
+[sub_resource type="BoxShape3D" id="ridge"]
+size = Vector3(1.5, 0.2, 0.32)
+
+[node name="Noticeboard" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("board")]
+
+[node name="LeftPost" type="CollisionShape3D" parent="."]
+position = Vector3(-0.61, 0.445, 0)
+shape = SubResource("post")
+
+[node name="RightPost" type="CollisionShape3D" parent="."]
+position = Vector3(0.61, 0.445, 0)
+shape = SubResource("post")
+
+[node name="Frame" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.315, 0)
+shape = SubResource("frame")
+
+[node name="Roof" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.88, 0)
+shape = SubResource("roof")
+
+[node name="Ridge" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.11, 0)
+shape = SubResource("ridge")
+
+[node name="NoticeSurface" type="Marker3D" parent="."]
+position = Vector3(0, 1.385, 0.009244)
+metadata/usable_size = Vector2(0.95, 0.55)
+
+[node name="Notices" type="Node3D" parent="NoticeSurface"]
+position = Vector3(0, 0, 0.002)
+
+[node name="InspectTarget" type="Marker3D" parent="NoticeSurface"]
+
+[node name="InspectPoint" type="Marker3D" parent="NoticeSurface"]
+position = Vector3(0, 0, 0.8)

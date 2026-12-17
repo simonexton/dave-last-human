@@ -2,12 +2,13 @@ extends Node
 
 signal changed
 signal camera_distance_previewed(metres: float)
+signal night_mode_previewed(enabled: bool)
 
 const PATH: String = "user://settings.cfg"
 const BUSES: Array[StringName] = [&"Master", &"SFX", &"Ambience", &"UI"]
 const DEFAULTS: Dictionary[String, int] = {
 	"Master": 100, "SFX": 100, "Ambience": 100, "UI": 100,
-	"fullscreen": 0, "vsync": 1, "hud": 100,
+	"fullscreen": 0, "vsync": 1, "hud": 100, "night_mode": 0,
 	"sensitivity": 100, "camera_distance": 35, "invert": 0, "hints": 1,
 	"reduced": 0, "size": 1, "subtitles": 1
 }
@@ -68,6 +69,7 @@ func commit(draft: Dictionary[String, int]) -> bool:
 func _apply() -> void:
 	preview_audio(values)
 	preview_camera(values["camera_distance"])
+	night_mode_previewed.emit(bool(values["night_mode"]))
 	if DisplayServer.get_name() != "headless":
 		var fullscreen: bool = DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 		if fullscreen != bool(values["fullscreen"]):

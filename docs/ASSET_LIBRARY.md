@@ -124,5 +124,10 @@ Follow the [end-to-end workflow](../../Art/Docs/Workflow.md). For playable reque
 | Duct tape | [Stage 2.7 Tripo roll](../../Art/Tools/DuctTape/INDEX.md) | 1,518 triangles, 3 × 1K runtime textures | Both views, movement, tool switching and pump | Pending | Awaiting player approval |
 | Digestive biscuit | [Stage 2.7 Tripo candidate](../../Art/Tools/Biscuit/INDEX.md) | Original 1,898 triangles, 3 × 1K maps | Both views, movement and tool switching | Pending | Awaiting player approval |
 | Red telephone box | [2.9.1 Tripo exterior](../../Art/Environment/TelephoneBox/INDEX.md) | 11,065 triangles, 3 × 2K runtime textures | Village Green, four approaches and camera | Pending | Awaiting player approval |
+| Pillar postbox | [2.9.2 Tripo exterior](../../Art/Environment/PostBox/INDEX.md) | 3,722 triangles, 3 × 1K runtime textures | Eight approaches, camera and Nigel circuit | Pending | Awaiting player approval |
+| Victorian street lamp | [2.9.3 Tripo lamp](../../Art/Environment/StreetLamp/INDEX.md) | 4,614 triangles, 3 × 1K runtime textures | Five temporary placements, independent glass and light, collision and Nigel circuit | Pending | Awaiting player approval |
+| Cast-iron bollard | [2.9.4 Tripo bollard](../../Art/Environment/Bollard/INDEX.md) | 1,150 triangles, 3 × 1K runtime textures | Two temporary placements, shared resources, cylinder collision and Nigel circuit | Pending | Awaiting player approval |
+| Wooden village bench | [2.9.5a Tripo bench](../../Art/Environment/Bench/INDEX.md) | 4,670 triangles, 3 × 2K runtime textures | West Green, [2.9.5b sitting](../../Art/Characters/Dave/INDEX.md), collision and Nigel circuit | Pending | Awaiting player approval |
+| Village noticeboard | [2.9.6 Tripo board](../../Art/Environment/Noticeboard/INDEX.md) | 5,858 triangles, 3 × 2K runtime textures | Temporary north Green placement, blank cork, local markers, day/night and collision checks | Pending | Awaiting player approval |
 | Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
 | Oak A | Pending | — | One and twenty instances | Pending | Planned |

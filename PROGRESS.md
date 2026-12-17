@@ -6,7 +6,21 @@ Playable Milestone 1 greybox. [Art](../Art/START_HERE.md) · [Workspace](../Dave
 
 Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await review.**
 
+Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/Characters/Dave/INDEX.md) remains the compatibility baseline for all animation work.
+
 ## Completed Phases
+
+- **Stage 2.9.6 [village noticeboard](../Art/Environment/Noticeboard/INDEX.md) live for F5 review.** One temporary board faces the Green north of the pump. Blank 950 × 550 mm cork area with local mounting and inspection markers. No interaction or story content. Rendered checks covered day and night visibility, 12 camera and collision approaches, Nigel route clearance on both sides and bench use. Visual approval pending.
+
+- **Stage 2.9.5b [sitting and standing](../Art/Characters/Dave/INDEX.md) passed initial review.** The [bench](../Art/Environment/Bench/INDEX.md) west of the pump now fades the inventory while seated and keeps Stand up visible. The seated orbit excludes the occupied bench from long camera sweeps and limits low views to keep clear of the ground. Dave stayed visible in 1,296 automated views at 2.5, 3.5 and 5.5 m. Rechecked the natural 15–30 s thoughtful variation, repeated sitting, pause, tool restoration and restart. Left-click, move or press Space to stand. The thoughtful pose now brings the right elbow within 0.6–2.5 mm of the thigh during the hold, preserving hand placement and all other clips. Automated gameplay confirmed the natural variation, return to idle and standing. Camera, HUD and elbow refinements await F5 review.
+
+- **Stage 2.9.5a [wooden bench](../Art/Environment/Bench/INDEX.md) live for F5 review.** One temporary bench faces the pump from the western Green. Four local markers reserve future seating and inspection. The seat centre is 450 mm high. No new actions or prompts. Rendered tests covered day and night states, approach space, eight camera and collision angles, pump repair and Nigel following around the bench. One headless shutdown reported leaked objects, absent on repeat. Review timber joints and the raised front edge in F5.
+
+- **Stage 2.9.4 [cast-iron bollard](../Art/Environment/Bollard/INDEX.md) live for F5 review.** Two temporary instances on the Green between the pump and telephone box share one mesh and material. Checked ground contact, day and night lighting states, eight collision and camera approaches, pump operation and a walking circuit with Nigel. Review the gold band and weathering under both lighting profiles.
+
+- **Stage 2.9.3 [Victorian street lamps](../Art/Environment/StreetLamp/INDEX.md) and Night Mode live for F5 review.** Five temporary placements from the campsite to the Green. Both settings menus preview a 1.8 s transition, instantaneous with reduced motion. Apply saves the choice, Cancel restores it. Daylight remains the default. Rendered checks passed for restart, rapid reversal, independent lamps, eight camera and collision approaches, tools, pump repair and a circuit with Nigel. Review night readability and warmth in F5. No clock or power gameplay.
+
+- **Stage 2.9.2 [postbox](../Art/Environment/PostBox/INDEX.md) live for F5 review.** The static pillar box stands on the eastern edge of the Green near Apple Cottage, 5.63 m north of the telephone box. It has a cylindrical collider and a letter slot marker with no interaction. The rendered game passed eight approach and camera checks, pump operation, recruitment and a circuit with Nigel. Check the weathered red finish and sightlines in F5.
 
 - **Nigel pump-arrival fix awaiting F5 review on Mac.** Restored Main's missing first-operation and observation signal connections. Repair still requires a separate pump test; Nigel arrives after Dave's running-water line. Mac Godot 4.8 headless regression passed through menu Play, repair, operation, delayed arrival, the full approach, repeat use without duplication and fresh-session reset. Rendered launch was declined, so visual F5 verification remains outstanding. Headless startup reported a macOS certificate warning and shutdown reported two leaked ObjectDB instances.
 

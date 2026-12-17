@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/bench.glb" id="wood"]
+[ext_resource type="Script" path="res://scenes/world/landmarks/bench_seat.gd" id="seat_action"]
+
+[sub_resource type="BoxShape3D" id="seat"]
+size = Vector3(1.45, 0.15, 0.43)
+
+[sub_resource type="BoxShape3D" id="lip"]
+size = Vector3(1.45, 0.18, 0.055)
+
+[sub_resource type="BoxShape3D" id="back"]
+size = Vector3(1.45, 0.49, 0.095)
+
+[sub_resource type="BoxShape3D" id="arm"]
+size = Vector3(0.15, 0.12, 0.55)
+
+[sub_resource type="BoxShape3D" id="front_leg"]
+size = Vector3(0.12, 0.59, 0.12)
+
+[sub_resource type="BoxShape3D" id="rear_post"]
+size = Vector3(0.12, 0.99, 0.12)
+
+[node name="Bench" type="StaticBody3D"]
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("seat_action")
+display_name = "Bench"
+verb = "Sit down"
+repeat_cooldown = 0.0
+
+[node name="Model" parent="." instance=ExtResource("wood")]
+
+[node name="Seat" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0.005)
+shape = SubResource("seat")
+
+[node name="FrontRail" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.39, 0.2475)
+shape = SubResource("lip")
+
+[node name="Backrest" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.695, -0.266)
+rotation = Vector3(-0.06, 0, 0)
+shape = SubResource("back")
+
+[node name="LeftArm" type="CollisionShape3D" parent="."]
+position = Vector3(-0.735, 0.63, 0.05)
+rotation = Vector3(0.08, 0, 0)
+shape = SubResource("arm")
+
+[node name="RightArm" type="CollisionShape3D" parent="."]
+position = Vector3(0.735, 0.63, 0.05)
+rotation = Vector3(0.08, 0, 0)
+shape = SubResource("arm")
+
+[node name="LeftFrontLeg" type="CollisionShape3D" parent="."]
+position = Vector3(-0.735, 0.295, 0.225)
+shape = SubResource("front_leg")
+
+[node name="RightFrontLeg" type="CollisionShape3D" parent="."]
+position = Vector3(0.735, 0.295, 0.225)
+shape = SubResource("front_leg")
+
+[node name="LeftRearPost" type="CollisionShape3D" parent="."]
+position = Vector3(-0.72, 0.495, -0.255)
+rotation = Vector3(-0.04, 0, 0)
+shape = SubResource("rear_post")
+
+[node name="RightRearPost" type="CollisionShape3D" parent="."]
+position = Vector3(0.72, 0.495, -0.255)
+rotation = Vector3(-0.04, 0, 0)
+shape = SubResource("rear_post")
+
+[node name="SeatPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.45, 0.04)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="ApproachPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.68)
+
+[node name="FacingPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.45, 1.04)
+
+[node name="InspectPoint" type="Marker3D" parent="."]
+position = Vector3(0, 1.25, 1.45)
+rotation = Vector3(-0.217, 0, 0)

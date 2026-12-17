@@ -10,6 +10,11 @@
 [ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall.tscn" id="stone_wall"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/postbox.tscn" id="postbox"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/street_lamp.tscn" id="street_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/bollard.tscn" id="bollard"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/bench.tscn" id="bench"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/noticeboard.tscn" id="noticeboard"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
 
@@ -280,6 +285,44 @@ transform = Transform3D(0.9286646, 0, -0.37092048, 0, 1, 0, 0.37092048, 0, 0.928
 
 [node name="TelephoneBox" parent="." unique_id=849909949 instance=ExtResource("telephone_box")]
 transform = Transform3D(0.18964083, 0, -0.98185354, 0, 1, 0, 0.98185354, 0, 0.18964083, 6.55, 0, -3.58)
+
+[node name="PostBox" parent="." instance=ExtResource("postbox")]
+position = Vector3(6.9, 0.007, -9.2)
+rotation = Vector3(0, -1.15, 0)
+
+[node name="Noticeboard" parent="." instance=ExtResource("noticeboard")]
+position = Vector3(1.85, 0.007, -13.45)
+rotation = Vector3(0, -0.24, 0)
+
+[node name="Bench" parent="." instance=ExtResource("bench")]
+position = Vector3(-4.85, 0.007, -9.6)
+rotation = Vector3(0, 1.03, 0)
+
+[node name="Bollards" type="Node3D" parent="."]
+
+[node name="South" parent="Bollards" instance=ExtResource("bollard")]
+position = Vector3(2.25, 0.007, -3.2)
+rotation = Vector3(0, 1.2, 0)
+
+[node name="East" parent="Bollards" instance=ExtResource("bollard")]
+position = Vector3(4.65, 0.007, -5.45)
+
+[node name="StreetLamps" type="Node3D" parent="."]
+
+[node name="Campsite" parent="StreetLamps" instance=ExtResource("street_lamp")]
+position = Vector3(3, 0, 29.6)
+
+[node name="Lane" parent="StreetLamps" instance=ExtResource("street_lamp")]
+position = Vector3(5.75, 0, 17.5)
+
+[node name="Bend" parent="StreetLamps" instance=ExtResource("street_lamp")]
+position = Vector3(-1.95, 0, 3.35)
+
+[node name="Green" parent="StreetLamps" instance=ExtResource("street_lamp")]
+position = Vector3(-3.15, 0.007, -6.5)
+
+[node name="Cottage" parent="StreetLamps" instance=ExtResource("street_lamp")]
+position = Vector3(4.6, 0.007, -8.1)
 
 [node name="Campervan" parent="." unique_id=1794006599 instance=ExtResource("campervan")]
 transform = Transform3D(0.96638995, 0, 0.25708055, 0, 1, 0, -0.25708055, 0, 0.96638995, -3.75, 0, 26)

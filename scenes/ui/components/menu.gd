@@ -1,6 +1,11 @@
 extends CanvasLayer
 
 const LOGO: PackedScene = preload("res://scenes/ui/components/game_logo.tscn")
+const MENU_BUTTONS: Dictionary[StringName, JoyButton] = {
+	&"ui_accept": JOY_BUTTON_A, &"ui_cancel": JOY_BUTTON_B,
+	&"ui_up": JOY_BUTTON_DPAD_UP, &"ui_down": JOY_BUTTON_DPAD_DOWN,
+	&"ui_left": JOY_BUTTON_DPAD_LEFT, &"ui_right": JOY_BUTTON_DPAD_RIGHT,
+}
 static var last_line: String = ""
 
 @export var in_game: bool = false
@@ -39,6 +44,14 @@ var _speech: Tween
 
 
 func _ready() -> void:
+	# Some builds supply keyboard-only UI defaults. Keep existing pad bindings.
+	for action: StringName in MENU_BUTTONS:
+		if InputMap.action_get_events(action).any(func(e: InputEvent) -> bool: return e is InputEventJoypadButton):
+			continue
+		var button: InputEventJoypadButton = InputEventJoypadButton.new()
+		button.device = -1
+		button.button_index = MENU_BUTTONS[action]
+		InputMap.action_add_event(action, button)
 	SceneFade.quit_requested.connect(_window_close)
 	settings.closed.connect(_back)
 	settings.clicked.connect(_click)

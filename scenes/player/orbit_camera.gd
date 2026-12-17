@@ -24,6 +24,8 @@ const REPEAT_INTERVAL: float = 0.065
 @onready var camera: Camera3D = $Camera3D
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 var third_person: bool = false
+var seat_offset: Vector3 = Vector3.ZERO
+var _seated: bool = false
 var transitioning: bool = false
 var distance: float
 var _target_distance: float
@@ -57,6 +59,15 @@ func configure(height: float, fov: float, third: bool) -> void:
 	rotation.x = deg_to_rad(initial_pitch) if third else 0.0
 	position.y = target_height if third else height
 	camera.fov = orbit_fov if third else fov
+
+
+func set_occupied_bench(bench: StaticBody3D) -> void:
+	# The backrest and arms are part of the subject. Sweeping through them
+	# would retract the camera into Dave and trigger his close-camera fade.
+	_seated = bench != null
+	_probe.exclude = [player.get_rid()]
+	if bench:
+		_probe.exclude = [player.get_rid(), bench.get_rid()]
 
 
 func _preview_distance(metres: float) -> void:
@@ -148,7 +159,7 @@ func _physics_process(delta: float) -> void:
 		player.rotate_y(turn.x)
 		rotation.x = _limit(rotation.x + turn.y)
 	var weight: float = smoothstep(0.0, 1.0, _fraction)
-	position.y = lerpf(_eye_height, target_height, weight)
+	position = Vector3.UP * lerpf(_eye_height, target_height, weight) + player.global_basis.inverse() * seat_offset
 	camera.fov = lerpf(_first_fov, orbit_fov, weight)
 	if weight == 0.0:
 		distance = _target_distance
@@ -163,11 +174,24 @@ func _position_arm(delta: float, weight: float) -> void:
 		distance = _target_distance
 	else:
 		distance = lerpf(distance, _target_distance, 1.0 - exp(-16.0 * delta))
+	if _seated:
+		# Limit low views by pitch before the ground can collapse the arm.
+		# Use the standing mark as ground level, even while lowering or rising.
+		var drop: float = global_position.y - player.global_position.y - 0.32
+		rotation.x = minf(rotation.x, asin(clampf(drop / distance, 0.0, 1.0)))
 	# Sweep the near plane back from Dave. Retract immediately and ease back out.
 	var arm: Vector3 = Vector3(shoulder_offset, 0, distance) * weight
 	_probe.transform = Transform3D(Basis.IDENTITY, global_position)
 	_probe.motion = global_basis * arm
-	var safe: float = get_world_3d().direct_space_state.cast_motion(_probe)[0]
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var safe: float = space.cast_motion(_probe)[0]
+	if _seated and safe * arm.length() < 1.4:
+		# A wall behind a bench can force the camera inside its footprint.
+		# Restore the bench collision for this sweep only.
+		var exclusions: Array[RID] = _probe.exclude
+		_probe.exclude = [player.get_rid()]
+		safe = space.cast_motion(_probe)[0]
+		_probe.exclude = exclusions
 	_clearance = minf(safe, lerpf(_clearance, safe, 1.0 - exp(-recovery_speed * delta)))
 	camera.position = arm * _clearance
 	arm_changed.emit(camera.position.length())

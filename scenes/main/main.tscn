@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_menu.tscn" id="pause"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://cxdl1x5rracmg" path="res://scenes/world/village/village.tscn" id="village"]
+[ext_resource type="Script" path="res://scenes/world/environment_lighting.gd" id="lighting"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0"]
 sky_top_color = Color(0.23, 0.56, 0.88, 1)
@@ -31,8 +32,10 @@ fog_sky_affect = 0.12
 
 [node name="Main" type="Node3D" unique_id=1539865920]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1305258292]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1305258292 node_paths=PackedStringArray("sun")]
 environment = SubResource("Environment_2")
+script = ExtResource("lighting")
+sun = NodePath("../MorningSun")
 
 [node name="MorningSun" type="DirectionalLight3D" parent="." unique_id=669418988]
 transform = Transform3D(0.5570225, -0.4340904, 0.7080194, 0, 0.8525245, 0.52268726, -0.8304974, -0.29114857, 0.47487536, 0, 10, 0)

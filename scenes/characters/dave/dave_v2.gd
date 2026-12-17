@@ -9,6 +9,12 @@ const DEFAULT_IDLE: StringName = &"standing_relax"
 const RELAX: Animation = preload("res://assets/models/characters/dave/standing_relax.tres")
 const LAUGH: Animation = preload("res://assets/models/characters/dave/laugh.tres")
 const COMPLAIN: Animation = preload("res://assets/models/characters/dave/complain.tres")
+const BENCH_CLIPS: Array[Animation] = [
+	preload("res://assets/models/characters/dave/sit_down.tres"),
+	preload("res://assets/models/characters/dave/sitting_idle.tres"),
+	preload("res://assets/models/characters/dave/sitting_think.tres"),
+	preload("res://assets/models/characters/dave/stand_up.tres"),
+]
 const SECONDARY_IDLE: Array[Animation] = [
 	preload("res://assets/models/characters/dave/stretch.tres"),
 ]
@@ -115,12 +121,50 @@ func _prepare_clips() -> void:
 	library.add_animation(&"laugh", LAUGH)
 	library.add_animation(DEFAULT_IDLE, RELAX)
 	library.add_animation(&"complain", COMPLAIN)
+	for clip: Animation in BENCH_CLIPS:
+		library.add_animation(clip.resource_name, clip)
 	for clip: Animation in SECONDARY_IDLE:
 		library.add_animation(clip.resource_name, clip)
 	for clip: Animation in JUMP_CLIPS:
 		library.add_animation(clip.resource_name, clip)
 	animator.remove_animation_library(&"")
 	animator.add_animation_library(&"", library)
+
+
+func turn_to_sit(start: float, angle: float, progress: float) -> void:
+	# Alternate feet through short arcs. Counter-rotate the planted boot
+	# relative to the pelvis, bending the moving knee for toe clearance.
+	var lead: float = smoothstep(0.0, 0.5, progress)
+	var trail: float = smoothstep(0.5, 1.0, progress)
+	var middle: float = (lead + trail) * 0.5
+	global_rotation.y = start + middle * angle
+	for side: int in 2:
+		var phase: float = lead if (side == 0) == (angle > 0.0) else trail
+		var yaw: Basis = Basis(Vector3.UP, (phase - middle) * angle)
+		var leg: int = skeleton.get_bone_parent(_feet[side])
+		var hip: Transform3D = skeleton.get_bone_global_pose(_thighs[side])
+		var knee: Transform3D = skeleton.get_bone_global_pose(leg)
+		var foot: Transform3D = skeleton.get_bone_global_pose(_feet[side])
+		var target: Vector3 = yaw * foot.origin
+		target.y += 0.018 * sin(PI * phase) * minf(1.0, absf(angle) * 2.0)
+		var axis: Vector3 = target - hip.origin
+		var upper: Vector3 = knee.origin - hip.origin
+		var lower: Vector3 = foot.origin - knee.origin
+		var along: float = (upper.length_squared() - lower.length_squared() + axis.length_squared()) / (2.0 * axis.length())
+		var bend: Vector3 = upper.slide(axis.normalized()).normalized()
+		var thigh: Vector3 = axis.normalized() * along + bend * sqrt(maxf(0.0, upper.length_squared() - along * along))
+		_set_orientation(_thighs[side], Basis(Quaternion(upper.normalized(), thigh.normalized())) * hip.basis)
+		_set_orientation(leg, Basis(Quaternion(lower.normalized(), (axis - thigh).normalized())) * knee.basis)
+		_set_orientation(_feet[side], yaw * foot.basis)
+
+
+func bench_pose(clip: StringName, delta: float) -> float:
+	_play(clip, 1.0)
+	_idle_delay = -1.0
+	animator.advance(delta)
+	if not animator.is_playing():
+		return 1.0
+	return animator.current_animation_position / animator.current_animation_length
 
 
 func update_secondary_idle(delta: float, allowed: bool) -> void:
@@ -235,6 +279,8 @@ func _play(next: StringName, rate: float) -> void:
 		if changing_gait:
 			phase = fposmod(animator.current_animation_position / animator.current_animation_length + 0.5 / CYCLES, 1.0)
 		var blend: float = ground_blend
+		if next == &"stand_up" and _state == &"sitting_think":
+			blend = 0.34
 		if _state == &"jump" or _state == &"fall" or _state.begins_with("jump_"):
 			blend = jump_blend
 		if next == &"jump_start":

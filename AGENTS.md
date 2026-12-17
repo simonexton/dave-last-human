@@ -116,6 +116,13 @@ does not authorise implementation or changes to the existing village.
 
 ## Asset production
 
+- **Dave animation compatibility.** Preserve the existing V2 skeleton, all 65
+  bone names, parent links, rest transforms and existing clip bindings. Retarget
+  incoming motion to V2. Verify against [Dave's rig guidance](../Art/Characters/Dave/INDEX.md)
+  before publishing. Keep visuals, animation data and gameplay independent
+  so the planned V3 visual mesh can use the same rig and actions.
+- Preserve all available original high-resolution models, textures and
+  animation sources. Work from copies and keep runtime derivatives separate.
 - Open [the art dashboard](../Art/START_HERE.md), the relevant asset INDEX.md
   and [the workflow](../Art/Docs/Workflow.md) before asset work. Keep Art outside
   Game. Use Source, References, Blender, Review, Scripts, History and Scratch.
