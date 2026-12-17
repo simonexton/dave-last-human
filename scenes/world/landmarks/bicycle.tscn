@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/bicycle.glb" id="bicycle"]
+
+[sub_resource type="BoxShape3D" id="wheels"]
+size = Vector3(0.22, 0.68, 1.66)
+
+[sub_resource type="BoxShape3D" id="frame"]
+size = Vector3(0.26, 0.28, 1.15)
+
+[sub_resource type="BoxShape3D" id="bars"]
+size = Vector3(0.63, 0.17, 0.3)
+
+[sub_resource type="BoxShape3D" id="stand"]
+size = Vector3(0.22, 0.32, 0.25)
+
+[node name="Bicycle" type="StaticBody3D"]
+
+[node name="Wheels" type="CollisionShape3D" parent="."]
+position = Vector3(-0.04, 0.34, 0)
+shape = SubResource("wheels")
+
+[node name="Frame" type="CollisionShape3D" parent="."]
+position = Vector3(-0.1, 0.82, 0.11)
+shape = SubResource("frame")
+
+[node name="Handlebars" type="CollisionShape3D" parent="."]
+position = Vector3(-0.13, 1.025, -0.215)
+shape = SubResource("bars")
+
+[node name="Stand" type="CollisionShape3D" parent="."]
+position = Vector3(-0.205, 0.16, 0.315)
+shape = SubResource("stand")
+
+[node name="Model" parent="." instance=ExtResource("bicycle")]
+rotation = Vector3(0, 0, 0.12217305)
+
+[node name="SaddlePoint" type="Marker3D" parent="Model/Frame"]
+position = Vector3(0, 0.962, 0.245)
+
+[node name="LeftHandGrip" type="Marker3D" parent="Model/Frame"]
+position = Vector3(-0.2494, 1.062, -0.239)
+
+[node name="RightHandGrip" type="Marker3D" parent="Model/Frame"]
+position = Vector3(0.2494, 1.065, -0.126)
+
+[node name="HeadlampPoint" type="Marker3D" parent="Model/HeadlampGlass"]
+position = Vector3(0, 0, -0.008)
+
+[node name="Kickstand" parent="Model" index="3"]
+rotation_order = 4
+metadata/deployed_x = 0.0
+metadata/retracted_x = -1.1580912
+
+[node name="LeftPedalPoint" type="Marker3D" parent="Model/LeftPedal"]
+position = Vector3(0, 0.0245, 0)
+
+[node name="RightPedalPoint" type="Marker3D" parent="Model/RightPedal"]
+position = Vector3(0, 0.029, 0)
+
+[node name="MountPoint" type="Marker3D" parent="."]
+position = Vector3(-0.86, 0, 0.13)
+
+[node name="InspectPoint" type="Marker3D" parent="."]
+position = Vector3(-1.85, 1.1, -0.66)
+rotation = Vector3(-0.267, -1.913, 0)
+
+[editable path="Model"]

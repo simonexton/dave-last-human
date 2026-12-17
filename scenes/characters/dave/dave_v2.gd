@@ -60,6 +60,7 @@ const LANDING: float = 0.96
 @onready var animator: AnimationPlayer = $Visual/AnimationPlayer
 @onready var skeleton: Skeleton3D = $Visual/Armature/Skeleton3D
 @onready var _mesh: MeshInstance3D = skeleton.find_children("*", "MeshInstance3D", false, false)[0] as MeshInstance3D
+var _close_fade: ShaderMaterial
 var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 var _idle_delay: float = -1.0
 var _idle_cooldown: float = 0.0
@@ -367,4 +368,17 @@ func _adjust_stance(delta: float) -> void:
 
 
 func _apply_fade(amount: float) -> void:
-	_mesh.transparency = amount
+	# Instance transparency would blend the rear arm and backfaces through
+	# the hoodie. Only override the V2 surface during a partial fade.
+	if amount <= 0.0 or amount >= 1.0:
+		_mesh.material_override = null
+		return
+	if not _close_fade:
+		var source: StandardMaterial3D = _mesh.get_active_material(0) as StandardMaterial3D
+		_close_fade = ShaderMaterial.new()
+		_close_fade.shader = preload("res://scenes/characters/dave/close_fade.gdshader")
+		_close_fade.set_shader_parameter(&"colour_map", source.albedo_texture)
+		_close_fade.set_shader_parameter(&"normal_map", source.normal_texture)
+		_close_fade.set_shader_parameter(&"roughness_metallic", source.roughness_texture)
+	_close_fade.set_shader_parameter(&"fade", amount)
+	_mesh.material_override = _close_fade

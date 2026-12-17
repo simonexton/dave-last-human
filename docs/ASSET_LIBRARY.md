@@ -50,7 +50,7 @@ Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an
 
 ### Lane and green · Plates 01, 02, 05 and 06
 
-- [ ] `lane_surface` — compacted gravel, worn centre, quieter verges and bend transitions.
+- [x] `lane_surface` — [2.10.1 VillageGrass and GoldenGravel](../../Art/Environment/GroundSurfaces/INDEX.md) share world-space scaling and a route mask. Live for player review.
 - [ ] `pump_body` — green casting, spout and brass bands. Preserve the existing outlet marker.
 - [ ] `pump_working_parts` — separate bolt, pivot, lever, wooden grip, grime and removable web patches.
 - [ ] `pump_trough` — hollow limestone rim, water plane and duck access. Test splash and fill positions.
@@ -129,5 +129,11 @@ Follow the [end-to-end workflow](../../Art/Docs/Workflow.md). For playable reque
 | Cast-iron bollard | [2.9.4 Tripo bollard](../../Art/Environment/Bollard/INDEX.md) | 1,150 triangles, 3 × 1K runtime textures | Two temporary placements, shared resources, cylinder collision and Nigel circuit | Pending | Awaiting player approval |
 | Wooden village bench | [2.9.5a Tripo bench](../../Art/Environment/Bench/INDEX.md) | 4,670 triangles, 3 × 2K runtime textures | West Green, [2.9.5b sitting](../../Art/Characters/Dave/INDEX.md), collision and Nigel circuit | Pending | Awaiting player approval |
 | Village noticeboard | [2.9.6 Tripo board](../../Art/Environment/Noticeboard/INDEX.md) | 5,858 triangles, 3 × 2K runtime textures | Temporary north Green placement, blank cork, local markers, day/night and collision checks | Pending | Awaiting player approval |
+| Village fingerpost | [2.9.7 Tripo fingerpost](../../Art/Environment/Fingerpost/INDEX.md) | 2,846 triangles, 3 × 1K runtime textures | Southwest Green, two independent arrows, four lettering faces, day/night and collision checks | Pending | Awaiting player approval |
+| Traditional litter bin | [2.9.8 Tripo bin](../../Art/Environment/LitterBin/INDEX.md) | 3,624 triangles, 3 × 1K runtime textures | Northwest Green, lined opening, day/night visibility, collision and route checks | Pending | Awaiting player approval |
+| Wooden barrel planter | [2.9.9 Tripo planter](../../Art/Environment/BarrelPlanter/INDEX.md) | 2,776 barrel + 448 optional soil triangles, 3 × 1K maps | East Green, empty and filled, day/night visibility, collision and route clearance | Pending | Awaiting player approval |
+| Vintage bicycle | [2.9.10 Tripo bicycle](../../Art/Environment/Bicycle/INDEX.md) | 20,107 triangles, 3 × 2K maps | West Green, 28 spokes per wheel, parked contact, folding stand, day/night and collision checks | Pending | Awaiting player approval |
+| Village stocks | [2.9.11 Tripo stocks](../../Art/Environment/VillageStocks/INDEX.md) | 4,648 triangles, 3 × 2K maps | North Green, level feet, clear openings, static collision and inspection markers | Pending | Awaiting player approval |
+| Village memorial | [2.9.12 Tripo memorial](../../Art/Environment/Memorial/INDEX.md) | 8,571 triangles, 2 × 4K and 1 × 1K | West verge, 290 × 230 mm lettering area, static collision and inspection markers | Pending | Awaiting player approval |
 | Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
 | Oak A | Pending | — | One and twenty instances | Pending | Planned |

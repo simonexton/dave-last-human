@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/barrel_planter.glb" id="barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/barrel_soil.glb" id="soil"]
+
+[sub_resource type="CylinderShape3D" id="base"]
+radius = 0.312
+height = 0.24
+
+[sub_resource type="CylinderShape3D" id="rim"]
+radius = 0.347
+height = 0.255
+
+[node name="BarrelPlanter" type="StaticBody3D"]
+
+[node name="Barrel" parent="." instance=ExtResource("barrel")]
+
+[node name="Base" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.12, 0)
+shape = SubResource("base")
+
+[node name="Rim" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3675, 0)
+shape = SubResource("rim")
+
+[node name="Soil" parent="." instance=ExtResource("soil")]
+position = Vector3(0, 0.455, 0)
+
+[node name="PlantAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 0.455, 0)
+metadata/usable_diameter = 0.584
+
+[node name="Plants" type="Node3D" parent="PlantAnchor"]

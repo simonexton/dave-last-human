@@ -3,10 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/campervan/campervan.tscn" id="campervan"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/cottage.tscn" id="cottage"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/crate.tscn" id="crate"]
-[ext_resource type="Material" path="res://assets/materials/grass.tres" id="grass"]
-[ext_resource type="Material" path="res://assets/materials/green.tres" id="green"]
+[ext_resource type="Material" path="res://assets/materials/ground/village_ground.tres" id="ground"]
 [ext_resource type="Material" path="res://assets/materials/hill.tres" id="hill"]
-[ext_resource type="Material" path="res://assets/materials/lane.tres" id="lane"]
 [ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall.tscn" id="stone_wall"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
@@ -15,11 +13,17 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/bollard.tscn" id="bollard"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/bench.tscn" id="bench"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/noticeboard.tscn" id="noticeboard"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/fingerpost.tscn" id="fingerpost"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/litter_bin.tscn" id="litter_bin"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/barrel_planter.tscn" id="barrel_planter"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/bicycle.tscn" id="bicycle"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_stocks.tscn" id="stocks"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/memorial.tscn" id="memorial"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
-material = ExtResource("grass")
+material = ExtResource("ground")
 size = Vector3(100, 0.5, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
@@ -32,15 +36,15 @@ size = Vector3(0.5, 11, 101)
 size = Vector3(100, 11, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 19.04)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 5.07587)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 top_radius = 2.2
 bottom_radius = 2.2
 height = 0.012
@@ -48,55 +52,55 @@ radial_segments = 32
 rings = 1
 
 [sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 7.40817)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 4.04125)
 
 [sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 3.20228)
 
 [sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 10.67015)
 
 [sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 5.04)
 
 [sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 5.42516)
 
 [sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 7.04)
 
 [sub_resource type="BoxMesh" id="BoxMesh_14"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 7.85025)
 
 [sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 10.85665)
 
 [sub_resource type="BoxMesh" id="BoxMesh_16"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 5.87095)
 
 [sub_resource type="BoxMesh" id="BoxMesh_17"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 6.12276)
 
 [sub_resource type="BoxMesh" id="BoxMesh_18"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 size = Vector3(4.4, 0.012, 10.08988)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_19"]
-material = ExtResource("green")
+material = ExtResource("ground")
 top_radius = 7.6
 bottom_radius = 7.6
 height = 0.01
@@ -104,7 +108,7 @@ radial_segments = 48
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_20"]
-material = ExtResource("lane")
+material = ExtResource("ground")
 top_radius = 1.63
 bottom_radius = 1.63
 height = 0.014
@@ -289,6 +293,30 @@ transform = Transform3D(0.18964083, 0, -0.98185354, 0, 1, 0, 0.98185354, 0, 0.18
 [node name="PostBox" parent="." instance=ExtResource("postbox")]
 position = Vector3(6.9, 0.007, -9.2)
 rotation = Vector3(0, -1.15, 0)
+
+[node name="Memorial" parent="." instance=ExtResource("memorial")]
+position = Vector3(-13, 0, -12.9)
+rotation = Vector3(0, 1.42, 0)
+
+[node name="VillageStocks" parent="." instance=ExtResource("stocks")]
+position = Vector3(-0.55, 0.007, -11.55)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Bicycle" parent="." instance=ExtResource("bicycle")]
+position = Vector3(-6.15, 0.007, -6.75)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="BarrelPlanter" parent="." instance=ExtResource("barrel_planter")]
+position = Vector3(3.08, 0.007, -10.26)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="LitterBin" parent="." instance=ExtResource("litter_bin")]
+position = Vector3(-2.78, 0.007, -12.35)
+rotation = Vector3(0, 0.36, 0)
+
+[node name="Fingerpost" parent="." instance=ExtResource("fingerpost")]
+position = Vector3(-3.45, 0.007, -3.65)
+rotation = Vector3(0, 0.32, 0)
 
 [node name="Noticeboard" parent="." instance=ExtResource("noticeboard")]
 position = Vector3(1.85, 0.007, -13.45)

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/memorial.glb" id="stone"]
+
+[sub_resource type="BoxShape3D" id="base"]
+size = Vector3(1.085, 0.27, 0.974)
+
+[sub_resource type="BoxShape3D" id="middle"]
+size = Vector3(0.92, 0.19, 0.824)
+
+[sub_resource type="BoxShape3D" id="upper"]
+size = Vector3(0.756, 0.19, 0.674)
+
+[sub_resource type="ConvexPolygonShape3D" id="shaft"]
+points = PackedVector3Array(-0.32, 0.65, -0.30, 0.32, 0.65, -0.30, -0.32, 0.65, 0.29, 0.32, 0.65, 0.29, -0.172, 1.59, -0.165, 0.172, 1.59, -0.165, -0.172, 1.59, 0.155, 0.172, 1.59, 0.155, 0, 1.72, 0)
+
+[node name="Memorial" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("stone")]
+
+[node name="Base" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.135, 0)
+shape = SubResource("base")
+
+[node name="MiddleStep" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.365, 0)
+shape = SubResource("middle")
+
+[node name="UpperStep" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.555, -0.008)
+shape = SubResource("upper")
+
+[node name="Shaft" type="CollisionShape3D" parent="."]
+shape = SubResource("shaft")
+
+[node name="PlaquePoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.8775, 0.2645)
+rotation = Vector3(-0.11785, 0, 0)
+metadata/usable_size = Vector2(0.29, 0.23)
+
+[node name="InspectTarget" type="Marker3D" parent="PlaquePoint"]
+
+[node name="InspectPoint" type="Marker3D" parent="PlaquePoint"]
+position = Vector3(0, 0, 0.58)
