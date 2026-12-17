@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/ground/limestone_flags.tres" id="flags"]
+
+[sub_resource type="BoxMesh" id="pavement"]
+material = ExtResource("flags")
+size = Vector3(7.74, 0.018, 2.58)
+
+[node name="LimestonePavement" type="MeshInstance3D"]
+mesh = SubResource("pavement")
+instance_shader_parameters/slab_half_size = Vector2(3.87, 1.29)

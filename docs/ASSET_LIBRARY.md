@@ -51,6 +51,7 @@ Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an
 ### Lane and green · Plates 01, 02, 05 and 06
 
 - [x] `lane_surface` — [2.10.1 VillageGrass and GoldenGravel](../../Art/Environment/GroundSurfaces/INDEX.md) share world-space scaling and a route mask. Live for player review.
+- [x] [2.10.2 stone materials](../../Art/Environment/GroundSurfaces/INDEX.md) — SomersetCobbles, LimestoneFlags and PumpPaving share the ground shader. Temporary examples at Mill Cottage and the pump await F5 review.
 - [ ] `pump_body` — green casting, spout and brass bands. Preserve the existing outlet marker.
 - [ ] `pump_working_parts` — separate bolt, pivot, lever, wooden grip, grime and removable web patches.
 - [ ] `pump_trough` — hollow limestone rim, water plane and duck access. Test splash and fill positions.

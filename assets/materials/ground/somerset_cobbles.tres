@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/ground/ground.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/village_grass.png" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/village_grass_detail.png" id="grass_detail"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/golden_gravel.png" id="gravel"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/golden_gravel_detail.png" id="gravel_detail"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/village_routes.png" id="routes"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/ground/somerset_cobbles.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/somerset_cobbles_detail.png" id="detail"]
+
+[resource]
+resource_name = "SomersetCobbles"
+shader = ExtResource("shader")
+shader_parameter/grass_colour = ExtResource("grass")
+shader_parameter/grass_detail = ExtResource("grass_detail")
+shader_parameter/gravel_colour = ExtResource("gravel")
+shader_parameter/gravel_detail = ExtResource("gravel_detail")
+shader_parameter/routes = ExtResource("routes")
+shader_parameter/surface = 3
+shader_parameter/stone_colour = ExtResource("stone")
+shader_parameter/stone_detail = ExtResource("detail")
+shader_parameter/stone_metres = 1.65
+shader_parameter/stone_normal = 0.66
+shader_parameter/stone_roughness = 0.83
+shader_parameter/stone_blend = 0.46
+shader_parameter/stone_variation = 0.095

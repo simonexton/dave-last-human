@@ -18,7 +18,7 @@ uniform float gravel_normal : hint_range(0.0, 1.0) = 0.48;
 uniform float gravel_roughness : hint_range(0.0, 1.0) = 0.86;
 
 group_uniforms Coverage;
-uniform int surface : hint_enum("Village routes", "VillageGrass", "GoldenGravel") = 0;
+uniform int surface : hint_enum("Village routes", "VillageGrass", "GoldenGravel", "Stone") = 0;
 // R = signed distance in metres encoded over +/-2.5 m. G = verge noise. B = broad variation.
 uniform sampler2D routes : filter_linear_mipmap, repeat_disable;
 uniform vec2 map_origin = vec2(-50.0);
@@ -27,17 +27,38 @@ uniform float blend_metres : hint_range(0.05, 1.0) = 0.44;
 uniform float encroachment : hint_range(0.0, 0.7) = 0.36;
 uniform float variation : hint_range(0.0, 0.5) = 0.18;
 
+group_uniforms Stone;
+uniform sampler2D stone_colour : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_detail : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float stone_metres : hint_range(0.5, 5.0, 0.01) = 1.65;
+uniform vec4 stone_tint : source_color = vec4(1.0);
+uniform float stone_normal : hint_range(0.0, 1.0) = 0.6;
+uniform float stone_roughness : hint_range(0.0, 1.0) = 0.83;
+uniform float stone_blend : hint_range(0.01, 1.0) = 0.25;
+uniform float stone_variation : hint_range(0.0, 0.3) = 0.09;
+// Leave bounds zero for continuous stone in local metres. For overlays,
+// XY is the world XZ centre, ZW the half extents (zero W for a disk).
+instance uniform vec4 stone_bounds = vec4(0.0);
+// Optional local half-size for a worn slab edge on a rectangular module.
+instance uniform vec2 slab_half_size = vec2(0.0);
+varying vec3 local_position;
+varying vec3 local_normal;
+varying vec3 world_side;
+
 varying vec2 ground;
 
 void vertex() {
+	local_position = VERTEX;
+	local_normal = NORMAL;
+	world_side = MODEL_NORMAL_MATRIX * NORMAL;
 	ground = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
 
-void fragment() {
-	vec3 mask = texture(routes, (ground - map_origin) / map_extent).rgb - 0.5;
+void meadow(vec2 pos, out vec3 base, out float rough, out vec2 slope, out vec3 mask) {
+	mask = texture(routes, (pos - map_origin) / map_extent).rgb - 0.5;
 	float patchiness = mask.b * 2.0;
 	// Gradual UV drift breaks up the tile grid without changing scale at mesh joins.
-	vec2 p = ground + vec2(mask.b, mask.g * 0.12) * 0.32;
+	vec2 p = pos + vec2(mask.b, mask.g * 0.12) * 0.32;
 	vec2 guv = p / grass_metres;
 	vec2 ruv = p / gravel_metres;
 	vec3 grass = texture(grass_colour, guv).rgb;
@@ -49,7 +70,7 @@ void fragment() {
 	float edge = distance_in + encroachment * (mask.g * 2.0 + r.a - g.a - 0.12);
 	float width = max(blend_metres, fwidth(edge));
 	float weight = smoothstep(-width * 0.5, width * 0.5, edge);
-	if (surface != 0) {
+	if (surface == 1 || surface == 2) {
 		weight = float(surface - 1);
 	}
 	float wear = smoothstep(0.32, 1.85, distance_in);
@@ -58,9 +79,60 @@ void fragment() {
 	grass *= 1.0 + variation * patchiness * vec3(1.35, 0.85, -0.4);
 	gravel = mix(gravel, vec3(dot(gravel, vec3(0.3, 0.6, 0.1))), 0.16) * gravel_tint.rgb;
 	gravel *= (1.0 + variation * patchiness * 0.6) * mix(0.96, 1.04, wear);
-	ALBEDO = mix(grass, gravel, weight) * mix(vec3(1.0), vec3(0.85, 0.72, 0.65), soil);
-	ROUGHNESS = clamp(mix(grass_roughness + g.b * 0.2, gravel_roughness + r.b * 0.25 - wear * 0.03, weight), 0.5, 1.0);
-	vec2 slope = 2.0 * mix(g.rg * grass_normal, r.rg * gravel_normal * (1.0 - wear * 0.25), weight);
-	// Use east and north in world space, independent of rotated box and disk tangents.
-	NORMAL = normalize(mat3(VIEW_MATRIX) * vec3(slope.x, 1.0, -slope.y));
+	base = mix(grass, gravel, weight) * mix(vec3(1.0), vec3(0.85, 0.72, 0.65), soil);
+	rough = clamp(mix(grass_roughness + g.b * 0.2, gravel_roughness + r.b * 0.25 - wear * 0.03, weight), 0.5, 1.0);
+	slope = 2.0 * mix(g.rg * grass_normal, r.rg * gravel_normal * (1.0 - wear * 0.25), weight);
+}
+
+void fragment() {
+	bool overlay = stone_bounds.z > 0.0;
+	vec3 base = vec3(0.0);
+	float rough = 1.0;
+	vec2 slope = vec2(0.0);
+	vec3 mask = vec3(0.0);
+	if (surface != 3 || overlay) {
+		meadow(ground, base, rough, slope, mask);
+	}
+	if (surface == 3) {
+		vec2 pos = overlay ? ground - stone_bounds.xy : local_position.xz;
+		vec2 uv = pos / stone_metres + 0.5;
+		vec4 detail = texture(stone_detail, uv) - 0.5;
+		vec3 stone = texture(stone_colour, uv).rgb * stone_tint.rgb;
+		float tone = sin(dot(pos, vec2(1.7, 0.85))) * sin(dot(pos, vec2(0.63, -1.14)));
+		stone *= 1.0 + stone_variation * (0.65 * tone + mask.b);
+		float coverage = 1.0;
+		if (overlay) {
+			vec2 inset = stone_bounds.zw - abs(pos);
+			bool disk = stone_bounds.w == 0.0;
+			float inside = disk ? stone_bounds.z - length(pos) : min(inset.x, inset.y);
+			// Keep the broken rim inside the apron and finish the road fade before the bends.
+			float chip = clamp(mask.g + detail.a * 0.72, -0.65, 0.65);
+			float edge = inside + chip * (disk ? 0.29 : 0.22);
+			float width = max(stone_blend, fwidth(edge));
+			coverage = smoothstep(-width * 0.5, width * 0.5, edge);
+			// Taper before the straight mesh ends, even on a protruding joint.
+			if (!disk) {
+				coverage *= smoothstep(-0.15, 0.03, inset.x);
+			}
+			stone *= mix(0.84, 1.0, coverage);
+		} else if (slab_half_size.x > 0.0) {
+			vec2 inset = slab_half_size - abs(pos);
+			float rim = min(inset.x, inset.y) + detail.a * 0.025;
+			float border = 1.0 - smoothstep(0.0, max(stone_blend, fwidth(rim)), rim);
+			stone *= 1.0 - border * 0.22;
+			vec2 outward = inset.x < inset.y ? vec2(sign(pos.x), 0.0) : vec2(0.0, -sign(pos.y));
+			detail.rg += outward * border * 0.35;
+		}
+		base = mix(base, stone, coverage);
+		rough = mix(rough, clamp(stone_roughness + detail.b * 0.25, 0.55, 1.0), coverage);
+		slope = mix(slope, detail.rg * 2.0 * stone_normal, coverage);
+	}
+	ALBEDO = base;
+	ROUGHNESS = rough;
+	vec3 up = vec3(slope.x, 1.0, -slope.y);
+	if (surface == 3 && !overlay) {
+		// Standalone flags follow the pavement's rotation, including its narrow edge.
+		up = local_normal.y > 0.5 ? mat3(MODEL_MATRIX) * up : world_side;
+	}
+	NORMAL = normalize(mat3(VIEW_MATRIX) * up);
 }
