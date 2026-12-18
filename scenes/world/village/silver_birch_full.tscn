@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/silver_birch_full.glb" id="birch"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
+
+[sub_resource type="CylinderShape3D" id="Base"]
+radius = 0.345
+height = 0.33
+
+[sub_resource type="CapsuleShape3D" id="Trunk"]
+radius = 0.233
+height = 2.686051
+
+[sub_resource type="CapsuleShape3D" id="Leader"]
+radius = 0.166
+height = 1.872592
+
+[sub_resource type="CapsuleShape3D" id="LowFork"]
+radius = 0.092
+height = 1.034059
+
+[sub_resource type="SphereShape3D" id="Crown1"]
+radius = 1.53
+
+[sub_resource type="SphereShape3D" id="Crown2"]
+radius = 1.27
+
+[node name="SilverBirchFull" type="StaticBody3D" groups=["silver_birches"]]
+collision_mask = 2
+
+[node name="Model" parent="." instance=ExtResource("birch")]
+position = Vector3(0, -0.06, 0)
+
+[node name="RootFlare" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.165, 0)
+shape = SubResource("Base")
+
+[node name="Trunk" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999977, -0.006757, 0, 0.006757, 0.999977, 0, 0, 0, 1, -0.0075, 1.33, 0)
+shape = SubResource("Trunk")
+
+[node name="Leader" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.996697, -0.081138, -0.003435, 0.081138, 0.993124, 0.084383, -0.003435, -0.084383, 0.996427, -0.0775, 3.135, -0.065)
+shape = SubResource("Leader")
+
+[node name="LowFork" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.344513, 0.929347, -0.132757, -0.929347, 0.317625, -0.188222, -0.132757, 0.188222, 0.973113, 0.425, 2.475, 0.08)
+shape = SubResource("LowFork")
+
+[node name="Canopy" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Crown1" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(0, 3.95, 0)
+shape = SubResource("Crown1")
+
+[node name="Crown2" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(0.05, 5.98, 0.15)
+shape = SubResource("Crown2")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+display_name = "Silver Birch"
+observations = Array[String](["Quite a handsome tree, that."])

@@ -44,6 +44,13 @@ var _slots: Dictionary[ToolDefinition, ToolSlot] = {}
 
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		var overlay: PerformanceOverlay = PerformanceOverlay.new()
+		add_child(overlay)
+		hints.help.visibility_changed.connect(overlay.place_beside.bind(hints.help))
+		hints.help.resized.connect(overlay.place_beside.bind(hints.help))
+		layout.item_rect_changed.connect(overlay.place_beside.bind(hints.help))
+		overlay.place_beside(hints.help)
 	Preferences.changed.connect(_preferences)
 	bar.add_theme_constant_override("separation", slot_gap)
 	for i: int in tools.tools.size():

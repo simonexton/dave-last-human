@@ -10,7 +10,66 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
-- **Stage 2.10.6b [English oaks](../Art/Environment/Trees/INDEX.md) live for F5 visual review.** Two static instances of each, 33 comparison trees retained. Village XZ in metres. Hero stands on the approach to the Green (4.2, 2.35) and east of the meadow (24.02, 20.27). Thin stands by the campsite (-8, 28) and behind the bench (-5.12, -13.4). The Hero's root spread and low branches conflicted with the lane and furnishings behind the bench. All placements are temporary.
+### Silver birches
+
+**Stage 2.5 integrated for F5 creative review.** Seven temporary instances replace five placeholders and add two companions. All four approved oaks remain. [Tree records, Tripo sources, Blender candidates and LOD counts](../Art/Environment/Trees/INDEX.md). Check Thin side-on (59% minimum to maximum crown span), bark, leaf contact, transitions and shadows. Compare against 1.75 m Dave, the 3.51 m lamp, Apple Cottage at 6.66 m and the 6.20/8.07 m oaks. Rights evidence pending.
+
+| Variant | Height | Triangles each | Village XZ in metres | Extra meadow group XZ |
+|---|---:|---:|---|---|
+| Full | 7.60 m | 229,990 | East Green near postbox (6, −11) | (20.77, 27.10) |
+| Leaning | 6.70 m | 244,952 | Left verge from campsite (−0.05, 16.5) | — |
+| Thin | 6.55 m | 195,000 | Beyond Apple Cottage (16, −17) | (16.45, 25.35) |
+| Young | 3.65 m | 204,848 | Beyond the east lane wall (10, 17) | (17.95, 29.28) |
+
+Rendered menu → Play verified one shared mesh and material per variant, original 2K colour, normal and packed maps, automatic LODs and shadows. Static root cylinders feed grass exclusion. Fitted capsules follow wood, with camera-only canopy bounds. No scripts run per frame on the trees. All seven E inspections returned the correct lines. From clear starts 1.2 m out, 112 contacts, 224 lateral exits and 112 camera sweeps passed. Verified arm recovery, lane and wall gap walks, F3/F4, direct pump repair steps, operation and Nigel recruitment with a clear view of the trough. No new warnings or errors. Player visual review remains open. Mac performance testing deferred to optimisation.
+
+<details>
+<summary>Birch PC audit · 1920 × 1080</summary>
+
+Same Windows RTX 3080 Ti, Godot 4.8 Forward+ D3D12, Morning, 1× scale, 120 Hz VSync and 240-frame method as the [Green benchmark](#village-green-benchmark). Fresh before → final runs. Values are whole-scene medians including repeated passes. All samples averaged about 120 FPS. The final maximum frame interval was 9.36 ms. Counts depend on the view and placement. GPU timing differences include run variability.
+
+| View | Draws | Primitives | GPU ms |
+|---|---:|---:|---:|
+| Green | 674 → 677 | 2,438,018 → 3,647,359 | 2.798 → 2.866 |
+| Away | 381 → 390 | 2,814,577 → 4,506,242 | 2.955 → 2.998 |
+| Exploration | 583 → 596 | 3,130,245 → 5,729,994 | 2.779 → 2.908 |
+| Full | 478 → 477 | 2,011,453 → 3,547,213 | 2.012 → 2.734 |
+| West field (former Leaning position) | 567 → 570 | 2,495,314 → 4,310,321 | 2.739 → 2.846 |
+| Leaning verge | — → 574 | — → 5,564,058 | — → 3.069 |
+| Thin | 278 → 277 | 142,936 → 1,116,116 | 2.173 → 2.330 |
+| Young | 564 → 571 | 2,526,163 → 5,862,654 | 2.135 → 3.042 |
+| Group | 434 → 450 | 2,214,665 → 6,015,909 | 2.658 → 3.085 |
+
+Individual views from 4 m south at yaw 0 and pitch +0.12 rad (+0.03 Young). West field from (−6, 19). Group from (19, 32), yaw −0.2, pitch +0.03. Estimated mipmapped GPU textures at 8 bits/texel are 16 MiB per variant, 64 MiB combined. F4 at spawn measured textures 1,243.3 → 1,307.8 MiB and video allocation 1,573.5 → 1,707.6 MiB. The seven instances total 1,504,628 LOD0 triangles. Young alone exceeds 200k despite its size. The group view included 4,136,584 shadow primitives. Review distant geometry and shadow cost before mass placement.
+
+</details>
+
+### English oaks
+
+- **Stage 2.10.6b [English oaks](../Art/Environment/Trees/INDEX.md) visually approved and accepted for this production stage.** Minor foot clipping on shallow roots is deferred to polish. Two static instances of each, 28 comparison trees remain after birch placement. Village XZ in metres. Hero stands on the approach to the Green (4.2, 2.35) and east of the meadow (24.02, 20.27). Thin stands by the campsite (-8, 28) and behind the bench (-5.12, -13.4). The Hero's root spread and low branches conflicted with the lane and furnishings behind the bench. All placements are temporary.
+
+PC playtesting passed trunk collision, camera, inspection and F3/F4 and confirmed improved low branches. PC world building and environmental assets are the priority.
+
+Each oak keeps its original World cylinders for camera, inspection, wildlife and ground wear. At scene startup the oak registers a movement exception for Dave via the player group. LowWood (layer 6) reuses the trunk shape, retains the low branches and replaces the broad movement disc with a smaller core and ten sloping capsules per variant. They follow the raised roots and stop short of shallow tips. The narrow route beside the bin dictated the Thin's final two southern ends.
+
+Rendered menu → Play checks sampled 72 angles per oak. Dave could exit all 233 direct tree contacts tested in both directions, redirecting around the Thin's low east tip in two trials. Other approaches were excluded where a sweep did not hit the tree first. Walking checks passed for root contact, both Thin underpasses and both directions past the litter bin. All four inspection targets resolved. Sweeps reached the bench, bin, south bollard, pump and campervan. No new errors or warnings. Release export untested.
+
+### Village Green benchmark
+
+[Repeatable F5 procedure and debug controls](README.md#village-green-performance-baseline). Local Godot 4.8 debug, Windows RTX 3080 Ti, Forward+ D3D12, Morning, VSync on, native 1920 × 1080 verified against the GPU texture. One short automated run per view with the overlay hidden, 60 settling frames then 240 measured frames (about two seconds). Mean FPS was 120 in each. Frame p95 and max use wall clock. GPU, draws, primitives, objects and shadow primitives are medians. Shadow primitives are included in totals. Start poses use player XZ in metres and yaw/pitch in radians.
+
+| Sample | XZ · yaw/pitch | Frame p95/max ms | GPU ms | Draws | Primitives | Objects | Shadow primitives |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Green | −0.8, −3 · −0.1/−0.23 | 8.92/9.09 | 2.945 | 674 | 2,438,018 | 1,337 | 1,769,053 |
+| Pump walk | −0.8, 1 · −0.1/−0.23 | 8.83/8.90 | 2.889 | 658 | 2,443,040 | 1,265 | 1,765,325 |
+| Meadow Hero walk | 18.42, 20.27 · 0/−0.18, yaw −0.464 rad/s | 8.80/8.90 | 2.906 | 325 | 2,412,900 | 602 | 1,726,608 |
+| Foliage | 4.2, 7.55 · 0/+0.28 | 8.79/8.84 | 2.894 | 609 | 2,037,232 | 1,272 | 1,386,023 |
+| Facing away | −0.8, −3 · π/−0.23 | 8.81/9.06 | 2.952 | 381 | 2,814,577 | 794 | 1,949,004 |
+| Exploration | 0, 32 · 0/−0.24 | 8.80/8.87 | 2.899 | 583 | 3,130,245 | 1,604 | 2,039,230 |
+
+Four detailed oaks total 749,664 LOD0 triangles before culling or repeated passes. Each pair shared mesh and material IDs. Estimated combined 4K atlas cost with mips is 128 MiB at 8 bits/texel, backend dependent. At spawn after resizing, Godot reported 1,243 MiB textures and 1,550 MiB video memory with diagnostics visible. Both imports generate LODs and shadow meshes, bias 1 and viewport threshold 1 px. See prior measurements below for LOD counts and isolated shadow costs.
+
+Shadow passes across the whole scene submitted 65–73% of primitives with four blended cascades. This fraction does not measure GPU time. The foliage view was not the slowest. Grass used 521 MultiMesh batches with 25,507 plants, 767,844 triangles before culling, shader wind, 12/27 m fade distances and no shadows. No tree or grass placement loop runs per frame. Review interaction targeting (up to nine casts per physics tick plus reach checks), camera sweeps and character animation in an M3 profile if CPU bound. Local median physics times ranged from 0.50 to 0.91 ms. The short VSync-limited run cannot establish the M3 cause. Compare actual pixel counts, frame spikes and shadow workload on that device before proposing changes. No quality, lighting or renderer changes.
 
 <details>
 <summary>Oak evaluation, live measurements and constraints</summary>

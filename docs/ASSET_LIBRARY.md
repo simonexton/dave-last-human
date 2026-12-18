@@ -28,7 +28,7 @@ Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an
 
 ### 3 · English oak — canopy and performance
 
-- [ ] `tree_oak_a` · Plate 05, top left · First canopy study
+- [x] `tree_oak_a` · Plate 05, top left · Hero and Thin visually approved
 
 **Reference brief.** Broad uneven crown, two to four principal limbs, stout twisting trunk, exposed root flare and distinct overlapping leaf masses. Show the entire outline including the roots. Leave ground plants separate.
 
@@ -67,7 +67,7 @@ The oak is tracked in the first batch. Build remaining pieces as their locations
 
 - [ ] `tree_willow_pollard` — knuckled crown beside pond and mill.
 - [ ] `tree_apple_blossom` — leaning form for gardens and allotments.
-- [ ] `tree_birch` — slender pale trunks on woodland edges.
+- [ ] `tree_birch` — four silver birch variants live for [F5 creative review](../PROGRESS.md#silver-birches).
 - [ ] `hedge_box` — trimmed straight run with compatible ends.
 - [ ] `hedge_hawthorn` — informal flowering lane edge.
 - [ ] `shrub_dog_rose` — garden and wall accent.
@@ -137,4 +137,5 @@ Follow the [end-to-end workflow](../../Art/Docs/Workflow.md). For playable reque
 | Village stocks | [2.9.11 Tripo stocks](../../Art/Environment/VillageStocks/INDEX.md) | 4,648 triangles, 3 × 2K maps | North Green, level feet, clear openings, static collision and inspection markers | Pending | Awaiting player approval |
 | Village memorial | [2.9.12 Tripo memorial](../../Art/Environment/Memorial/INDEX.md) | 8,571 triangles, 2 × 4K and 1 × 1K | West verge, 290 × 230 mm lettering area, static collision and inspection markers | Pending | Awaiting player approval |
 | Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
-| Oak A | Pending | — | One and twenty instances | Pending | Planned |
+| English oaks | [2.10.6b Hero and Thin](../../Art/Environment/Trees/INDEX.md) | 209,896 / 164,936 triangles, three 4K maps each | Two of each in Play, fitted root capsules, [1080p audit](../PROGRESS.md#village-green-benchmark). Twenty-tree trial outstanding. | Pending | Visually approved and accepted for this stage. Minor shallow-root foot clipping deferred to polish. |
+| Silver birches | [Stage 2.5 Tripo variants](../../Art/Environment/Trees/INDEX.md) | Full 229,990, Leaning 244,952, Thin 195,000, Young 204,848 triangles. Three 2K maps each | [Seven placements and PC audit](../PROGRESS.md#silver-birches), fitted collision and individual observations | Pending | Awaiting creative review, especially Thin's crown depth |

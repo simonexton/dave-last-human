@@ -26,6 +26,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/english_oak_hero.tscn" id="hero"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/english_oak_thin.tscn" id="thin"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/silver_birch_full.tscn" id="birch_full"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/silver_birch_leaning.tscn" id="birch_leaning"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/silver_birch_thin.tscn" id="birch_thin"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/silver_birch_young.tscn" id="birch_young"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
@@ -485,11 +489,13 @@ rotation = Vector3(0, 1.570796, 0)
 [node name="Oak1" parent="." unique_id=1284605063 instance=ExtResource("tree")]
 transform = Transform3D(-0.25631094, 0, 0.9665944, 0, 1, 0, -0.9665944, 0, -0.25631094, 9, 0, 28)
 
-[node name="Oak2" parent="." unique_id=1578333954 instance=ExtResource("tree")]
-transform = Transform3D(-0.86860937, 0, -0.49549744, 0, 1, 0, 0.49549744, 0, -0.86860937, -6, 0, 15)
+[node name="BirchLeaning" parent="." unique_id=1578333954 instance=ExtResource("birch_leaning")]
+position = Vector3(-0.05, 0, 16.5)
+rotation = Vector3(0, -0.65, 0)
 
-[node name="Oak3" parent="." unique_id=2144436188 instance=ExtResource("tree")]
-transform = Transform3D(0.7015789, 0, -0.71259177, 0, 1, 0, 0.71259177, 0, 0.7015789, 10, 0, 17)
+[node name="BirchYoung" parent="." unique_id=2144436188 instance=ExtResource("birch_young")]
+position = Vector3(10, 0, 17)
+rotation = Vector3(0, -1.08, 0)
 
 [node name="Oak4" parent="." unique_id=1026288567 instance=ExtResource("tree")]
 transform = Transform3D(0.50896454, 0, 0.86078745, 0, 1, 0, -0.86078745, 0, 0.50896454, -11, 0, 7)
@@ -500,15 +506,17 @@ transform = Transform3D(-0.9624854, 0, 0.2713336, 0, 1, 0, -0.2713336, 0, -0.962
 [node name="Oak6" parent="." unique_id=1598474585 instance=ExtResource("tree")]
 transform = Transform3D(-0.015574115, 0, -0.9998787, 0, 1, 0, 0.9998787, 0, -0.015574115, -15, 0, -1)
 
-[node name="Oak7" parent="." unique_id=1505364259 instance=ExtResource("tree")]
-transform = Transform3D(0.97046876, 0, 0.24122682, 0, 1, 0, -0.24122682, 0, 0.97046876, 6, 0, -11)
+[node name="BirchFull" parent="." unique_id=1505364259 instance=ExtResource("birch_full")]
+position = Vector3(6, 0, -11)
+rotation = Vector3(0, 0.29, 0)
 
 [node name="Oak8" parent="." unique_id=1444806316 instance=ExtResource("thin")]
 position = Vector3(-5.12, 0, -13.4)
 rotation = Vector3(0, 0.733038, 0)
 
-[node name="Oak9" parent="." unique_id=1016526437 instance=ExtResource("tree")]
-transform = Transform3D(-0.7234318, 0, -0.69039583, 0, 1, 0, 0.69039583, 0, -0.7234318, 16, 0, -17)
+[node name="BirchThin" parent="." unique_id=1016526437 instance=ExtResource("birch_thin")]
+position = Vector3(16, 0, -17)
+rotation = Vector3(0, 1.04, 0)
 
 [node name="Oak10" parent="." unique_id=1208584929 instance=ExtResource("tree")]
 transform = Transform3D(0.85275614, 0, -0.52230924, 0, 1, 0, 0.52230924, 0, 0.85275614, -13, 0, -21)
@@ -540,8 +548,17 @@ transform = Transform3D(0.046707235, 0, 0.99890864, 0, 1, 0, -0.99890864, 0, 0.0
 [node name="Oak19" parent="." unique_id=1631054490 instance=ExtResource("tree")]
 transform = Transform3D(-0.97751063, 0, -0.21088602, 0, 1, 0, 0.21088602, 0, -0.97751063, -21.17373, 0, 19.39544)
 
-[node name="Oak20" parent="." unique_id=1758322594 instance=ExtResource("tree")]
-transform = Transform3D(0.45438612, 0, -0.8908048, 0, 1, 0, 0.8908048, 0, 0.45438612, 20.77085, 0, 27.09809)
+[node name="BirchGroveFull" parent="." unique_id=1758322594 instance=ExtResource("birch_full")]
+position = Vector3(20.77085, 0, 27.09809)
+rotation = Vector3(0, -1.43, 0)
+
+[node name="BirchGroveThin" parent="." instance=ExtResource("birch_thin")]
+position = Vector3(16.45, 0, 25.35)
+rotation = Vector3(0, -0.49, 0)
+
+[node name="BirchGroveYoung" parent="." instance=ExtResource("birch_young")]
+position = Vector3(17.95, 0, 29.28)
+rotation = Vector3(0, 1.91, 0)
 
 [node name="Oak21" parent="." unique_id=1914489742 instance=ExtResource("tree")]
 transform = Transform3D(0.74458164, 0, 0.66753143, 0, 1, 0, -0.66753143, 0, 0.74458164, -36.29278, 0, -6.42519)

@@ -26,8 +26,24 @@ Start beside the campervan. Follow the lane towards the cottages and turn onto t
 | Left click | Inspect, enter or resume repairs, operate, use a tool or recapture the pointer |
 | Right click | Exit repair with progress intact |
 | H | Toggle controls |
+| F3 / F4 | Debug gameplay only. Show or hide performance statistics / switch compact and detailed views. On Mac use Fn if required. |
 
 The open hand highlights when Dave has put his tool away. Press **Q** or press the equipped tool’s number again. The mouse illustration beside the hand is a reminder that scrolling cycles through the four tools. **Show control hints** toggles that reminder. **H** always opens the controls reference.
+
+### Village Green performance baseline
+
+F5 → Play with Morning, third person, 3.5 m arm, 65° FOV and VSync on. Use a standalone 1920 × 1080 game window at 1× 3D scale. Confirm the pixel dimensions with F3 then F4, especially on Retina displays. Record the build, GPU, OS, backend, refresh rate, display mode and power mode. Keep tools put away, H closed and the pump untouched. Warm up for 30 seconds.
+
+Repeat each sample three times. Hold stationary views for ten seconds. For walks, begin at the same landmark each time, hold W without sprinting and stop at the stated end point. Record typical FPS, average and highest frame intervals, draws, primitives, objects and memory. Note visible hitches and their locations. Aim for stable 60 FPS (16.67 ms per frame). Repeat at native resolution separately if investigating display scaling.
+
+1. Stand three metres south of the pump, slightly west, looking across the Green at the pump.
+2. Start seven metres south and walk towards the pump until within reach.
+3. Walk clockwise from the west side of the east meadow Hero towards its north side, about 5.6 m from the trunk. Repeat around the campsite Thin as an extra comparison.
+4. Stand about five metres south of the approach Hero. Look up into the dense crown.
+5. Return to the stationary pump position and turn 180° towards the countryside.
+6. Start a fresh session and walk the first five metres from the campervan towards the Green, then continue normal exploration.
+
+The overlay starts hidden. It samples elapsed wall time every visible frame and refreshes twice a second. Average and recent maximum cover the last completed interval. FPS uses Godot's own sampling period. Render counts include repeated passes and the overlay itself. Memory shows engine allocations in MiB. Unavailable readings show N/A. See the [measured baseline](PROGRESS.md#village-green-benchmark) for exact starting poses and sampling differences.
 
 ### Camera and repair settings
 

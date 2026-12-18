@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/silver_birch_thin.glb" id="birch"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
+
+[sub_resource type="CylinderShape3D" id="Base"]
+radius = 0.245
+height = 0.26
+
+[sub_resource type="CapsuleShape3D" id="Trunk"]
+radius = 0.194
+height = 1.528044
+
+[sub_resource type="CapsuleShape3D" id="Leader"]
+radius = 0.16
+height = 2.540293
+
+[sub_resource type="CapsuleShape3D" id="LowFork"]
+radius = 0.073
+height = 0.882614
+
+[sub_resource type="SphereShape3D" id="Crown1"]
+radius = 0.81
+
+[sub_resource type="SphereShape3D" id="Crown2"]
+radius = 0.76
+
+[sub_resource type="SphereShape3D" id="Crown3"]
+radius = 1.03
+
+[sub_resource type="SphereShape3D" id="Crown4"]
+radius = 0.73
+
+[node name="SilverBirchThin" type="StaticBody3D" groups=["silver_birches"]]
+collision_mask = 2
+
+[node name="Model" parent="." instance=ExtResource("birch")]
+position = Vector3(0, -0.05, 0)
+
+[node name="RootFlare" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.13, 0)
+shape = SubResource("Base")
+
+[node name="Trunk" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999962, -0.008772, 0, 0.008772, 0.999962, 0, 0, 0, 1, -0.005, 0.74, 0)
+shape = SubResource("Trunk")
+
+[node name="Leader" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999909, -0.013512, -0.000061, 0.013512, 0.999868, 0.009008, -0.000061, -0.009008, 0.999959, -0.025, 2.36, -0.01)
+shape = SubResource("Leader")
+
+[node name="LowFork" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.516116, 0.800962, 0.303453, -0.800962, 0.325815, 0.502298, 0.303453, -0.502298, 0.809699, 0.305, 2.06, -0.185)
+shape = SubResource("LowFork")
+
+[node name="Canopy" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Crown1" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(0.46, 2.9, -0.27)
+shape = SubResource("Crown1")
+
+[node name="Crown2" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(-0.7, 3.49, 0.01)
+shape = SubResource("Crown2")
+
+[node name="Crown3" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(0.05, 4.49, 0.04)
+shape = SubResource("Crown3")
+
+[node name="Crown4" type="CollisionShape3D" parent="Canopy"]
+position = Vector3(-0.14, 5.72, 0)
+shape = SubResource("Crown4")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+display_name = "Silver Birch"
+observations = Array[String](["Could do with a decent breakfast."])
