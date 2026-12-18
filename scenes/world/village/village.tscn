@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/village/cottage.tscn" id="cottage"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/crate.tscn" id="crate"]
 [ext_resource type="Material" path="res://assets/materials/ground/village_ground.tres" id="ground"]
+[ext_resource type="Script" path="res://scenes/world/village/living_grass.gd" id="grass"]
 [ext_resource type="Material" path="res://assets/materials/ground/somerset_cobbles.tres" id="cobbles"]
 [ext_resource type="Material" path="res://assets/materials/ground/pump_paving.tres" id="paving"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/limestone_pavement.tscn" id="flags"]
@@ -23,6 +24,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_stocks.tscn" id="stocks"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/memorial.tscn" id="memorial"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/english_oak_hero.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/english_oak_thin.tscn" id="thin"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/village_pump.tscn" id="village_pump"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
@@ -133,6 +136,9 @@ radial_segments = 12
 rings = 6
 
 [node name="Village" type="Node3D" unique_id=132445255]
+
+[node name="LivingGrass" type="Node3D" parent="."]
+script = ExtResource("grass")
 
 [node name="Field" type="StaticBody3D" parent="." unique_id=211061247]
 collision_mask = 2
@@ -468,8 +474,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -15)
 [node name="Wall25" parent="." unique_id=1091885369 instance=ExtResource("stone_wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -15)
 
-[node name="Oak0" parent="." unique_id=726084798 instance=ExtResource("tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 28)
+[node name="OakApproach" parent="." instance=ExtResource("hero")]
+position = Vector3(4.2, 0, 2.35)
+rotation = Vector3(0, 0.628319, 0)
+
+[node name="Oak0" parent="." unique_id=726084798 instance=ExtResource("thin")]
+position = Vector3(-8, 0, 28)
+rotation = Vector3(0, 1.570796, 0)
 
 [node name="Oak1" parent="." unique_id=1284605063 instance=ExtResource("tree")]
 transform = Transform3D(-0.25631094, 0, 0.9665944, 0, 1, 0, -0.9665944, 0, -0.25631094, 9, 0, 28)
@@ -492,8 +503,9 @@ transform = Transform3D(-0.015574115, 0, -0.9998787, 0, 1, 0, 0.9998787, 0, -0.0
 [node name="Oak7" parent="." unique_id=1505364259 instance=ExtResource("tree")]
 transform = Transform3D(0.97046876, 0, 0.24122682, 0, 1, 0, -0.24122682, 0, 0.97046876, 6, 0, -11)
 
-[node name="Oak8" parent="." unique_id=1444806316 instance=ExtResource("tree")]
-transform = Transform3D(-0.48191017, 0, 0.87622064, 0, 1, 0, -0.87622064, 0, -0.48191017, -5, 0, -13)
+[node name="Oak8" parent="." unique_id=1444806316 instance=ExtResource("thin")]
+position = Vector3(-5.12, 0, -13.4)
+rotation = Vector3(0, 0.733038, 0)
 
 [node name="Oak9" parent="." unique_id=1016526437 instance=ExtResource("tree")]
 transform = Transform3D(-0.7234318, 0, -0.69039583, 0, 1, 0, 0.69039583, 0, -0.7234318, 16, 0, -17)
@@ -549,8 +561,9 @@ transform = Transform3D(-0.19563657, 0, 0.9806765, 0, 1, 0, -0.9806765, 0, -0.19
 [node name="Oak26" parent="." unique_id=1473715638 instance=ExtResource("tree")]
 transform = Transform3D(-0.8977718, 0, -0.44046092, 0, 1, 0, 0.44046092, 0, -0.8977718, 41.30377, 0, -9.05982)
 
-[node name="Oak27" parent="." unique_id=137346590 instance=ExtResource("tree")]
-transform = Transform3D(0.6558543, 0, -0.7548875, 0, 1, 0, 0.7548875, 0, 0.6558543, 24.01991, 0, 20.26818)
+[node name="Oak27" parent="." unique_id=137346590 instance=ExtResource("hero")]
+position = Vector3(24.01991, 0, 20.26818)
+rotation = Vector3(0, -2.3, 0)
 
 [node name="Oak28" parent="." unique_id=61373321 instance=ExtResource("tree")]
 transform = Transform3D(0.56156594, 0, 0.827432, 0, 1, 0, -0.827432, 0, 0.56156594, -34.11458, 0, 1.38938)

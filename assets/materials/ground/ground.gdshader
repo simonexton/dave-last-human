@@ -41,6 +41,14 @@ uniform float stone_variation : hint_range(0.0, 0.3) = 0.09;
 instance uniform vec4 stone_bounds = vec4(0.0);
 // Optional local half-size for a worn slab edge on a rectangular module.
 instance uniform vec2 slab_half_size = vec2(0.0);
+// Only the development Green supplies these world-space wear landmarks.
+// XY is the foot position and ZW the bench's horizontal axis.
+instance uniform vec4 bench_wear = vec4(0.0);
+instance uniform vec2 pump_wear = vec2(0.0);
+instance uniform vec3 oak_0 = vec3(0.0);
+instance uniform vec3 oak_1 = vec3(0.0);
+instance uniform vec3 oak_2 = vec3(0.0);
+instance uniform vec3 oak_3 = vec3(0.0);
 varying vec3 local_position;
 varying vec3 local_normal;
 varying vec3 world_side;
@@ -52,6 +60,11 @@ void vertex() {
 	local_normal = NORMAL;
 	world_side = MODEL_NORMAL_MATRIX * NORMAL;
 	ground = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+float root_wear(vec2 pos, vec3 oak) {
+	vec2 delta = pos - oak.xy;
+	return oak.z > 0.0 ? dot(delta, delta) * oak.z : 100.0;
 }
 
 void meadow(vec2 pos, out vec3 base, out float rough, out vec2 slope, out vec3 mask) {
@@ -77,6 +90,28 @@ void meadow(vec2 pos, out vec3 base, out float rough, out vec2 slope, out vec3 m
 	float soil = 4.0 * weight * (1.0 - weight);
 	grass = mix(grass, vec3(dot(grass, vec3(0.3, 0.6, 0.1))), 0.21) * grass_tint.rgb;
 	grass *= 1.0 + variation * patchiness * vec3(1.35, 0.85, -0.4);
+	// Use existing height and route samples to vary turf and break up dry margins.
+	float dry = smoothstep(0.15, 0.79, patchiness + mask.g * 0.31 + g.a * 0.25);
+	grass *= mix(vec3(0.98, 1.0, 1.045), vec3(1.095, 1.012, 0.94), dry);
+	float wear_mask = soil * smoothstep(0.09, 0.49, mask.g + r.a * 0.45) * 0.26;
+	if (oak_0.z > 0.0) {
+		float roots = min(min(root_wear(pos, oak_0), root_wear(pos, oak_1)),
+				min(root_wear(pos, oak_2), root_wear(pos, oak_3)));
+		wear_mask += 0.21 * (1.0 - smoothstep(0.52, 2.32, roots + mask.g + g.a * 0.65));
+	}
+	if (dot(bench_wear.zw, bench_wear.zw) > 0.5) {
+		vec2 seat = pos - bench_wear.xy;
+		vec2 across = bench_wear.zw;
+		vec2 feet = vec2(dot(seat, across), dot(seat, vec2(-across.y, across.x)));
+		float irregular = mask.g * 0.45 + g.a * 0.58 + mask.b * 0.27;
+		float scuff = length(feet / vec2(0.58, 0.42)) + irregular;
+		vec2 approach = pos - pump_wear - vec2(-0.07, 2.15);
+		approach.x += 0.32 * approach.y;
+		float trail = length(approach / vec2(0.74, 1.44)) + irregular;
+		wear_mask += 0.56 * (1.0 - smoothstep(0.30, 1.30, scuff));
+		wear_mask += 0.26 * (1.0 - smoothstep(0.21, 1.47, trail));
+	}
+	grass = mix(grass, gravel * vec3(0.65, 0.55, 0.48), wear_mask);
 	gravel = mix(gravel, vec3(dot(gravel, vec3(0.3, 0.6, 0.1))), 0.16) * gravel_tint.rgb;
 	gravel *= (1.0 + variation * patchiness * 0.6) * mix(0.96, 1.04, wear);
 	base = mix(grass, gravel, weight) * mix(vec3(1.0), vec3(0.85, 0.72, 0.65), soil);

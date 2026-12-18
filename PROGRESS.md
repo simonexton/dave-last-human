@@ -10,10 +10,86 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
-- **Stage 2.10.4 [dynamic skies](docs/ART_DIRECTION.md#dynamic-skies--2104) live for player review.** F5 → Settings → Display → Time of Day. Both menus preview Morning, Afternoon, Sunset and Night. Existing Night Mode saves map to Morning or Night. Tested all transition pairs, interrupted previews while paused, isolated settings round trips, lamps, cloud drift, sun alignment, fullscreen/windowed camera rotation, ground routes, Dave's movement and tools, bench, pump repair and operation, Nigel drinking and following. Review sky seams, cloud shapes, shadow motion and night readability visually.
+- **Stage 2.10.6b [English oaks](../Art/Environment/Trees/INDEX.md) live for F5 visual review.** Two static instances of each, 33 comparison trees retained. Village XZ in metres. Hero stands on the approach to the Green (4.2, 2.35) and east of the meadow (24.02, 20.27). Thin stands by the campsite (-8, 28) and behind the bench (-5.12, -13.4). The Hero's root spread and low branches conflicted with the lane and furnishings behind the bench. All placements are temporary.
 
 <details>
-<summary>2.10.4 rendered measurements</summary>
+<summary>Oak evaluation, live measurements and constraints</summary>
+
+| Measure | Hero | Thin |
+|---|---:|---:|
+| Original GLB bytes | 206,303,724 | 201,827,348 |
+| Source vertices / triangles | 2,799,263 / 4,921,146 | 2,731,047 / 4,990,292 |
+| Source local W × H × D / W:D | 1 × 0.808 × 0.917 / 1.09 | 1 × 0.676 × 0.458 / 2.18 |
+| Runtime GLB vertices / triangles | 192,866 / 209,896 | 136,021 / 164,936 |
+| Automatic LOD triangles | 104,946 / 75,380 | 82,450 / 41,194 |
+| Placed W × above-ground H × D, local metres | 10.20 × 8.07 × 9.36 | 9.38 × 6.20 × 4.30 |
+| Uniform scale / buried depth | 0.96 / 18 cm | 0.83 / 15 cm |
+
+Both original hashes unchanged. Each is Y-up with identity transform and base centred on the bounds. Rebased on the trunk for placement. One opaque mesh and material per variant with three embedded 4096² maps. Kept encoded sRGB colour, linear G roughness (median ~0.91), normal strength 0.82 and zero metal. Linear mip filtering with high-quality GPU compression. About 64 MiB per variant with mips versus 256 MiB at RGBA8. Verified mesh and material sharing. Foliage and wood share the atlas. For future wind, paint per-vertex tip weights and cluster phases, anchor wood, share grass direction and disable bending with Reduced Motion.
+
+Normals unit length, UV0 in range but many collapsed charts and invalid zero three-component tangents. Regenerated tangents in Godot. Blender utility uses normal and UV weighted simplification on copies (relative error 0.00175 / 0.00122). Inspected reference views and geometry sections. Hero / Thin had 10 / 3 position-connected groups. Reseated separated sprays (nearest vertex gaps up to 287 / 65 mm on working meshes). Three tiny Hero fragments dropped during reduction. All remaining secondary pieces intersect the primary mesh in LOD0 triangle tests. No collapsed geometry in the derivative GLBs. Nearly flat UVs still cover 0.20% / 0.08% of surface area. Check small folds and leaf shading in motion.
+
+Trunk and buttress cylinders exclude planting and block movement. Canopy bounds affect camera only. Thin root tips and hanging foliage can overlap actors. Irregular wear uses existing ground samples. Same seeded vegetation and wind system with local verge pockets, daisies and clover. 25,507 plants, 767,844 triangles before culling. All 64 radial contacts, tangent moves and trunk camera sweeps passed. Automated main scene → Play checks passed movement, sprint, jump, landing, HUD, tools, bench, pump inspection/repair state and operation, Nigel drinking and following, profiles, fullscreen and Reduced Motion. Final visual checks remain for low branches, bark and root contact, canopy gaps, lamp lighting and moving shadows.
+
+RTX 3080 Ti, D3D12, 5120 × 2160, matched 100-frame medians before → after. Night video memory 2,049.8 → 2,211.0 MiB (+161.2). Primitives include repeated passes.
+
+| Night view | GPU ms | FPS | Draws | Primitives |
+|---|---:|---:|---:|---:|
+| Pump | 8.666 → 9.146 | 112 → 106 | 745 → 756 | 942,815 → 3,404,207 |
+| Meadow | 9.699 → 10.452 | 99 → 94 | 660 → 676 | 611,685 → 3,499,904 |
+
+Morning / Afternoon / Sunset medians after integration were 6.34 / 6.33 / 10.87 ms at the pump and 6.34 / 6.42 / 10.43 ms in the meadow. Initial Morning pump baseline had unusually low draws. Afternoon close / distant views (3.3 / 27 m longitudinal offsets) measured 5.43 / 4.70 ms Hero and 5.27 / 4.64 ms Thin. Disabling that tree's shadows saved about 0.25 / 0.09 and 0.14 / 0.04 ms respectively. Small differences include timing noise.
+
+Both still drew full geometry at 27 m at this resolution. First automatic LOD reduced outer extent by at most 7.3 / 2.8 cm across 32 sampled directions in mesh space. Coarsest Hero lost up to 46 cm. Avoid forcing earlier switches. Before mass placement, author cheaper distant crowns and shadow proxies, test transitions and use distance-based visibility for distant groups.
+
+</details>
+
+- **Stage 2.10.5b [living vegetation refinement](../Art/Environment/LivingGrass/References/) visually approved, including wind movement.** The menu shares gameplay turf and flower meshes, with a small foreground planting clear of Dave and Nigel. In Play, inspect the campsite lane, the Green's 2–5 cm grass, the worn ground under seated Dave and the pump approach. Look for clover, daisies and buttercups off the apron. The meadow east of the campsite wall (16, 21 in village XZ) mixes warm grass, leaning groups and taller seed heads. Five flower species have curved stems, dimensional petals and leaves, with buds among the open blooms.
+
+Tune Village/LivingGrass before Play. Defaults are seed 2105, overall, turf, edge, meadow and flower densities 1, lawn and meadow distances 12/27 m, wind strength and speed 1. Reduced Motion stops the wind. Ground wear and tint reuse the terrain's existing texture samples. Two builds matched across 25,338 instances in 505 MultiMesh batches on a 10 m grid. One shared opaque material bends the tips and shrinks fine blades first. No plant collision, shadow casting or per-frame placement. The sample assumes flat terrain and static footprints. Review wind, flower scale, distant shimmer and fading in motion.
+
+<details>
+<summary>2.10.5b matched vegetation measurements</summary>
+
+Same rig, pump and meadow views and 100-frame method as below. Values are median GPU ms before → after. The original 2.10.5 Night values were 8.48/9.69 ms. Timing varies slightly between runs.
+
+| View | Morning | Afternoon | Sunset | Night |
+|---|---:|---:|---:|---:|
+| 1920 × 1080 pump | 1.600 → 1.803 | 2.580 → 2.626 | 2.925 → 3.010 | 2.329 → 2.515 |
+| 2560 × 1440 pump | 2.345 → 2.393 | 2.637 → 2.748 | 4.358 → 4.303 | 3.414 → 3.524 |
+| 5120 × 2160 pump | 5.571 → 5.638 | 5.540 → 5.619 | 10.287 → 10.373 | 8.428 → 8.551 |
+| 5120 × 2160 meadow | 5.687 → 5.623 | 5.734 → 5.693 | 9.935 → 9.558 | 9.988 → 9.670 |
+
+Ultrawide Night pump 114 → 110 FPS, p95 8.517 → 8.899 ms. Meadow 96 → 100 FPS, p95 10.078 → 9.784 ms. Video allocation 2046.2 → 2058.1 MiB. Menu at 1152 × 648 held 120 FPS, GPU 0.586 → 0.562 ms. Single scene-load samples were 919 → 979 ms, including the shared grass texture.
+
+Across the field, 21,511 → 25,338 instances and 601,542 → 741,824 instanced triangles before culling. Roots within 0.87 m outside the lane increased from 655 to 980 (+50%). Within 0.72 m of static footprints they increased from 2,152 to 3,704 (+72%). Within 8 m of the meadow centre the increase was 3,174 to 3,390 (+7%). Local counts overlap.
+
+</details>
+
+Rendered startup → Play checks covered all four profiles, fullscreen/windowed HUD, tools, movement, bench, pump inspection and repair steps, operation, Nigel drinking and following. GPU colour sampling confirmed vegetation contributes in all four lighting states. Visual approval remains with the player.
+
+<details>
+<summary>2.10.5 vegetation performance</summary>
+
+RTX 3080 Ti, Godot 4.8 Forward+ D3D12, 120 Hz VSync, native scale. GPU median ms before → after, 100 settled frames per view and profile. Same pump view as below. Meadow from (13, 0.02, 27), yaw −0.3 and pitch −0.29 radians. Small differences vary with clock speeds and warmup.
+
+| View | Morning | Afternoon | Sunset | Night |
+|---|---:|---:|---:|---:|
+| 1920 × 1080 pump | 2.006 → 1.479 | 2.444 → 2.530 | 2.954 → 3.219 | 2.482 → 2.669 |
+| 2560 × 1440 pump | 2.304 → 2.413 | 2.973 → 3.206 | 4.140 → 4.277 | 3.399 → 3.477 |
+| 5120 × 2160 pump | 5.482 → 5.566 | 5.455 → 5.553 | 9.623 → 10.041 | 8.193 → 8.481 |
+| 5120 × 2160 meadow | 4.999 → 5.690 | 5.061 → 5.733 | 8.235 → 9.436 | 8.205 → 9.694 |
+
+Ultrawide Night p95 rose from 8.482 to 8.690 ms at the pump and 8.294 to 10.052 ms in the meadow. Median frame rates changed from 116 to 113 and 115 to 100 FPS respectively. Meadow thinning and earlier outer-blade fade reduced its initial Night median from 10.225 to 9.694 ms. Reported ultrawide allocation rose from 2021.1 to 2046.2 MiB. Lower-end hardware remains untested.
+
+</details>
+
+- **Stage 2.10.4 [dynamic skies](docs/ART_DIRECTION.md#dynamic-skies--2104) and cloud refinement passed player visual review.** F5 → Settings → Display → Time of Day. Both menus preview Morning, Afternoon, Sunset and Night. Existing Night Mode saves map to Morning or Night. Tested all transition pairs, interrupted previews while paused, isolated settings round trips, lamps, cloud drift, sun alignment, fullscreen/windowed camera rotation, ground routes, Dave's movement and tools, bench, pump repair and operation, Nigel drinking and following.
+
+The revised clouds use grouped, overlapping domes with stereographic projection, slope lighting and softer sunset and night wisps. Checked all four profiles through Play, rotated the ultrawide camera and sampled disc occlusion over a wind cycle. Matched 5120 × 2160 sky-facing GPU medians before → after (160 frames each, ms) were Morning 3.650 → 3.645, Afternoon 3.640 → 3.647, Sunset 5.441 → 5.440 and Night 4.756 → 4.756. Allocation stayed at 2021.1 MiB. Check silhouettes and open sky in motion.
+
+<details>
+<summary>2.10.4 initial rendered measurements before cloud refinement</summary>
 
 RTX 3080 Ti, same D3D12 pump view and sampling method as below. Each entry is GPU median / p95 in ms and FPS. Additional ultrawide samples at +0.50 rad pitch face the sky. Memory is total reported video allocation, including renderer caches. The mipmapped RG8 cloud field itself occupies about 0.67 MiB.
 

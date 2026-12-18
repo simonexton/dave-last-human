@@ -35,6 +35,6 @@ middle = Color(0.31765, 0.61961, 0.96471, 1)
 horizon = Color(1, 0.96078, 0.88235, 1)
 highlight = Color(1, 0.9451, 0.8549, 1)
 shadow = Color(0.56863, 0.64314, 0.82745, 1)
-coverage = 0.456
+coverage = 0.55
 density = 1
 cloud_scale = 1.52

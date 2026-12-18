@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/characters/nigel/nigel_motion.gd" id="motion"]
 [ext_resource type="Script" path="res://scenes/ui/main_menu/menu_environment.gd" id="script"]
+[ext_resource type="Script" path="res://scenes/world/village/living_grass.gd" id="foliage"]
+[ext_resource type="Texture2D" path="res://assets/materials/ground/village_grass.png" id="turf"]
 [ext_resource type="Script" path="res://scenes/world/environment_lighting.gd" id="lighting"]
 [ext_resource type="PackedScene" path="res://scenes/characters/dave/dave_v2.tscn" id="dave"]
 [ext_resource type="PackedScene" path="res://scenes/characters/nigel/nigel_v2.tscn" id="duck"]
@@ -35,7 +37,10 @@ fog_light_color = Color(1, 0.92, 0.78, 1)
 fog_sky_affect = 0.06
 
 [sub_resource type="StandardMaterial3D" id="Grass"]
-albedo_color = Color(0.57, 0.71, 0.35, 1)
+albedo_texture = ExtResource("turf")
+texture_filter = 5
+uv1_scale = Vector3(60.465, 60.465, 1)
+roughness = 0.92
 
 [sub_resource type="PlaneMesh" id="Meadow"]
 size = Vector2(130, 130)
@@ -74,6 +79,10 @@ current = true
 
 [node name="Grass" type="MeshInstance3D" parent="."]
 mesh = SubResource("Meadow")
+
+[node name="Foreground" type="Node3D" parent="."]
+script = ExtResource("foliage")
+menu_foreground = true
 
 [node name="Dave" parent="." instance=ExtResource("dave")]
 position = Vector3(0.75, 0, 0)

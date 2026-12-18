@@ -29,53 +29,12 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	_scatter_grass()
 	for stop: Node3D in $Stops.get_children():
 		_stops.append(stop.position)
 	_index = 1 if _stops.size() > 1 else 0
 	quack.stream = DuckAudio.make_sound(0.31)
 	get_viewport().size_changed.connect(_compose)
 	_compose()
-
-
-func _scatter_grass() -> void:
-	# One draw batch of small clay leaves, with a clear patch for the actors.
-	var batch: MultiMesh = MultiMesh.new()
-	batch.transform_format = MultiMesh.TRANSFORM_3D
-	batch.use_colors = true
-	var leaf: SphereMesh = SphereMesh.new()
-	leaf.radial_segments = 8
-	leaf.rings = 3
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	leaf.material = material
-	batch.mesh = leaf
-	batch.instance_count = 900
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 157
-	var index: int = 0
-	for clump: int in 300:
-		var pos: Vector3 = Vector3(rng.randf_range(-6, 6), 0, rng.randf_range(-6, 1.65))
-		if pos.x > 0.22 and pos.x < 1.95 and pos.z > -0.85:
-			continue
-		var height: float = rng.randf_range(0.044, 0.16)
-		var bloom: bool = rng.randf() < 0.12
-		for side: int in range(-1, 2):
-			var tilt: float = side * 0.63 + rng.randf_range(-0.16, 0.16)
-			var shape: Basis = Basis(Vector3.BACK, tilt) * Basis.from_scale(Vector3(0.045, height, 0.045))
-			var tint: Color = Color("496728") if side == 0 else Color("658435")
-			var origin: Vector3 = pos
-			if bloom and side == 0:
-				shape = Basis.from_scale(Vector3(0.065, 0.045, 0.065))
-				origin.y += height * 0.62
-				tint = Color("fff1cc") if clump % 2 else Color("f4bc43")
-			batch.set_instance_transform(index, Transform3D(shape, origin))
-			batch.set_instance_color(index, tint.srgb_to_linear())
-			index += 1
-	batch.visible_instance_count = index
-	var foliage: MultiMeshInstance3D = MultiMeshInstance3D.new()
-	foliage.multimesh = batch
-	add_child(foliage)
 
 
 func _compose() -> void:

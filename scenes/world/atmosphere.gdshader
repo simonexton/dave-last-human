@@ -41,36 +41,41 @@ float stars(vec3 d) {
 	return exp(-dot(delta, delta) / (width * width)) * power * power * 0.95;
 }
 
-float cloud_height(vec2 p, vec2 fluff) {
-	vec2 base = texture(field, p).rg;
-	vec2 detail = texture(field, p * 3.0 + vec2(0.31, 0.47)).rg;
-	return dot(base, vec2(0.65, 0.21)) + dot(detail, vec2(0.08, 0.06))
-		+ 0.055 * (fluff.x + fluff.y - 1.0);
-}
-
 vec3 clouds(vec3 d, vec3 sky, float alignment) {
-	// Intersect a curved cloud deck, limiting foreshortening near the horizon.
-	float altitude = max(d.y, 0.0);
-	vec2 p = d.xz * (0.26 / (sqrt(altitude * altitude + 0.075) + altitude));
-	p.x *= mix(1.0, 0.58, wisps);
-	p /= cloud_scale;
-	vec2 wind = vec2(drift * 2.0, drift);
+	// Stereographic coordinates keep local horizontal and vertical scales
+	// equal from horizon to zenith. Only wispy profiles flatten radially.
+	float y = max(d.y, 0.0);
+	vec2 chart = d.xz / (1.0 + y);
+	vec2 p = chart * (0.43 / cloud_scale);
+	p *= mix(1.0, 0.64 + 0.65 * dot(chart, chart), wisps);
+	vec2 wind = vec2(2.0, 1.0) * drift;
 	p += wind + vec2(0.64, 0.23);
-	vec2 fluff = texture(field, p * 8.0 - wind).rg;
-	p += (texture(field, p * 2.0 + wind).rg - 0.5) * 0.014;
-	float h = cloud_height(p, fluff);
-	float edge = 0.995 - coverage;
-	float opacity = smoothstep(edge - 0.045, edge + 0.052, h);
-	// Probe up the dome and towards the light for a softly scalloped rim.
-	vec2 toward = light_dir.xz * 0.45 - d.xz;
-	float lit = cloud_height(p + toward * 0.009, fluff);
-	float rim = smoothstep(-0.04, 0.075, h - lit);
-	float shade = smoothstep(0.0, 0.21, h - edge);
+
+	// Advect the broad shapes together. The smaller curls evolve slightly
+	// faster, with an integral number of repeats per wind cycle.
+	vec2 curl = vec2(texture(field, p * 5.0 + wind).r,
+	                 texture(field, p * 7.0 - wind).r) - 0.5;
+	p += curl * mix(0.009, 0.016, wisps);
+	vec2 bank = texture(field, p).rg;
+	float fine = texture(field, p * 17.0 + wind).r - 0.5;
+	float height = bank.g + (bank.r - 0.5) * 0.18 + fine * 0.14;
+	float edge = 1.24 - 2.0 * coverage;
+	float softness = mix(0.1, 0.16, wisps);
+	float opacity = smoothstep(edge - softness, edge + softness, height) * smoothstep(0.0, 0.12, bank.g);
+
+	// Local slope from paired samples. The top of each billow faces the
+	// zenith, with a second softer highlight towards the sun or moon.
+	vec2 up = -d.xz + 0.48 * (light_dir.xz - chart * light_dir.y);
+	vec2 step_uv = up * 0.0055;
+	float upper = texture(field, p + step_uv).g;
+	float lower = texture(field, p - step_uv).g;
+	float slope = lower - upper + dot(curl, vec2(0.14)) + fine * 0.17;
+	float light = smoothstep(-0.52, 0.45, slope);
+	float rim = 1.0 - smoothstep(edge, edge + 0.29, height);
 	float glow = pow(alignment, 10.0);
-	float light = clamp(0.15 + 0.62 * rim + 0.27 * (1.0 - shade) + 0.2 * glow, 0.0, 1.0);
-	vec3 colour = mix(shadow, highlight * mix(1.8, 0.86, moon), light * light);
-	colour += highlight * glow * (1.0 - shade) * 0.6;
-	return mix(sky, colour, density * opacity * smoothstep(0.025, 0.145, altitude));
+	vec3 colour = mix(shadow, highlight * mix(1.78, 0.65, moon), light);
+	colour += highlight * rim * (0.15 + glow * 0.56) * (1.0 - 0.8 * moon);
+	return mix(sky, colour, density * opacity * smoothstep(0.025, 0.145, y));
 }
 
 void fragment() {

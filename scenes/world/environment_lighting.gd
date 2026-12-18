@@ -7,6 +7,8 @@ signal lighting_changed(night_weight: float)
 const GROUP: StringName = &"environment_lighting"
 const Profile = preload("res://scenes/world/atmosphere_profile.gd")
 const ATMOSPHERE: Shader = preload("res://scenes/world/atmosphere.gdshader")
+const FIELD_SIZE: int = 512
+static var _field: ImageTexture
 
 @export var sun: DirectionalLight3D
 @export_range(0.0, 5.0, 0.1) var transition_seconds: float = 2.5
@@ -54,7 +56,9 @@ func _create_sky() -> void:
 	quad.size = Vector2(2, 2)
 	_sky.shader = ATMOSPHERE
 	_sky.set_shader_parameter("drift", 0.0)
-	_sky.set_shader_parameter("field", _noise_field())
+	if not _field:
+		_field = _noise_field()
+	_sky.set_shader_parameter("field", _field)
 	quad.material = _sky
 	backdrop.name = "Atmosphere"
 	backdrop.mesh = quad
@@ -70,30 +74,46 @@ func _create_sky() -> void:
 
 
 func _noise_field() -> ImageTexture:
-	# Two seamless channels, smooth banks and rounded cellular billows.
+	# Red retains the original detail and lunar texture. Green stores the
+	# envelope of overlapping domes, leaving clear gaps between families.
 	var noise: FastNoiseLite = FastNoiseLite.new()
 	noise.seed = 371
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = 0.028
 	noise.fractal_octaves = 3
-	var banks: Image = noise.get_seamless_image(512, 512)
-	noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	noise.cellular_distance_function = FastNoiseLite.DISTANCE_EUCLIDEAN
-	noise.cellular_return_type = FastNoiseLite.RETURN_DISTANCE
-	noise.fractal_type = FastNoiseLite.FRACTAL_NONE
-	noise.frequency = 0.055
-	var cells: Image = noise.get_seamless_image(512, 512, true)
-	cells.convert(Image.FORMAT_L8)
-	var packed: Image = banks
-	packed.convert(Image.FORMAT_RG8)
-	# Interleave bytes once, avoiding an asynchronous texture appearing after Play.
-	var data: PackedByteArray = packed.get_data()
-	var puffs: PackedByteArray = cells.get_data()
-	for i: int in puffs.size():
-		data[i * 2 + 1] = puffs[i]
-	packed.set_data(512, 512, false, Image.FORMAT_RG8, data)
+	var detail: Image = noise.get_seamless_image(FIELD_SIZE, FIELD_SIZE)
+	detail.convert(Image.FORMAT_L8)
+	var red: PackedByteArray = detail.get_data()
+	var data: PackedByteArray = PackedByteArray()
+	data.resize(red.size() * 2)
+	for i: int in red.size():
+		data[i * 2] = red[i]
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 953
+	for group: int in 76:
+		var centre: Vector2 = Vector2(rng.randf(), rng.randf()) * FIELD_SIZE
+		var size: float = rng.randf_range(8.0, 22.0)
+		# Vary the whole family's height so sparse profiles can lose a bank
+		# as a unit instead of breaking every outline into small fragments.
+		var peak: float = rng.randf_range(0.33, 1.0)
+		_dome(data, centre, size, peak)
+		for lobe: int in rng.randi_range(5, 11):
+			var offset: Vector2 = Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.55, 1.03)
+			_dome(data, centre + offset * size, size * rng.randf_range(0.43, 0.78), peak * rng.randf_range(0.78, 0.99))
+	var packed: Image = Image.create_from_data(FIELD_SIZE, FIELD_SIZE, false, Image.FORMAT_RG8, data)
 	packed.generate_mipmaps()
 	return ImageTexture.create_from_image(packed)
+
+
+func _dome(data: PackedByteArray, centre: Vector2, radius: float, peak: float) -> void:
+	# Wrap every stamp at tile borders so drifting across the seam is continuous.
+	var falloff: float = peak * 255.0 / (radius * radius)
+	for y: int in range(ceili(centre.y - radius), ceili(centre.y + radius)):
+		var row: int = posmod(y, FIELD_SIZE) * FIELD_SIZE
+		var height: float = peak * 255.0 - (y - centre.y) * (y - centre.y) * falloff
+		for x: int in range(ceili(centre.x - radius), ceili(centre.x + radius)):
+			var index: int = (row + posmod(x, FIELD_SIZE)) * 2 + 1
+			data[index] = maxi(data[index], roundi(height - (x - centre.x) * (x - centre.x) * falloff))
 
 
 func set_night_mode(enabled: bool) -> void:
