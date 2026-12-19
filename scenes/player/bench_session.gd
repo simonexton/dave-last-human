@@ -66,6 +66,12 @@ func begin(bench: BenchSeat) -> void:
 
 func _phase(next: Phase) -> void:
 	if next == Phase.LOWER:
+		if _bench.has_meta("camp_item"):
+			var facing: Vector3 = _bench.outward()
+			var pose: Transform3D = dave.global_transform
+			body.rotation.y = atan2(-facing.x,-facing.z)
+			dave.global_transform = pose
+			orbit.rotation.x = -.12
 		_recline = _bench.seat.rotation.x
 		orbit.set_occupied_bench(_bench.get_parent() as StaticBody3D)
 		inventory_visibility_changed.emit(false)

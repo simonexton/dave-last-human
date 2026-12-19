@@ -55,6 +55,14 @@ func _ready() -> void:
 	props.shelf.rotation.y = -0.7
 	spaces = [self, van, hut, props.cab, props.shelf, chair, props.sign]
 	_table = props.side_table(chair)
+	var dressing: Script = preload("res://scenes/world/muddlecombe/holiday/dressing.gd")
+	dressing.desk(hut)
+	dressing.person(hut,"Margaret",Vector3(0,.04,1.58))
+	var pitch: Node3D = dressing.root(self,"Neighbours",Vector3(-51,4,83))
+	pitch.rotation.y = PI
+	dressing.caravan(pitch)
+	dressing.person(pitch,"Barry",Vector3(1.21,0,2.57))
+	dressing.person(pitch,"Jean",Vector3(-1.02,0,2.24))
 
 
 func _point(distance: float) -> Vector3:
@@ -76,7 +84,7 @@ func prepare(shot: Shot) -> void:
 	props.shelf.visible = shot.space == 4
 	van.visible = not props.cab.visible
 	props.sign.visible = id in [&"Somerset", &"Roadside", &"Following"]
-	props.notice.visible = shot.light != Preferences.TimeOfDay.MORNING
+	props.notice.visible = false
 	chair.visible = shot.light != Preferences.TimeOfDay.AFTERNOON
 	chair.scale = Vector3.ONE
 	_table.visible = shot.name != &"Deckchair" and shot.light != Preferences.TimeOfDay.MORNING

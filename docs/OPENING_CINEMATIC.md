@@ -1,5 +1,7 @@
 # The Night Before
 
+The Stage 3.4 arrival film hands over at occupied reception. The disappearance now follows playable camp setup and sleep. Earlier transition notes describe the previous cut. [Playable prologue](PLAYABLE_PROLOGUE.md)
+
 **Stage 3.1a · First real-time prototype · Positively reviewed by Simon**
 
 Stage 3.2a preserves the original cinematic van. The [marigold gameplay candidate](CAMPERVAN.md) appears at handover. The storyboard and recording show the earlier Stage 3.1 gameplay placeholder.

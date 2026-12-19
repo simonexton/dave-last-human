@@ -10,6 +10,34 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
+### 3.5 · Make Yourself at Home — awaiting Simon’s gameplay and visual review
+
+Layout Study 01 is live in F5. Finish registration to open the entrance, unpack through the sliding door and place or move gear around pitch seven. Sleep retains the arrangement. The village gate opens by hand from Day Two. Save version 5 supports earlier adventures. Shift+F7 → Prologue 15 starts after registration.
+
+262 automated checks passed across the save, restart, morning, prologue and campsite suites. Rendered interactions and a separate lane traversal covered arrival through the radio. Medium morning spawn GPU cost rose by 0.73 ms at 1080p and 0.59 ms at 3440 × 1440. Gates and campsite art remain temporary. Placement uses conservative clearances and a finite automatic layout search. Previous outstanding reviews remain open.
+
+[Controls](docs/PLAYABLE_PROLOGUE.md) · [Survey ZIP](../Art/Environment/Muddlecombe/Review/Stage_3.5/Muddlecombe_Campsite_Stage_3_5_Survey.zip) · [Results](../Art/Environment/Muddlecombe/Review/Stage_3.5/IMPLEMENTATION_REPORT.md) · [Pre-stage backup](../Art/Environment/Muddlecombe/History/Pre_3.5/)
+
+### 3.4 · A Few Days Away — awaiting Simon’s creative and gameplay review
+
+F5 New Game now opens at occupied reception after the arrival film. Pitch seven, neighbours, first tea, sleep, 03:17 and the deserted campsite lead into the existing Chapter One. Version 4 retains earlier morning saves. Shift+F7 offers isolated rehearsals. Rendered New Game through Continue passed alongside 218 automated checks. Temporary residents, equipment, dialogue and timing need review. Earlier approvals and outstanding work remain unchanged.
+
+[Play and captures](docs/PLAYABLE_PROLOGUE.md) · [Verification and recovery](docs/CAMPSITE_WORLD_STATES.md) · [Artwork handoff](docs/CAMPSITE_ARTWORK_REQUIREMENTS.md)
+
+### Chapter One · A Nice Cup of Tea · 3.3
+
+**[Playable candidate and review captures](docs/CHAPTER_ONE_FIRST_MORNING.md) await Simon’s gameplay and creative approval.** F5 → New Game reaches the existing morning handover. Explore reception, patch the bucket with tape, use the Green pump and return for tea and the first radio message. The journal and version 3 saves track flexible discovery. Shift+F7 in a test adventure opens Chapter One presets and resets.
+
+Rendered mixed-input progression through Continue and isolated regression checks passed. No known progression blocker. Temporary props, choreography, effects and dialogue need review. Prior visual decisions and outstanding approvals remain in place. Chapter Two has not started.
+
+### Campervan interaction refinement
+
+**[Targeting changes](docs/CAMPERVAN.md#interaction-targeting) await Simon’s review.** Aim at the visible sliding panel to open or close it. The doorway is clear for the journal. Body inspection is inactive and its lines are retained. Both perspectives, rapid clicks, walk-away, collision, camera clearance, journal access and both saved door positions passed. The current V1.1 appearance stays in use. Further artwork polish is deferred.
+
+### Dave’s campervan V1.1 · original vehicle refinement
+
+**[Matched views and measurements](docs/CAMPERVAN.md#original-vehicle-refinement) await Simon’s visual approval.** Simon rejected the V2 replacement. The original 3.2b van remains the approved fallback. The F5 pitch now uses the V1.1 finish with unchanged roof, dimensions, door travel, interior and gameplay. Opening handover, slider, journal, deckchair, seated recovery and reset passed. Check fine seams and wheel arch edges while orbiting. Commercial clearance remains pending.
+
 ### Dave’s deckchair V2 · A quiet sit down
 
 **[Playable candidate and review views](docs/MUDDLECOMBE_WORLD.md#deckchair-v2) awaiting Simon’s visual approval.** At Morning turn right and approach the striped chair beside the van. Left-click to sit or stand. The gameplay pitch alone replaces the placeholder. Seated loads return Dave to his feet. The intro handover, journal, slider, repeated sits, exit fallback, pause, Reduced Motion, camera, seated reload, test reset, Green bench and walk to reception passed. Check sling and shoe contact in motion.

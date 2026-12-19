@@ -77,6 +77,22 @@ func _ready() -> void:
 	_preferences()
 
 
+func add_item(tool: ToolDefinition) -> void:
+	var slot: ToolSlot = ToolSlot.new()
+	bar.add_child(slot)
+	bar.move_child(slot,_empty_hand.get_index())
+	hints.selection_key.text = ControlsHint.binding(&"tool_slot_1")+"–"+_slot_key(tool)
+	slot.setup(tool.inventory_icon,_slot_key(tool),slot_size)
+	_slots[tool] = slot
+	slot.highlight(false,0.0)
+	bar.reset_size()
+
+
+func item_icon(tool: ToolDefinition, icon: Texture2D) -> void:
+	var slot: ToolSlot = _slots[tool]
+	slot.set_icon(icon)
+
+
 func _preferences() -> void:
 	hud_scale = Preferences.values["hud"] * 0.01
 	reduced_motion = bool(Preferences.values["reduced"])
@@ -247,7 +263,7 @@ func is_speaking(except_line: String = "") -> bool:
 	return _speech != null and _speech.is_running() and (except_line.is_empty() or _observation != except_line)
 
 
-func show_observation(line: String) -> void:
+func show_observation(line: String, minimum: float = 2.0) -> void:
 	_observation = line
 	if _speech:
 		_speech.kill()
@@ -259,7 +275,7 @@ func show_observation(line: String) -> void:
 		_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
 	_speech.tween_callback(_set_line.bind(line))
 	_speech.tween_property(subtitle, "modulate:a", 1.0, FADE_TIME)
-	_speech.tween_interval(maxf(2.0, line.length() / CHARACTERS_PER_SECOND))
+	_speech.tween_interval(maxf(minimum, line.length() / CHARACTERS_PER_SECOND))
 	_speech.tween_property(subtitle, "modulate:a", 0.0, FADE_TIME)
 	_speech.finished.connect(_update_wheel)
 	_update_wheel()

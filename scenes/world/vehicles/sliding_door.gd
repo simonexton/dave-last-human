@@ -1,13 +1,12 @@
 extends Interactable
 
-## DoorTarget is ray-only. Dave and the camera meet a fixed envelope throughout.
+## The interaction surface travels with the panel. The physical envelope stays fixed.
 const RELEASE: Vector3 = Vector3(0.012, 0, 0)
 const OUT: Vector3 = Vector3(0.177, 0, 0)
 const BACK: Vector3 = Vector3(0.177, 0, 1.161)
 const PARKED: Vector3 = Vector3(0.169, 0, 1.155)
 
 @onready var panel: Node3D = $"../../Visual/Slider"
-@onready var rear_target: CollisionShape3D = $"../Parked"
 @onready var sound: AudioStreamPlayer3D = $"../Mechanism"
 var opened: bool = false
 var _moving: bool = false
@@ -17,7 +16,6 @@ func _ready() -> void:
 	super()
 	panel.position = Vector3.ZERO
 	verb = "Open"
-	rear_target.disabled = true
 
 
 func is_available() -> bool:
@@ -52,7 +50,6 @@ func _travel(motion: Tween, destination: Vector3, seconds: float) -> void:
 func _latched() -> void:
 	opened = not opened
 	verb = "Close" if opened else "Open"
-	rear_target.set_deferred("disabled", not opened)
 	_moving = false
 
 
@@ -60,12 +57,3 @@ func restore_latch(open: bool) -> void:
 	opened = open
 	panel.position = PARKED if open else Vector3.ZERO
 	verb = "Close" if open else "Open"
-	rear_target.disabled = not open
-
-
-func target_at(origin: Vector3, hit: Vector3) -> Interactable:
-	if opened and not _moving:
-		var journal: Interactable = get_node_or_null("../../TravelJournal/Interactable")
-		if journal and journal.call("aimed",origin,hit):
-			return journal
-	return self

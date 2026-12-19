@@ -1,7 +1,8 @@
 extends RefCounted
 
 ## Only slot numbers supplied by the application can become filenames.
-const VERSION: int = 2
+const VERSION: int = 5
+const MORNING: Dictionary = {"bucket":0, "patch":0.0, "kettle":0}
 const TOOLS: Array[String] = ["adjustable_spanner","feather_duster","duct_tape","digestive_biscuit"]
 const SLOTS: Array[String] = ["manual/1","manual/2","manual/3","autosave/1","autosave/2","autosave/3"]
 const CHECKS: Array[String] = ["checkpoints/1","checkpoints/2","checkpoints/3","checkpoints/4","checkpoints/5","checkpoints/6"]
@@ -54,7 +55,43 @@ func valid(d: Dictionary) -> bool:
 	for key: String in ["inventory","collected","events","dialogue","clues","objectives","completed"]:
 		if not _strings(d.get(key)):
 			return false
-	if d.inventory != TOOLS or (d.tool != "" and not d.tool in TOOLS):
+	if not d.get("holiday") is Dictionary:
+		return false
+	var h: Dictionary = d.holiday
+	if not h.get("village_open") is bool or (h.village_open and h.get("day")!=2):
+		return false
+	if h.has("gear"):
+		if not h.gear is Dictionary or (not h.gear.is_empty() and h.get("kit")!=true):
+			return false
+		for key: Variant in h.gear:
+			if key not in ["tent","chair","table"] or not h.gear[key] is Array or h.gear[key].size()!=3:
+				return false
+			for coord: Variant in h.gear[key]:
+				if not _number(coord,-10000,10000):
+					return false
+	for flag: String in ["signed","pitch","kit","chair","table","bolt","outside"]:
+		if not h.get(flag) is bool:
+			return false
+	if not _number(h.get("day"),1,2,true) or not _number(h.get("tent"),0,5,true) or not _number(h.get("tea"),0,3,true):
+		return false
+	if (h.pitch and not h.signed) or (h.kit and not h.pitch) or (h.tea>0 and not h.signed):
+		return false
+	if (not h.kit and (h.chair or h.table or h.tent>0)) or (h.outside and (not h.table or h.tea!=3)):
+		return false
+	if h.day==2 and not preload("holiday.gd").ready(h):
+		return false
+	if not d.get("morning") is Dictionary:
+		return false
+	var m: Dictionary = d.morning
+	if not _number(m.get("bucket"),0,4,true) or not _number(m.get("kettle"),0,4,true) or not _number(m.get("patch"),0,1):
+		return false
+	if h.day==1 and (m.bucket!=0 or m.kettle!=0 or d.get("inspected")!=false):
+		return false
+	if (m.bucket<2 and m.patch!=0) or (m.bucket>=3)!=(m.patch==1):
+		return false
+	if (m.kettle>=2 and m.bucket!=3) or ((m.kettle>=2 or m.bucket==4) and d.get("operated")!=true):
+		return false
+	if d.inventory != TOOLS or (d.tool != "" and not d.tool in TOOLS and not (d.tool=="bucket" and m.bucket>=2)):
 		return false
 	for key: String in ["door","operated","inspected","first_person","introduced"]:
 		if not d.get(key) is bool:
@@ -97,6 +134,17 @@ func _read(file: String) -> Dictionary:
 		if not d.has("save_id"):
 			d.save_id = "legacy-"+JSON.stringify(d).md5_text()
 		d.version = 2
+	if d.version==2:
+		d.morning = MORNING.duplicate()
+		d.version = 3
+	if d.version==3:
+		d.holiday = preload("holiday.gd").morning()
+		d.version = 4
+	if d.version==4:
+		if not d.get("holiday") is Dictionary:
+			return {}
+		d.holiday.village_open = d.holiday.get("day")==2 and d.get("operated")==true
+		d.version = 5
 	if d.version!=VERSION:
 		error = NEWER
 		return {}

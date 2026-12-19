@@ -1,8 +1,52 @@
-# Dave’s campervan · Stage 3.2c
+# Dave’s campervan · V1.1
+
+## Interaction targeting
+
+At Morning, turn left and left-click the sliding panel, its curtain or its handle. Once open, aim at the brown book on the right for **Open journal**. Aim at the panel parked towards the rear for **Close campervan**. The empty doorway and general body have no campervan prompt. In [Stage 3.3](CHAPTER_ONE_FIRST_MORNING.md), aim through the open slider at the kettle or radio for their own actions. The old observations remain disabled on the scene.
+
+The central InteractionRay uses its centre ray when it reaches the physical van box. A second query excludes that box and tests the visible surfaces. The exterior occludes, the panel and handle targets follow the animated slider, and the journal has an independent area on its cover. In third person Dave must also have a clear line of sight to the same target within reach. Door travel locks all these interactions until the latch settles. Future interior actions can register their own shape with [add_surface](../scenes/world/vehicles/campervan_targets.gd). The aperture check applies to all interior actions.
+
+Godot 4.8 passed 136 rendered assertions across both perspectives, including repeated clicks, prompt stability, opening and closing, journal use, walking away and back, collision, camera clearance and both saved latch positions. A separate F5-path run verified the opening handover and solid-body occlusion. All 120 save and restart assertions passed with isolated profiles. Simon is retaining V1.1 for now. Further graphics work is deferred.
+
+## Original vehicle refinement
+
+**Awaiting Simon’s visual approval.** [Compare 16 matched views](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/V11/compare.html) · [Editable candidate and rebuild notes](../../Art/Environment/Vehicles/Daves_Campervan_V1/INDEX.md) · [Pre-refinement checkpoint](../../Art/Environment/Vehicles/Daves_Campervan_V1/History/Pre_V11/)
+
+F5 → New Game → Morning. Turn left, orbit the cab and left-click the curtained door. The slider comparison includes the closed and fully parked positions. The comparison page works offline. Move its divider or open either PNG at full size.
+
+Only the gameplay exterior GLB and its extracted texture set changed in Game. Simon rejected V2. The 3.2b editable vehicle was the input. The opening, deckchair, campervan scene, collision, labels, journal, furnished kit, sound and gameplay scripts are unchanged.
+
+### Diagnosis and work
+
+- With normal mapping disabled, the interrupted cab seams, old handle shadows and mottled wheel centres remained. Neutral material revealed the tyre flats, distorted mounts and stepped lamp construction. The two slider outlines came from separate fixed and moving trim. Original texture mipmaps and linear mip filtering were active.
+- The original Body had 157 faces covering less than 0.01 atlas pixel each, 121 edges with more than two incident faces and 438 corner normals pointing behind their face. No exact duplicate triangles. Tight cuts and open panel boundaries make indiscriminate welding or normal recalculation risky. The candidate retains the original shell topology outside the local work. Some small UV islands, irregular arch edges and painted seams remain.
+- Replaced local wheel, mirror, handle and wiper pieces, inset the hills on the original badge, supported the hubs and badge, rolled the lamp housing into a curved lens and adjusted indicator and lower grille seating. Rounded rubber beads follow the existing windows. Smoothed the screen normals and raised glass roughness from 0.24 to 0.29. Repaired local colour, relief and roughness texels and removed duplicate outer jamb strips. The moving seal remains. All three maps are 2K with the original compression settings.
+- Blender reopen confirmed identical extrema, 4.5005 m long, 2.04665 m wide and 2.65782 m tall. All 10,473 retained Body triangles match original vertex coordinates, including all 628 triangles above 1.97 m. Glazing, slider and liner vertex arrays match exactly. The 101-position clearance sweep passed and three closed-door ray grids found no exposed interior furnishings.
+
+### Godot comparison
+
+Godot 4.8 Forward+, RTX 3080 Ti, Medium, Morning, closed door. Same 1920 × 1080 window captures, 25° vertical field of view, camera at van-local (5.5, 2.35, −6.4) aimed at (0, 1.27, 0). Viewport texture reported a logical 3200 × 1800. Medians from 100 frames after warm-up, one run per version. GPU time, calls and texture memory cover the whole scene. The small timing difference includes run-to-run variation.
+
+| Measure | Approved | V1.1 |
+|---|---:|---:|
+| Exterior triangles | 25,727 | 35,485 |
+| Imported vertices | 25,586 | 30,638 |
+| Materials / surfaces | 3 / 5 | 3 / 5 |
+| Draw calls | 101 | 101 |
+| Texture memory, MiB | 1,336.95 | 1,336.95 |
+| GPU time, ms | 1.895 | 2.055 |
+
+Checked Morning, Afternoon, Sunset and Night. Sampled a 121-frame camera sweep across the screen and side. No obvious glazing flicker in sampled frames. Very fine lines can still alias. The rendered comparisons use fixed review cameras in the playable scene. A separate isolated main-menu run through the opening verified Morning, repeated door input, journal targeting, opening and closing, chair and bench use, seated save recovery and developer reset. Audio quality was not independently reviewed.
+
+### Rollback
+
+Close Godot. Keep the V1.1 candidate. Restore only the checkpoint’s `Game/assets/models/vehicles/daves_campervan.glb` to the matching Game path and reimport. The original JPGs, import settings and scene are still present. The checkpoint manifest covers 35 files. Avoid restoring unrelated progress or editing the film.
+
+## Approved interior and earlier stages
 
 **Simon visually approved the 3.2a exterior, 3.2b sliding door and 3.2c furnished interior. Commercial clearance remains open.**
 
-The separate Stage 3.2d journal sits on a small ledge inside the right side of the doorway. The original kit and vehicle GLBs remain unchanged. Aim at the book for **Open journal** or elsewhere on the doorway to close the slider. [Journal and save behaviour](SAVE_SYSTEM.md) awaits review.
+The separate Stage 3.2d journal sits on a small ledge inside the right side of the doorway. Aim at the book for **Open journal**. [Journal and save behaviour](SAVE_SYSTEM.md) awaits review.
 
 F5 → New Game → Morning. Turn left and left-click **Open campervan**. Dave remains outside. The kettle is cold, the hob is off and the radio stays silent.
 
@@ -25,7 +69,7 @@ Blender checked 101 travel positions and 52,440 sightlines through the closed do
 
 ## Stage 3.2b · approved sliding door
 
-F5 → New Game → Morning. Turn left towards the curtained door behind the cab. Left-click **Open campervan**, then target the opening or parked panel and left-click **Close campervan**. Other panels retain the inspection lines. F6 on `res://scenes/world/muddlecombe/muddlecombe.tscn` goes straight to camp. The intro still uses its original van.
+F5 → New Game → Morning. Turn left towards the curtained door behind the cab. Left-click **Open campervan**, then target the parked panel and left-click **Close campervan**. F6 on `res://scenes/world/muddlecombe/muddlecombe.tscn` goes straight to camp. The intro still uses its original van.
 
 [Front](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/01_Front.png) · [Rear](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/02_Rear.png) · [Closed](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/03_Closed.png) · [Sliding](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/04_Sliding.png) · [Open](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/05_Open.png) · [Dave](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/06_Dave.png) · [Interior](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/07_Interior.png) · [Glazing](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/08_Glass.png) · [Sunset](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/09_Sunset.png) · [Night](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/10_Night.png) · [Gameplay clip](../../Art/Environment/Vehicles/Daves_Campervan_V1/Review/Stage_3.2b/Sliding_Door.avi)
 
@@ -33,7 +77,7 @@ F5 → New Game → Morning. Turn left towards the curtained door behind the cab
 
 The [scene](../scenes/world/vehicles/daves_campervan.tscn) loads the [gameplay GLB](../assets/models/vehicles/daves_campervan.glb). Closed mesh bounds are 4.5005 × 2.047 × 2.658 m including new trim. Scale, pitch transform and spawn are unchanged. The local cut retains the original UVs, paint and curtain. The handle, frame, seal and inner face release together by 12 mm. The assembly moves out, travels rearward and settles at local (0.169, 0, 1.155) in 1.42 seconds. Closing reverses the path. Generated click, slide, stop and latch sounds use SFX.
 
-Layer 4 ray targets sit ahead of a fixed layer 1 box (2.06 × 2.65 × 4.48 m, offset +0.10 m X). The box reserves sliding space even when closed. The arm retracts close to the body. Dave stays outside the temporary cream and timber enclosure. No door state persists. Three tinted panes share one glass material. The hill badges, hub caps, grille, lights and editable D4 VES labels are provisional. Covered artwork still exists in the texture. Recheck rights before release.
+The fixed layer 1 box (2.06 × 2.65 × 4.48 m, offset +0.10 m X) reserves sliding space even when closed. The arm retracts close to the body. Dave stays outside. Stable door states persist through the save system. Three tinted panes share one glass material. The hill badges, hub caps, grille, lights and editable D4 VES labels are provisional. Covered artwork still exists in the texture. Recheck rights before release.
 
 Use the [Art index](../../Art/Environment/Vehicles/Daves_Campervan_V1/INDEX.md) for the separate Blender candidate, adjustable wear and build scripts. To restore 3.2a, copy the GLB and reusable vehicle scene from the [checkpoint](../../Art/Environment/Vehicles/Daves_Campervan_V1/History/Stage_3.2a/Game/) to their matching Game paths and reimport. The campsite and maps are unchanged.
 

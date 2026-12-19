@@ -34,7 +34,10 @@ static func label(value: String, cap: bool = false) -> Label:
 	return item
 
 
-func _row(parent: VBoxContainer, key: String, description: String) -> void:
+var selection_key: Label
+
+
+func _row(parent: VBoxContainer, key: String, description: String) -> Label:
 	var row: HBoxContainer = HBoxContainer.new()
 	parent.add_child(row)
 	var keys: HBoxContainer = HBoxContainer.new()
@@ -48,8 +51,10 @@ func _row(parent: VBoxContainer, key: String, description: String) -> void:
 		mouse.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		mouse.custom_minimum_size = Vector2(21, 24)
 		keys.add_child(mouse)
-	keys.add_child(label(key, true))
+	var keycap: Label = label(key,true)
+	keys.add_child(keycap)
 	row.add_child(label(description))
+	return keycap
 
 
 func _ready() -> void:
@@ -66,7 +71,7 @@ func _ready() -> void:
 	_row(list, binding(&"primary_interact"), "Interact / Use tool")
 	_row(list, binding(&"exit_repair"), "Exit repair")
 	_row(list, binding(&"interact"), "Alternative interact")
-	_row(list, selection, "Select tool")
+	selection_key = _row(list, selection, "Select tool")
 	_row(list, binding(&"next_tool"), "Cycle tools")
 	_row(list, binding(&"unequip_tool"), "Put away")
 	_row(list, binding(&"release_mouse"), "Exit repair / Pause")

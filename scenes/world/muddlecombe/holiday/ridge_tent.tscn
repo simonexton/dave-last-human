@@ -1,0 +1,5 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scenes/world/muddlecombe/holiday/ridge_tent.gd" id="script"]
+
+[node name="RidgeTent" type="Node3D"]
+script = ExtResource("script")

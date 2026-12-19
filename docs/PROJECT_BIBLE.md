@@ -10,7 +10,7 @@ This document is the source of truth for design intent and technical defaults. P
 ## 1. Game Overview, Tone & Visual Direction
 
 ### Premise
-Dave wakes in his cluttered retro campervan to discover that everyone in a sleepy British countryside village has vanished overnight. There are no zombies, enemies or battles. There is, however, an unreasonable amount of maintenance to be done.
+Dave arrives for a quiet camping holiday, meets his neighbours and wakes in his tent to discover that everyone in a sleepy British countryside village has vanished overnight. There are no zombies, enemies or battles. There is, however, an unreasonable amount of maintenance to be done.
 
 Explore a scenic, overgrown valley inspired by Somerset, repair its eccentric landmarks, make the campervan increasingly comfortable, and gradually discover what happened to the villagers.
 
@@ -211,6 +211,10 @@ Feature-specific scripts live beside their scenes; only shared code goes in `scr
 ## 5. Milestone 1 — Greybox Vertical Slice
 
 **Goal:** A playable 5–10 minute experience that proves the complete repair-and-return loop before investing in full art, story or world size. Proposed landmark: a broken village water pump. This is a prototype choice, not locked narrative canon.
+
+### Current playable roadmap
+
+Stage 3.5 adds compulsory registration, morning village access and movable camping gear on pitch seven. The campsite experience awaits Simon’s review. Stage 3.4 connects [A Few Days Away](PLAYABLE_PROLOGUE.md) to Chapter One through the second tea and first transmission. Simon’s gameplay and creative review comes next. Final campsite artwork remains proposed. Chapter Two is outside this milestone. Treat the older checklist below as planning history wherever it differs from the playable route.
 
 ### Build order and checklist
 

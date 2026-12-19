@@ -35,6 +35,10 @@ func setup(icon: Texture2D, key: String, width: float) -> void:
 	_mark.hide()
 
 
+func set_icon(icon: Texture2D) -> void:
+	_icon.texture = icon
+
+
 func highlight(selected: bool, duration: float) -> void:
 	if _animation:
 		_animation.kill()

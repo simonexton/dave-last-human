@@ -14,7 +14,17 @@ const RESOLUTION: int = 512
 var lane: Curve2D = Curve2D.new()
 
 
+var camping: bool = false
+const DRIVE: Vector2 = Vector2(-49,49)
+const BAY: Vector2 = Vector2(-46,62)
+const FORK: Vector2 = Vector2(-55,73)
+const SPUR: Vector2 = Vector2(-51,77)
+
+
 func _ready() -> void:
+	if camping:
+		knots = PackedVector2Array([Vector2(-58.64,75.36),FORK,Vector2(-50,66),
+			Vector2(-46,63.5),Vector2(-40,63.6),Vector2(-36.7,58.9)]) + knots.slice(3)
 	for i: int in knots.size():
 		var tangent: Vector2 = (knots[mini(i + 1, knots.size() - 1)] - knots[maxi(0, i - 1)]) / 6.0
 		lane.add_point(knots[i], -tangent, tangent)
@@ -36,6 +46,9 @@ func _ready() -> void:
 ## Outside the opening corridor, blend broad hills into future landmark pads.
 func elevation(p: Vector2) -> float:
 	var grade: float = smoothstep(21, 45, p.y) + 2.0 * smoothstep(47, 59, p.y) + smoothstep(64, 71, p.y)
+	if camping:
+		# Level the swing of the entrance gate before blending back to the lane.
+		grade = lerpf(3.0,grade,smoothstep(2.6,5.1,p.distance_to(Vector2(-50,66))))
 	var edge: float = maxf(absf(p.x + 24) - 46, absf(p.y - 33) - 55)
 	if edge <= 0:
 		return grade
@@ -57,7 +70,12 @@ func _paint() -> Image:
 			var width: float = 1.65 + 0.55 * (1.0 - smoothstep(4, 10, p.distance_to(Vector2(-11, 46))))
 			var inside: float = width - p.distance_to(lane.get_closest_point(p))
 			inside = maxf(inside, 2.65 - p.length())
-			inside = maxf(inside, 2.4 - p.distance_to(Vector2(-42, 61)))
+			if camping and p.x < -32 and p.y > 45:
+				inside = maxf(inside,3.27-p.distance_to(BAY))
+				inside = maxf(inside,1.91-p.distance_to(Geometry2D.get_closest_point_to_segment(p,DRIVE,BAY)))
+				inside = maxf(inside,.78-p.distance_to(Geometry2D.get_closest_point_to_segment(p,FORK,SPUR)))
+			elif not camping:
+				inside = maxf(inside, 2.4 - p.distance_to(Vector2(-42, 61)))
 			# Fade noise before the texture clamps across distant hills.
 			var margin: int = mini(mini(x, z), RESOLUTION - 1 - maxi(x, z))
 			var fade: float = smoothstep(0, 48, margin)

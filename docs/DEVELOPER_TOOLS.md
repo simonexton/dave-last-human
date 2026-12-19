@@ -1,5 +1,7 @@
 # Test adventures · 3.2d
 
+Prologue 15 starts just after registration. 03 starts at the van with the gear packed. 07 includes a complete pitch. Stage 3.4 replaces the old fresh-start choice with Start at reception and First morning. Use Shift+F7 again inside a test for Prologue and Reset complete adventure. [Playable prologue](PLAYABLE_PROLOGUE.md)
+
 **Shift+F7** opens the test menu from the title screen or Muddlecombe in a Godot 4.8 editor debug run. This avoids F8, Godot’s Stop shortcut. F3 and F4 still control performance information. The existing Dev Village is on the title screen’s test menu and remains available directly with F6 on `scenes/main/main.tscn`.
 
 ## Safe workflow
@@ -10,12 +12,16 @@
 
 The active test store lives under `user://development/saves/` with separate `manual`, `autosave` and `checkpoints` folders. The player store is detached during testing. The normal title screen restores the player store before computing Continue. The standard Settings screen still changes application preferences on Apply.
 
+## Chapter One
+
+Inside a test adventure, press **Shift+F7 → Chapter One**. Use the [16 presets and six resets](CHAPTER_ONE_FIRST_MORNING.md#test-adventures) in this panel. The separate Checkpoints page still holds six named snapshots. To run chapter regressions, use the disposable profile procedure below with a new directory and substitute `res://tests/saves/first_morning.gd` for the first script. Omit the restart invocation for that suite.
+
 ## Controls and dependencies
 
-- **Locations** uses seven named destinations for the campervan, campsite reception, country lane, Green entrance, pump, bench and Nigel’s encounter. A fresh scene restores the copied state and checks the field and standing capsule. Teleports grant no objectives.
-- **Reset pump** clears inspection, cleaning, turns, operation, both water surfaces and the dependent duck encounter.
+- **Locations** uses seven named destinations for the campervan, campsite reception, country lane, Green entrance, pump, bench and Nigel’s encounter. A fresh scene restores the copied state and checks the field and standing capsule. Arrival can trigger local observations and discovery of the Green.
+- **Reset pump** clears inspection, cleaning, turns, operation, both water surfaces and the dependent duck encounter. Resetting the pump or Nigel clears downstream water and tea progress.
 - **Reset Nigel** prepares a repaired, unoperated pump. Operate it once to introduce him again.
-- **Reset inventory** restores the four starting tools and empty hands. **Reset campervan** closes the door and clears campervan and journal observations.
+- **Reset inventory** restores the four starting tools and empty hands. It returns the bucket to reception and clears dependent tea progress. **Reset campervan** closes the door and clears campervan and journal observations.
 - **Environment** previews all four light profiles without saving a preference. Restore normal lighting returns to the underlying test profile.
 - Add a supported event to the reset dispatcher only after defining its prerequisites, downstream changes and journal consequences. Add a regression case for each new action. Keep unavailable story events hidden.
 

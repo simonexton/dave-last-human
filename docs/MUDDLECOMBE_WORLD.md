@@ -1,5 +1,7 @@
 # Muddlecombe • The First Morning
 
+Stage 3.5 applies Layout Study 01 in gameplay. [Survey and planner export](../../Art/Environment/Muddlecombe/Review/Stage_3.5/). Open the wooden VILLAGE gate on Day Two to reach the original lane. Stage 3.4 uses the same campsite for occupied arrival and the deserted morning. See [world states](CAMPSITE_WORLD_STATES.md) for vehicle placement and persistence. [Playable prologue](PLAYABLE_PROLOGUE.md)
+
 **Stage 3.1 · Playable layout awaiting Simon’s review · 19 December 2026**
 
 **Stage 3.2c** adds the visually approved furnishings behind the sliding door of [Dave’s campervan](CAMPERVAN.md). Turn left at Morning and left-click the door to open or close it. Dave stays outside. The original views below document Stage 3.1. F5 → New Game keeps the original intro vehicle before the handover. Dev Village retains the earlier test world.
@@ -77,7 +79,7 @@ Godot metres, X east, −Z north, Y elevation. The envelope spans X −250 to 25
 - Edit the campsite and Village Green scenes in `districts/` and the lane in `routes/`. The main scene owns the six future markers, shared gameplay instances and `OutsideDoor` spawn. Its Morning override only changes the local lighting at startup. Disable **Start In Morning** to start with the saved profile. Settings Apply or Cancel returns control to normal preferences.
 - The Green’s `Field` builds 50 m tiles with matching collision. Its exported XZ knots generate the gravel mask. Reopen after editing. The grade, level pads and distant hills are in `terrain/valley.gd`. If moving landmarks, realign knots, pads, gravel widenings, planting exclusions and the separately placed scenery. Future sites are geography only.
 - Keep the shared floor, Green and apron under `Village` for Nigel. The former development lane overlay list is empty because the new lane runs directly on the terrain. The encounter markers retain their pump-relative offsets. Existing companion logic assumes a level floor and does not support travelling over the valley slopes.
-- Edit wall patterns and hedge lengths on the lane nodes. Lowercase reverses an existing stone module. The mixed walls and birches remain candidates. No approvals or rights statuses changed. Van, hut, notice, tap, chair, pitches, hedges, cottages and stopped 3:17 tower are layout stand-ins. The notice and tap are visual clues only.
+- Edit wall patterns and hedge lengths on the lane nodes. Lowercase reverses an existing stone module. The mixed walls and birches remain candidates. No approvals or rights statuses changed. Van, hut, notice, tap, chair, pitches, hedges, cottages and stopped 3:17 tower are layout stand-ins. [Stage 3.3](CHAPTER_ONE_FIRST_MORNING.md) makes the tap, notice and bucket interactive in gameplay. The opening uses the original layout.
 
 ## Verification
 

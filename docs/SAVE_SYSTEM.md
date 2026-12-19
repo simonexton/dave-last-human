@@ -1,10 +1,12 @@
 # Save Game and travel journal · 3.2d
 
+Version 5 records pitch-relative gear and the pedestrian gate. Version 4 adds the holiday and its journal section. Earlier saves retain morning progress. See the [current save contract](CAMPSITE_WORLD_STATES.md#save-contract) for migration and night checkpoints. [Playable prologue](PLAYABLE_PROLOGUE.md)
+
 **Playable F5 candidate awaiting Simon’s visual and functional review.**
 
 F5 → New Game plays The Night Before. Continue chooses the newest valid player entry across both histories. Load Game offers separate manual and automatic tabs. A new adventure keeps all manual entries and warns about rotation of previous autosaves. Returning or quitting asks before leaving. Progress since the last successful save can be lost.
 
-Use Escape → Save Game during exploration. Exit a repair view first. At the van, open the slider and aim at the brown book on the right. Left-click **Open journal**. Writing uses the same three manual slots. Close or Escape returns to the previous view. Looking at the doorway away from the book closes the slider. The journal observation and artwork remain candidates.
+Use Escape → Save Game during exploration. Exit a repair view first. At the van, open the slider and aim at the brown book on the right. Left-click **Open journal**. Writing uses the same three manual slots. Close or Escape returns to the previous view. To close the slider, left-click the parked panel towards the rear of the van. The journal observation and artwork remain candidates.
 
 ## Review images
 
@@ -27,21 +29,22 @@ For recovery, first use **Load Game** and look for a backup or earlier autosave.
 
 ## Persistence contract
 
-[Adventure](../scripts/autoload/adventure.gd) coordinates the playable world. [SaveStore](../scripts/saves/save_store.gd) reads limited-size JSON from a fixed set of paths. Saves supply data only. No script, resource, destination path or scene is selected from the file. Version 2 records the build, adventure ID, save ID, creation and save timestamps, unpaused playtime in seconds, location, chapter, world and story state.
+[Adventure](../scripts/autoload/adventure.gd) coordinates the playable world. [SaveStore](../scripts/saves/save_store.gd) reads limited-size JSON from a fixed set of paths. Saves supply data only. No script, resource, destination path or scene is selected from the file. Version 3 records the build, adventure ID, save ID, creation and save timestamps, unpaused playtime in seconds, location, chapter, world and story state.
 
 | Domain | Stable meaning |
 |---|---|
 | `muddlecombe`, `first_morning` | Active playable world and chapter. The opening is complete at the Morning handover. |
 | Player | Floor position, yaw, pitch, exploration perspective and equipped tool ID. Camera distance and other player preferences retain their current settings. |
-| Inventory | The four existing tool IDs, with collected item IDs reserved separately. No invented consumables. |
+| Inventory | The four permanent tool IDs stay fixed. The morning bucket state grants slot 5 on collection. The equipped ID can be `bucket` only while owned. |
 | `village_pump` | Inspection, clean fraction, 0–3 bolt turns, first operation. An operated pump restores both water surfaces and the usable handle. |
 | `campervan`, `campervan_door`, `journal` | Observation cursors, stable latch and first journal line. |
 | `nigel` | Encounter milestone and first follow observation. An unfinished approach can start again. Completed drinking and dialogue milestones advance to the next beat. The companion returns at the trough, without replaying the introduction. |
+| [First Morning](CHAPTER_ONE_FIRST_MORNING.md) | Version 2 entries acquire an unseen bucket and kettle and zero tape progress in memory. Earlier pump, companion and player state survive. See the chapter guide for the state values and recovery points. |
 | Story | Phase, active and completed objectives, event and clue IDs, dialogue and observation cursors. Identical scenery types share cursors. |
 
 Loading rebuilds the scene. The field ray and standing capsule check the saved position before falling back to the nearest clear named marker. Bench poses, active animations, held mouse buttons, overlays and repair cameras are transient. Load returns to exploration. Saving waits for door, lever, camera and tool transitions. Stable cleaning progress and committed turns are preserved.
 
-Morning, finished repair steps, pump operation and the end of Nigel’s introduction schedule a save after 0.65 seconds of stable play. Requests coalesce. A worker writes a detached snapshot and the game joins it before opening the save interface or leaving. The pencil stays still under Reduced Motion. Manual saves can include a 144 × 81 RGB thumbnail from before pause. Dialogue, debug views and automatic entries use the sunrise illustration when no clean thumbnail is available.
+Morning, chapter discoveries, the bucket and kettle transfers, the finished cup, the first transmission, finished repair steps, pump operation and the end of Nigel’s introduction schedule a save after 0.65 seconds of stable play. Requests coalesce. A worker writes a detached snapshot and the game joins it before opening the save interface or leaving. The pencil stays still under Reduced Motion. Manual saves can include a 144 × 81 RGB thumbnail from before pause. Dialogue, debug views and automatic entries use the sunrise illustration when no clean thumbnail is available.
 
 ## Extending the game
 

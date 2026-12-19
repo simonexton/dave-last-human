@@ -1,10 +1,11 @@
 extends Node
 
+const Holiday = preload("res://scripts/saves/holiday.gd")
 const Store = preload("res://scripts/saves/save_store.gd")
 const WORLD: String = "res://scenes/world/muddlecombe/muddlecombe.tscn"
 const OPENING: String = "res://scenes/cinematics/night_before/opening.tscn"
 const MARKERS: Dictionary = {
-	"Campervan": Vector3(-57.2,4,76.8), "Campsite reception": Vector3(-42,3,61),
+	"Campervan": Vector3(-57.2,4,76.8), "Campsite reception": Vector3(-41.7,3,63.95),
 	"Country lane": Vector3(-11,1,46), "Village Green entrance": Vector3(-6,0,7),
 	"Village pump": Vector3(0,0,2.3), "Bench": Vector3(-3.5,0,-2.7),
 	"Nigel encounter": Vector3(1.4,0,2.6)
@@ -18,6 +19,8 @@ var encounter: Node
 var tools: ToolController
 var state: Dictionary
 var pending: Dictionary
+var replay_night: bool = false
+var waking: bool = false
 var starting: bool = false
 var restoring: bool = false
 var development: bool = false
@@ -41,15 +44,27 @@ func _ready() -> void:
 func fresh() -> Dictionary:
 	var now: float = Time.get_unix_time_from_system()
 	return {
-		"version":Store.VERSION, "build":"3.2d", "save_id":"unsaved", "id":str(Time.get_ticks_usec())+"-"+str(randi()),
+		"version":Store.VERSION, "build":"3.5", "holiday":Holiday.morning(), "morning":Store.MORNING.duplicate(), "save_id":"unsaved", "id":str(Time.get_ticks_usec())+"-"+str(randi()),
 		"created":now, "saved":now, "seconds":0.0, "world":"muddlecombe", "chapter":"first_morning",
 		"phase":"morning", "location":"Muddlecombe Campsite", "name":"", "thumbnail":"",
 		"position":[-57.2,4,76.8], "yaw":-0.79, "pitch":-0.244346, "first_person":false,
 		"tool":"", "inventory":Store.TOOLS.duplicate(), "collected":[], "events":["opening_seen"],
-		"objectives":["explore"], "completed":[], "dialogue":[], "clues":[], "observations":{},
+		"objectives":["Make a cup of tea."], "completed":[], "dialogue":[], "clues":[], "observations":{},
 		"extensions":{}, "door":false, "time":0, "inspected":false, "clean":0.0, "turns":0,
 		"operated":false, "nigel":0, "introduced":false
 	}
+
+
+func arrival() -> Dictionary:
+	var data: Dictionary = fresh()
+	data.holiday = Holiday.START.duplicate()
+	data.time = 1
+	data.position = [-41.68,3,63.98]
+	data.yaw = 0.0
+	data.pitch = -.03
+	data.location = "Campsite reception"
+	refresh_story(data)
+	return data
 
 
 func bind_world(scene: Node3D) -> void:
@@ -60,6 +75,7 @@ func bind_world(scene: Node3D) -> void:
 	encounter = world.get_node("DuckEncounter")
 	tools = player.get_node("ToolController")
 	state = fresh() if pending.is_empty() else pending.duplicate(true)
+	state.build = "3.5"
 	pending = {}
 	restoring = true
 	world.tree_exiting.connect(_detach, CONNECT_ONE_SHOT)
@@ -70,6 +86,12 @@ func bind_world(scene: Node3D) -> void:
 	for node: Node in world.find_children("*","Node",true,false):
 		if node is Interactable and not node.observations.is_empty():
 			_track_observations(node)
+	await get_tree().physics_frame
+	if world!=scene:
+		return
+	var chapter: Node3D = preload("res://scenes/world/muddlecombe/morning/first_morning.gd").new()
+	chapter.name = "FirstMorning"
+	world.add_child(chapter)
 	await get_tree().physics_frame
 	if world!=scene:
 		return
@@ -198,6 +220,11 @@ func capture() -> Dictionary:
 
 
 func refresh_story(d: Dictionary) -> void:
+	if d.holiday.day==1:
+		d.phase = Holiday.phase(d.holiday)
+		d.objectives = [Holiday.task(d.holiday)]
+		d.completed = []
+		return
 	d.phase = "travelling" if d.nigel==10 else ("water" if d.operated else "morning")
 	d.completed = []
 	if d.turns==3:
@@ -206,9 +233,45 @@ func refresh_story(d: Dictionary) -> void:
 		d.completed.append("operate_pump")
 	if d.nigel==10:
 		d.completed.append("meet_nigel")
-	d.objectives = ["explore"]
+	var m: Dictionary = d.morning
+	if m.bucket>=3:
+		d.completed.append("repair_bucket")
+	if m.kettle>=3:
+		d.completed.append("tea_made")
+	if m.kettle==4:
+		d.phase = "complete"
+		d.completed.append("first_transmission_received")
+		d.completed.append("chapter_one_complete")
+	d.objectives = [] if m.kettle==4 else [objective(d)]
+
+
+func objective(d: Dictionary) -> String:
+	var m: Dictionary = d.morning
+	if m.kettle==4:
+		return "Chapter One complete"
+	if m.kettle==3:
+		return "Listen to the radio."
+	if m.kettle==2:
+		return "Make tea."
+	if m.bucket==4:
+		return "Fill the kettle." if d.position[2]>68 else "Return to the campervan with water."
 	if d.inspected and not d.operated:
-		d.objectives = ["operate_pump" if d.turns==3 else "repair_pump"]
+		return "Operate the pump." if d.turns==3 else "Repair the village pump."
+	if m.bucket==1:
+		return "Collect the leaking bucket at reception."
+	if m.bucket==2:
+		return "Repair the leaking bucket. Equip 5 and click in clear space."
+	if d.operated:
+		return "Fill the bucket at the spout." if m.bucket==3 else "Find a container near reception."
+	if "green" in d.events and d.position[2]<13:
+		return "Look for the pump on the Green."
+	if "notice" in d.events:
+		return "Find the village pump on the Green."
+	if "tap" in d.events:
+		return "Look for water elsewhere. Check the notice by the tap."
+	if m.bucket==3:
+		return "Find a working water supply."
+	return "Find some water for a cup of tea." if m.kettle else "Make a cup of tea."
 
 
 func _floor_at(p: Vector3) -> Variant:
@@ -245,7 +308,17 @@ func safe_position(p: Vector3) -> Vector3:
 func restore() -> void:
 	var d: Dictionary = state
 	var p: Vector3 = Vector3(d.position[0],d.position[1],d.position[2])
+	var h: Dictionary = d.holiday
+	# Old free-roaming prologue saves can be beyond the new gates.
+	if h.day==1:
+		var in_yard: bool = Geometry2D.is_point_in_polygon(Vector2(p.x,p.z),PackedVector2Array([
+			Vector2(-51.6,64.5),Vector2(-55,57),Vector2(-51,55),Vector2(-45.5,55),
+			Vector2(-37.4,57.6),Vector2(-34,62),Vector2(-37,69),Vector2(-42,70),Vector2(-48.4,67.5)]))
+		if not in_yard and (not h.signed or p.z<64 or p.x< -68 or p.x> -36 or p.z>86):
+			p = Holiday.RECEPTION
 	player.global_position = safe_position(p)
+	if not h.signed and player.global_position.distance_to(p)>2:
+		player.global_position = safe_position(Holiday.RECEPTION)
 	player.rotation.y = d.yaw
 	player.get_node("CameraPivot").rotation.x = d.pitch
 	player.velocity = Vector3.ZERO
@@ -279,6 +352,15 @@ func _progress(_id: StringName, fraction: float) -> void:
 		request_save()
 
 
+func before_bed() -> bool:
+	finish_save()
+	if not store.autosave(capture()):
+		notice.show_notice(store.error,true)
+		return false
+	_delay = -1
+	return true
+
+
 func request_save() -> void:
 	if world and not restoring:
 		_delay = 0.65
@@ -293,6 +375,10 @@ func record_event(id: String) -> void:
 func blocked() -> String:
 	if not world or restoring or SceneFade.busy:
 		return "Please wait until Dave is back outside."
+	var chapter: Node = world.get_node_or_null("FirstMorning")
+	# Tea is back on the counter. A load here starts the message from its beginning.
+	if chapter and chapter.get("busy") and state.morning.kettle!=3:
+		return "Let Dave finish first."
 	if door.get("_moving"):
 		return "Let the campervan door finish sliding first."
 	if pump.get("_running"):

@@ -19,6 +19,9 @@ func _build() -> void:
 	get_parent().add_child(book)
 	book.position = CENTRE
 	book.rotation.z = 0.27
+	var cover: BoxShape3D = BoxShape3D.new()
+	cover.size = Vector3(0.044, 0.256, 0.19)
+	get_parent().get_parent().call("add_surface", book, cover, self)
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# Rounded paper block, boards, spine, elastic and gilt label.
 	leaf(0,0,0,.026,.241,.171,.009,"f4dca4")
@@ -83,24 +86,6 @@ func leaf(x: float,y: float,z: float,depth: float,h: float,w: float,r: float,col
 		for point: Vector3 in [middle,b,a,middle-v,a-v,b-v,a,b,b-v,a,b-v,a-v]:
 			surface.set_color(pigment)
 			surface.add_vertex(point)
-
-
-func aimed(origin: Vector3, hit: Vector3) -> bool:
-	var van: Node3D = get_parent().get_parent()
-	var local: Vector3 = van.to_local(origin)
-	var direction: Vector3 = van.to_local(hit)-local
-	if local.x<1.13 or direction.x>=-0.001:
-		return false
-	for depth: float in [0.9,0.65]:
-		var through: Vector3 = local+direction*((depth-local.x)/direction.x)
-		if absf(through.z)>.53 or through.y<.43 or through.y>1.89:
-			return false
-	var start: Vector3 = book.to_local(origin)
-	var line: Vector3 = book.to_local(hit)-start
-	if line.x>=-0.001:
-		return false
-	var point: Vector3 = start-line*(start.x/line.x)
-	return absf(point.y)<.138 and absf(point.z)<.109
 
 
 func interact(_previous: String) -> String:

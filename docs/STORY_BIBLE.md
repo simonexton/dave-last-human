@@ -1,5 +1,7 @@
 # Dave: Last Human | Story bible
 
+Stage 3.4 supersedes the earlier closed-reception and missed-paperwork premise. Margaret registers Dave in person. He sleeps in his tent. These events establish no explanation for his survival. The underlying mystery and ending stand. [Playable prologue](PLAYABLE_PROLOGUE.md)
+
 **Stage 2.1 · v1.0 · Internal spoilers through the ending**  
 Read with [WORLD_BIBLE.md](WORLD_BIBLE.md) and [WORLD_MAP.md](WORLD_MAP.md). Keep the explanation out of menus, store copy and early objective labels.
 

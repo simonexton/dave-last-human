@@ -14,6 +14,7 @@ signal aim_changed(third: bool, active: bool, point: Vector2)
 @export var reach_origin: Node3D
 @export_range(0.0, 5.0, 0.1) var aim_tolerance: float = 3.2
 var third_person: bool = false
+var placing: bool = false
 var suspended: bool = false
 var active_repair: Repairable
 var seating: BenchSession
@@ -77,22 +78,41 @@ func current_target() -> Interactable:
 		return null
 	var body: Node = get_collider() as Node
 	if body != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if body.has_method("interaction_hit"):
+			return _surface_target(body)
 		if third_person and not _reachable(body):
 			return null
 		if body.is_in_group(&"repair_part"):
 			body = body.get_parent()
-		var target: Interactable = body.get_node_or_null(^"Interactable") as Interactable
-		if target and target.has_method("target_at"):
-			return target.call("target_at",global_position,get_collision_point()) as Interactable
-		return target
+		return body.get_node_or_null(^"Interactable") as Interactable
 	return null
+
+
+func _surface_target(body: Node) -> Interactable:
+	var hit: Dictionary = body.call("interaction_hit", global_position, to_global(target_position))
+	if hit.is_empty():
+		return null
+	if third_person:
+		var origin: Vector3 = reach_origin.global_position
+		var offset: Vector3 = hit.position - origin
+		if not _in_reach(offset):
+			return null
+		# Dave must see the same surface as the camera, even over his shoulder.
+		var end: Vector3 = hit.position + offset.normalized() * 0.01
+		var sight: Dictionary = body.call("interaction_hit", origin, end)
+		if sight.get("target") != hit.target:
+			return null
+	return hit.target as Interactable
+
+
+func _in_reach(offset: Vector3) -> bool:
+	return offset.length() <= interaction_distance and offset.dot(-global_basis.z) >= -0.25
 
 
 func _reachable(body: Node) -> bool:
 	var origin: Vector3 = reach_origin.global_position
 	var hit: Vector3 = get_collision_point()
-	var offset: Vector3 = hit - origin
-	if offset.length() > interaction_distance or offset.dot(-global_basis.z) < -0.25:
+	if not _in_reach(hit - origin):
 		return false
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, hit, 1)
 	var obstruction: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
@@ -112,6 +132,12 @@ func _aim() -> Interactable:
 			Vector3(-1, 1, 0), Vector3(1, 1, 0), Vector3(-1, -1, 0), Vector3(1, -1, 0)]:
 		target_position = (Vector3.FORWARD + direction * spread) * reach
 		force_raycast_update()
+		var collider: Object = get_collider()
+		if collider and collider.has_method("interaction_hit"):
+			# Never snap across an empty opening or onto an adjacent panel.
+			if direction.is_zero_approx():
+				return current_target()
+			continue
 		var target: Interactable = current_target()
 		if target and target.enabled:
 			return target
@@ -121,6 +147,13 @@ func _aim() -> Interactable:
 
 
 func _physics_process(_delta: float) -> void:
+	if placing:
+		_queued = false
+		_target = null
+		_action = Action.NONE
+		_set_prompt("")
+		aim_changed.emit(false,false,Vector2.ZERO)
+		return
 	if seating and seating.active():
 		_queued = false
 		_target = null
@@ -183,7 +216,7 @@ func _update_interaction(target: Interactable) -> void:
 		Action.RESUME:
 			_set_prompt(target.repair.definition.repair_prompt)
 		Action.WORLD:
-			_set_prompt(target.verb if target is BenchSeat else "%s %s" % [target.verb, target.display_name.to_lower()])
+			_set_prompt(target.verb if target is BenchSeat or target.display_name.is_empty() else "%s %s" % [target.verb, target.display_name.to_lower()])
 		_:
 			_set_prompt("")
 

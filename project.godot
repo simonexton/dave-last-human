@@ -251,6 +251,10 @@ tool_slot_4={
 "script": null
 )]
 }
+tool_slot_5={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":53)]
+}
 unequip_tool={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,

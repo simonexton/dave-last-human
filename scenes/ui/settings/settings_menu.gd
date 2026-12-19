@@ -99,10 +99,20 @@ func _field(column: VBoxContainer, key: String, title: String) -> void:
 		fields[key] = choice
 
 
+# Story lighting can differ from the player's saved display preference.
+var _opening_time: int
+var _edited_time: bool
+
+
 func open(can_preview: bool = false) -> void:
 	_can_preview = can_preview
 	show()
-	_populate(Preferences.values)
+	var source: Dictionary[String,int] = Preferences.values.duplicate()
+	if Adventure.world:
+		source["time_of_day"] = Adventure.world.get_node("WorldEnvironment").current_profile
+	_opening_time = source["time_of_day"]
+	_edited_time = false
+	_populate(source)
 	$Stack/Scroll.scroll_vertical = 0
 	fields["Master"].grab_focus()
 
@@ -176,6 +186,7 @@ func _cycle(key: String) -> void:
 	draft[key] = (draft[key] + 1) % (Preferences.bounds(key).y + 1)
 	_refresh(key)
 	if key == "time_of_day":
+		_edited_time = true
 		Preferences.preview_time(draft[key])
 	elif key == "graphics_quality":
 		Preferences.shadows.apply(draft[key])
@@ -183,6 +194,7 @@ func _cycle(key: String) -> void:
 
 
 func restore() -> void:
+	_edited_time = true
 	_populate(Preferences.DEFAULTS)
 	_preview(true)
 	clicked.emit()
@@ -191,13 +203,18 @@ func restore() -> void:
 func cancel() -> void:
 	Preferences.preview_audio(Preferences.values)
 	Preferences.preview_camera(Preferences.values["camera_distance"])
-	Preferences.preview_time(Preferences.values["time_of_day"])
+	Preferences.preview_time(_opening_time)
 	Preferences.shadows.apply(Preferences.values["graphics_quality"])
 	closed.emit()
 
 
 func apply() -> void:
-	if Preferences.commit(draft):
+	var saved: Dictionary[String,int] = draft.duplicate()
+	if not _edited_time:
+		saved["time_of_day"] = Preferences.values["time_of_day"]
+	if Preferences.commit(saved):
+		if not _edited_time:
+			Preferences.preview_time(_opening_time)
 		closed.emit()
 	else:
 		$Stack/Footnote.text = "Could not save preferences. Check free space and try again."

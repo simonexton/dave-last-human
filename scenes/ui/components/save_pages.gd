@@ -113,7 +113,7 @@ func slots(write: bool, autos: bool, previous: Callable, note: String = "") -> v
 		if d.is_empty():
 			label(words,"Empty save slot" if not taken else ("Different game version" if Adventure.store.error==Store.NEWER else "Damaged entry"),18)
 		else:
-			label(words,"Chapter One  ·  The First Morning",17)
+			label(words,"Prologue  ·  A Few Days Away" if d.holiday.day==1 else "Chapter One  ·  The First Morning",17)
 			label(words,d.location,16)
 			label(words,stamp(d),14)
 		var use: Button = button(line,"Save" if write else "Load",choose.bind(slot),&"Pine",90)
@@ -183,6 +183,8 @@ func journal(first: bool = false, section: String = "Today’s notes") -> void:
 	label(left,"Travel journal",29,Color("623522"))
 	left.add_child(HSeparator.new())
 	var sections: Array[String] = ["Today’s notes"]
+	if d.holiday.day==1 or "slept" in d.events:
+		sections.append("A Few Days Away")
 	if d.inspected:
 		sections.append("Things to fix")
 	if not d.clues.is_empty():
@@ -198,24 +200,56 @@ func journal(first: bool = false, section: String = "Today’s notes") -> void:
 	left.add_child(spacer)
 	button(left,"Write in journal",slots.bind(true,false,journal.bind(false,section)),&"Play")
 	button(left,"Close",menu.close_journal,&"Choice")
-	label(right,"CHAPTER ONE    /    THE FIRST MORNING",14,OCHRE)
+	label(right,"PROLOGUE    /    A FEW DAYS AWAY" if d.holiday.day==1 or section=="A Few Days Away" else "CHAPTER ONE    /    THE FIRST MORNING",14,OCHRE)
 	label(right,section,27,Color("623522"))
 	right.add_child(HSeparator.new())
 	match section:
+		"A Few Days Away":
+			if d.holiday.signed:
+				_note(right,"Made it to Somerset. Pitch seven. No excessive noise after ten.")
+			if d.holiday.pitch:
+				_note(right,"Must remember how this tent works.")
+			if "Barry" in d.events:
+				_note(right,"Met Barry. Knows a great deal about tent pegs.")
+			if "Jean" in d.events:
+				_note(right,"Jean seems considerably more relaxed about tent pegs.")
+			if d.holiday.bolt:
+				_note(right,"Sorted Barry’s loose awning bolt.")
+			if Adventure.Holiday.ready(d.holiday):
+				_note(right,"Tent up. Tea made. Nothing to do. Perfect.")
+		"Today’s notes" when d.holiday.day==1:
+			_note(right,Adventure.Holiday.task(d.holiday),OCHRE)
+			if d.holiday.pitch:
+				_note(right,"Things to do before I can sit down")
+				var tasks: Dictionary = {"Put up the tent":d.holiday.tent==5,"Unfold the table":d.holiday.table,"Unfold the deckchair":d.holiday.chair,"Make tea":d.holiday.tea==3}
+				for job: String in tasks:
+					_note(right,("Done   " if tasks[job] else "•   ")+job)
 		"Today’s notes":
 			if first:
 				_note(right,"“Suppose I should write some of this down.”",OCHRE)
-			_note(right,"A quiet morning at Muddlecombe Campsite. The van’s still here, at least.")
+			_note(right,Adventure.objective(d),OCHRE)
+			if d.morning.kettle==4:
+				_note(right,"Tea made. Pump fixed. Someone on the radio has just asked if anyone can fix the pump. That’s odd.")
+			elif d.morning.kettle>=2:
+				_note(right,"At last. Water in the kettle.")
+			elif d.morning.kettle==1:
+				_note(right,"First job of the day. Find some water. Apparently tea requires it.")
+			if d.morning.bucket==4:
+				_note(right,"One full bucket. Tape’s holding.")
+			elif d.morning.bucket>=3:
+				_note(right,"Patched up the old bucket.")
+			elif d.morning.bucket:
+				_note(right,"Found a bucket. Unfortunately, somebody’s fitted it with a drainage hole.")
+			if "notice" in d.events:
+				_note(right,"Water’s off at the campsite. The notice says to use the pump on the Green.")
+			elif "tap" in d.events:
+				_note(right,"Water’s off. Worked perfectly well yesterday.")
 			if d.nigel==10:
-				_note(right,"The pump’s working and I seem to have acquired a duck. Best have a look round.")
+				_note(right,"Fixed the pump. Seem to have acquired a duck.")
 			elif d.operated:
 				_note(right,"Running water again. Something’s stirring by the trough.")
-			elif d.turns==3:
-				_note(right,"The pump’s fixed. Time to try the handle.")
-			elif d.inspected:
-				_note(right,"Still a job to finish at the village pump.")
-			else:
-				_note(right,"Take a look round the village. See if anyone’s about.")
+			elif "green" in d.events:
+				_note(right,"Found the Village Green.")
 		"Things to fix":
 			_note(right,"Village pump",OCHRE)
 			_note(right,"Clear the cobwebs  ·  %d%%" % int(d.clean*100))

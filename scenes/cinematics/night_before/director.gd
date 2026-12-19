@@ -22,6 +22,14 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	SceneFade.quit_requested.connect(_close)
 	caption.add_theme_font_size_override("font_size", Preferences.FONT_SIZES[Preferences.values["size"]])
+	$Overlay/Frame/Title/Chapter.text = "P R O L O G U E"
+	$Overlay/Frame/Title/Morning.text = "A Few Days Away"
+	var lines: Dictionary = {"Roadside":"Couple of days away.","Following":"Bit of fresh air.","Driver":"No people.","Right":"Lovely."}
+	for id: String in lines:
+		var moment: Shot = $Shots.get_node(id)
+		moment.line = lines[id]
+		moment.line_in = .3
+		moment.line_out = moment.seconds-.12
 	_cut_to(0)
 	_update(0)
 
@@ -54,7 +62,7 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	if elapsed >= cut.seconds:
 		elapsed -= cut.seconds
-		if cut.get_index() + 1 == $Shots.get_child_count():
+		if cut.name == &"Arrival":
 			_finish()
 			return
 		_cut_to(cut.get_index() + 1)
@@ -79,7 +87,7 @@ func _update(delta: float) -> void:
 	# These four lines have no recorded alternative. Only idle chatter is optional.
 	caption.visible = not cut.line.is_empty() and elapsed >= cut.line_in and elapsed < cut.line_out
 	var remaining: float = cut.seconds - elapsed
-	$Overlay/Frame/Title.visible = cut.name == &"Chapter"
+	$Overlay/Frame/Title.visible = cut.name == &"Somerset"
 	$Overlay/Frame/Title.modulate.a = smoothstep(0.1, 1, elapsed) * smoothstep(0.4, 1.3, remaining)
 	var fade: float = 0
 	if cut.fade_in > 0:
@@ -95,6 +103,7 @@ func _finish() -> void:
 	$Stage.process_mode = Node.PROCESS_MODE_DISABLED
 	$Sound.process_mode = Node.PROCESS_MODE_DISABLED
 	# Keep our black matte opaque while SceneFade covers the scene.
+	Adventure.pending = Adventure.arrival()
 	SceneFade.switch_to(WORLD, skip)
 
 
