@@ -67,7 +67,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var gravity: Vector3 = get_gravity()
 	var grounded: bool = is_on_floor()
-	var pressed: bool = Input.is_action_just_pressed(&"jump")
+	# SceneFade consumes events, but held actions are also polled directly.
+	var loading: bool = Adventure.player == self and (Adventure.restoring or SceneFade.busy)
+	var pressed: bool = not loading and Input.is_action_just_pressed(&"jump")
 	if pressed:
 		_queued = jump_buffer
 	var launch: bool = (pressed or _queued > 0.0) and (grounded or _grace > 0.0)
@@ -80,7 +82,7 @@ func _physics_process(delta: float) -> void:
 		_grace = maxf(0.0, _grace - delta)
 	_queued = maxf(0.0, _queued - delta)
 
-	var axis: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+	var axis: Vector2 = Vector2.ZERO if loading else Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var direction: Vector3 = basis * Vector3(axis.x, 0.0, axis.y)
 	var speed: float = sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed
 	var horizontal: Vector2 = Vector2(velocity.x, velocity.z)

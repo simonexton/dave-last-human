@@ -178,6 +178,13 @@ technical explanations unless requested.
 
 Do not automatically begin the next phase.
 
+## Persistence
+
+Every new persistent puzzle, character encounter, inventory item and story
+event must consider save/load compatibility and development reset behaviour
+during implementation. Follow [the save contract](docs/SAVE_SYSTEM.md)
+and [the developer testing conventions](docs/DEVELOPER_TOOLS.md).
+
 ## Development Continuity
 
 - Read PROGRESS.md at the beginning of every new session.

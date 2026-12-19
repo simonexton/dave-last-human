@@ -37,6 +37,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	Preferences.shadows.bind_sun(sun)
 	_day = environment
 	environment = _day.duplicate(true) as Environment
 	_sun_basis = sun.global_basis

@@ -19,7 +19,7 @@ horizontal_alignment = 1
 [node name="Scroll" type="ScrollContainer" parent="Stack"]
 follow_focus = true
 horizontal_scroll_mode = 0
-custom_minimum_size = Vector2(0, 350)
+custom_minimum_size = Vector2(0, 430)
 
 [node name="Columns" type="HBoxContainer" parent="Stack/Scroll"]
 size_flags_horizontal = 3
@@ -27,9 +27,11 @@ theme_override_constants/separation = 32
 
 [node name="Left" type="VBoxContainer" parent="Stack/Scroll/Columns"]
 size_flags_horizontal = 3
+theme_override_constants/separation = 5
 
 [node name="Right" type="VBoxContainer" parent="Stack/Scroll/Columns"]
 size_flags_horizontal = 3
+theme_override_constants/separation = 5
 
 [node name="Footnote" type="Label" parent="Stack"]
 autowrap_mode = 3

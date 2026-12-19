@@ -1,37 +1,35 @@
 extends RefCounted
 
-## Owned by one gameplay session. Filtering is global, split blending is per sun.
-enum Mode { ORIGINAL, QUALITY, BALANCED, PERFORMANCE }
-const LABELS: Array[String] = ["Original", "Quality", "Balanced", "Performance"]
+## Preferences owns the live preview. Filtering is global, blending belongs to the gameplay sun.
+enum Quality { LOW, MEDIUM, HIGH, ULTRA }
+const LABELS: Array[String] = ["Low", "Medium", "High", "Ultra"]
 const FILTER: StringName = &"rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"
 
-var mode: Mode = Mode.ORIGINAL
+var quality: int = -1
 var _sun: DirectionalLight3D
-var _original_filter: RenderingServer.ShadowQuality
 var _original_blend: bool
 
 
-func _init(sun: DirectionalLight3D) -> void:
+func bind_sun(sun: DirectionalLight3D) -> void:
 	_sun = sun
 	_original_blend = sun.directional_shadow_blend_splits
-	_original_filter = ProjectSettings.get_setting_with_override(FILTER)
+	_update_blending()
 
 
-func apply(candidate: Mode) -> void:
-	if mode == candidate:
+func apply(value: int) -> void:
+	if quality == value:
 		return
-	var quality: RenderingServer.ShadowQuality = _original_filter
-	match candidate:
-		Mode.QUALITY, Mode.BALANCED:
-			quality = RenderingServer.SHADOW_QUALITY_SOFT_LOW
-		Mode.PERFORMANCE:
-			quality = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW
-	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
+	quality = value
+	var filter: RenderingServer.ShadowQuality = ProjectSettings.get_setting_with_override(FILTER)
+	match quality:
+		Quality.LOW:
+			filter = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW
+		Quality.MEDIUM, Quality.HIGH:
+			filter = RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	RenderingServer.directional_soft_shadow_filter_set_quality(filter)
+	_update_blending()
+
+
+func _update_blending() -> void:
 	if is_instance_valid(_sun):
-		_sun.directional_shadow_blend_splits = _original_blend and candidate in [Mode.ORIGINAL, Mode.QUALITY]
-	mode = candidate
-
-
-func cycle() -> String:
-	apply(((mode + 1) % LABELS.size()) as Mode)
-	return LABELS[mode]
+		_sun.directional_shadow_blend_splits = _original_blend and quality >= Quality.HIGH

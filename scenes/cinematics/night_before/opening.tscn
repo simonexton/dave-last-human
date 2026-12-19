@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/cinematics/night_before/director.gd" id="director"]
+[ext_resource type="Script" path="res://scenes/cinematics/night_before/shot.gd" id="shot"]
+[ext_resource type="Script" path="res://scenes/cinematics/night_before/staging.gd" id="stage"]
+[ext_resource type="Script" path="res://scenes/cinematics/night_before/props.gd" id="props"]
+[ext_resource type="Script" path="res://scenes/cinematics/night_before/foley.gd" id="foley"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu/countryside_audio.gd" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/characters/dave/dave_v2.tscn" id="actor"]
+[ext_resource type="Theme" path="res://assets/ui/themes/dave_theme.tres" id="theme"]
+
+[node name="TheNightBefore" type="Node"]
+script = ExtResource("director")
+
+[node name="Stage" type="Node3D" parent="."]
+script = ExtResource("stage")
+
+[node name="Dave" parent="Stage" instance=ExtResource("actor")]
+
+[node name="Props" type="Node3D" parent="Stage"]
+script = ExtResource("props")
+
+[node name="Camera" type="Camera3D" parent="Stage"]
+current = true
+near = 0.025
+physics_interpolation_mode = 2
+
+[node name="Sound" type="Node" parent="."]
+script = ExtResource("foley")
+
+[node name="Wind" type="AudioStreamPlayer" parent="Sound"]
+script = ExtResource("wind")
+bus = &"Ambience"
+volume_db = -23.0
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Frame" type="Control" parent="Overlay"]
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Overlay/Frame"]
+theme_type_variation = &"Speech"
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -107.0
+offset_bottom = -58.0
+grow_horizontal = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="VBoxContainer" parent="Overlay/Frame"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 61.0
+grow_horizontal = 2
+theme_override_constants/separation = 1
+
+[node name="Chapter" type="Label" parent="Overlay/Frame/Title"]
+text = "C H A P T E R   O N E"
+theme_override_colors/font_color = Color(1,0.86,0.55,1)
+theme_override_colors/font_outline_color = Color(0.1,0.19,0.17,0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Morning" type="Label" parent="Overlay/Frame/Title"]
+text = "The First Morning"
+theme_override_colors/font_color = Color(1,0.97,0.87,1)
+theme_override_colors/font_outline_color = Color(0.1,0.19,0.17,0.95)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+
+[node name="Black" type="ColorRect" parent="Overlay/Frame"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0,0,0,1)
+
+[node name="Skip" type="Label" parent="Overlay/Frame"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_right = -31.0
+offset_top = -54.0
+offset_bottom = -30.0
+horizontal_alignment = 2
+text = "Hold Space to skip"
+theme_override_colors/font_color = Color(1,0.98,0.91,0.93)
+theme_override_colors/font_outline_color = Color(0.05,0.1,0.08,0.86)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+
+[node name="Fill" type="ColorRect" parent="Overlay/Frame/Skip"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 26.0
+offset_bottom = 29.0
+color = Color(1,0.79,0.37,1)
+
+[node name="Paused" type="Label" parent="Overlay/Frame"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Paused"
+theme_type_variation = &"Speech"
+
+[node name="Shots" type="Node3D" parent="."]
+
+[node name="Somerset" type="Marker3D" parent="Shots"]
+position = Vector3(-4, 7.6, 34)
+script = ExtResource("shot")
+seconds = 5.5
+space = 0
+aim = Vector3(-21, 1.52, 23)
+lens = 40
+lane_start = 99
+lane_end = 82
+track_van = 0.54
+fade_in = 2.3
+drift = Vector3(1, -0.25, 1)
+
+[node name="Roadside" type="Marker3D" parent="Shots"]
+position = Vector3(-0.8, 1.19, 6.1)
+script = ExtResource("shot")
+seconds = 4.5
+space = 6
+aim = Vector3(-1.6, 1.47, 0)
+lens = 38
+lane_start = 82
+lane_end = 68
+
+[node name="Following" type="Marker3D" parent="Shots"]
+position = Vector3(2.4, 3.7, -8)
+script = ExtResource("shot")
+seconds = 4
+space = 1
+aim = Vector3(0, 1.3, 3)
+lens = 45
+lane_start = 68
+lane_end = 55
+
+[node name="Driver" type="Marker3D" parent="Shots"]
+position = Vector3(-0.47, 1.44, -1.24)
+script = ExtResource("shot")
+seconds = 4
+space = 3
+aim = Vector3(0.28, 1.28, 0)
+lens = 35
+cue = "static"
+cue_at = 2.4
+lane_start = 55
+
+[node name="Wireless" type="Marker3D" parent="Shots"]
+position = Vector3(-0.36, 1.24, -0.13)
+script = ExtResource("shot")
+seconds = 2.3
+space = 3
+aim = Vector3(-0.34, 1.04, -0.72)
+lens = 39
+cue = "tap"
+cue_at = 0.46
+lane_start = 47
+
+[node name="Optimist" type="Marker3D" parent="Shots"]
+position = Vector3(-0.08, 1.45, -1.25)
+script = ExtResource("shot")
+seconds = 2.7
+space = 3
+aim = Vector3(0.34, 1.26, 0)
+lens = 31
+line = "There you go."
+line_in = 0.1
+line_out = 1.9
+cue = "static"
+cue_at = 2.1
+lane_start = 42.4
+
+[node name="Right" type="Marker3D" parent="Shots"]
+position = Vector3(-0.08, 1.45, -1.25)
+script = ExtResource("shot")
+seconds = 2
+space = 3
+aim = Vector3(0.34, 1.26, 0)
+lens = 31
+line = "Right."
+line_in = 0.46
+line_out = 1.84
+lane_start = 37
+
+[node name="Arrival" type="Marker3D" parent="Shots"]
+position = Vector3(4.1, 2.98, 10)
+script = ExtResource("shot")
+seconds = 5
+space = 2
+aim = Vector3(-2, 1.25, 2)
+lens = 43
+lane_start = 33
+lane_end = 18.7
+brake = true
+track_van = 0.35
+cue = "door"
+cue_at = 4.76
+
+[node name="Approach" type="Marker3D" parent="Shots"]
+position = Vector3(4.1, 1.9, 5.3)
+script = ExtResource("shot")
+seconds = 2.6
+space = 2
+aim = Vector3(0, 1.36, 2.75)
+lens = 41
+drift = Vector3(-0.38, 0, -0.24)
+
+[node name="Closed" type="Marker3D" parent="Shots"]
+position = Vector3(-0.04, 1.54, 3.53)
+script = ExtResource("shot")
+seconds = 5.8
+space = 2
+aim = Vector3(0, 1.39, 1.5)
+lens = 37
+line = "That'll do me."
+line_in = 3.74
+line_out = 5.65
+
+[node name="BackToVan" type="Marker3D" parent="Shots"]
+position = Vector3(3, 1.8, 2.45)
+script = ExtResource("shot")
+seconds = 2.2
+space = 2
+aim = Vector3(-1, 1.1, 4)
+lens = 41
+fade_out = 0.56
+
+[node name="Deckchair" type="Marker3D" parent="Shots"]
+position = Vector3(-2.1, 1.35, 3.58)
+script = ExtResource("shot")
+seconds = 3.6
+space = 5
+aim = Vector3(0.41, 1, 0)
+lens = 39
+light = 2
+fade_in = 0.48
+cue = "clack"
+cue_at = 1.1
+
+[node name="Tea" type="Marker3D" parent="Shots"]
+position = Vector3(2.64, 1.7, 2.83)
+script = ExtResource("shot")
+seconds = 4.2
+space = 5
+aim = Vector3(0, 0.78, 0.04)
+lens = 37
+light = 2
+drift = Vector3(-0.23, 0.05, -0.18)
+
+[node name="Dusk" type="Marker3D" parent="Shots"]
+position = Vector3(-62, 6.1, 81)
+script = ExtResource("shot")
+seconds = 4
+space = 0
+aim = Vector3(-51, 5.26, 76)
+lens = 45
+light = 2
+fade_out = 1.1
+drift = Vector3(0.6, 0.1, 0)
+
+[node name="Asleep" type="Marker3D" parent="Shots"]
+position = Vector3(-49.6, 5.6, 74.6)
+script = ExtResource("shot")
+seconds = 4.2
+space = 0
+aim = Vector3(-55.8, 5.25, 77)
+lens = 36
+light = 3
+fade_in = 1.2
+cue = "snore"
+cue_at = 1.45
+
+[node name="Hilltop" type="Marker3D" parent="Shots"]
+position = Vector3(14, 18, -81)
+script = ExtResource("shot")
+seconds = 3.7
+space = 0
+aim = Vector3(6, 29, -157)
+lens = 25
+light = 3
+drift = Vector3(1, 0.36, 0)
+
+[node name="Clock" type="Marker3D" parent="Shots"]
+position = Vector3(0.3, 0.24, 0.884)
+script = ExtResource("shot")
+seconds = 4.5
+space = 4
+aim = Vector3(0.22, 0.144, 0)
+lens = 26
+light = 3
+cue = "tick"
+cue_at = 1.05
+
+[node name="Ripple" type="Marker3D" parent="Shots"]
+position = Vector3(-49.6, 5.6, 74.6)
+script = ExtResource("shot")
+seconds = 4
+space = 0
+aim = Vector3(-55.8, 5.25, 77)
+lens = 36
+light = 3
+cue = "hum"
+cue_at = 0
+fade_out = 1.34
+
+[node name="Kettle" type="Marker3D" parent="Shots"]
+position = Vector3(-0.55, 0.47, 1.4)
+script = ExtResource("shot")
+seconds = 4
+space = 4
+aim = Vector3(-0.16, 0.22, 0.04)
+lens = 37
+light = 0
+fade_in = 1.1
+drift = Vector3(0.1, 0, -0.09)
+
+[node name="Chapter" type="Marker3D" parent="Shots"]
+position = Vector3(-53, 5.53, 74)
+script = ExtResource("shot")
+seconds = 5
+space = 0
+aim = Vector3(-58.4, 5.35, 75.7)
+lens = 46
+light = 0
+drift = Vector3(-0.4, 0.04, 0)
+cue = "door"
+cue_at = 4.55
+
+[node name="Outside" type="Marker3D" parent="Shots"]
+position = Vector3(-59.58, 6.1, 79.4)
+script = ExtResource("shot")
+seconds = 4
+space = 0
+aim = Vector3(-55.9, 5.12, 75.5)
+lens = 56
+light = 0
+line = "Bit quiet this morning."
+line_in = 0.52
+line_out = 3.34
+fade_out = 0.62

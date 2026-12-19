@@ -9,7 +9,6 @@ const STEP_LIMIT: int = 420
 
 var _body: CharacterBody3D
 var _pivot: Node3D
-var _settings: Settings
 var _view: RID
 var _frames: Array[float] = []
 var _samples: PackedStringArray = []
@@ -49,8 +48,9 @@ func _run() -> void:
 	_body.set_process_unhandled_input(false)
 	_pivot.set_process_unhandled_input(false)
 	var lighting: WorldEnvironment = current_scene.get_node("WorldEnvironment") as WorldEnvironment
-	_settings = Settings.new(lighting.get("sun") as DirectionalLight3D)
 	var preferences: Node = root.get_node("Preferences")
+	var shadows: Settings = preferences.get("shadows")
+	var saved: int = shadows.quality
 	preferences.call("preview_time", profile)
 	preferences.call("preview_camera", 45)
 	_view = root.get_viewport_rid()
@@ -64,7 +64,9 @@ func _run() -> void:
 	for lap: int in passes:
 		for index: int in Settings.LABELS.size():
 			var mode: int = index if lap % 2 == 0 else Settings.LABELS.size() - 1 - index
-			_settings.apply(mode as Settings.Mode)
+			# Preserve the historical CSV order from Original through Performance.
+			var quality: int = Settings.Quality.ULTRA - mode
+			shadows.apply(quality)
 			_frames.clear()
 			_samples.clear()
 			await _place(START, 0.0)
@@ -90,13 +92,13 @@ func _run() -> void:
 					_out.store_line("%d,%d,%d,%s" % [profile, lap, mode, row])
 				_out.flush()
 			_frames.sort()
-			print(Settings.LABELS[mode], " n=", _frames.size(), " ms p50/p95/p99 ",
+			print(Settings.LABELS[quality], " n=", _frames.size(), " ms p50/p95/p99 ",
 					_percentile(0.5), " ", _percentile(0.95), " ", _percentile(0.99))
 			if _failed:
 				break
 		if _failed:
 			break
-	_settings.apply(Settings.Mode.ORIGINAL)
+	shadows.apply(saved)
 	RenderingServer.viewport_set_measure_render_time(_view, false)
 	DisplayServer.window_set_vsync_mode(sync)
 	Engine.max_fps = limit

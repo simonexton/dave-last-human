@@ -57,7 +57,9 @@ The ridge includes the hill junction [0,11,−103]. The gardens route rejoins th
 
 Start with a 3 m clear lane, widening to 4 m at bends. Try a 12 × 10 m near-level campsite pad and a 16 × 14 m clear pump area. Offset the tower to the north of the pump and the noticeboard to one side. Keep the duck’s route clear. Place Colin’s spanner joke after the repair if it prompts players to hunt for a missing tool.
 
-## Next Codex task | Opening route greybox
+## Stage 3.1 | Opening route greybox
+
+The [F6 world foundation](MUDDLECOMBE_WORLD.md) implements the five Layout B anchors. The smoothed centreline measures 113.98 m. The original brief below remains a record of design intent. The current build uses an empty reception and water notice, reserves the six later districts with markers and leaves the jug, arrivals sheet and later story beats for future work. Layout approval remains open.
 
 Once Simon approves the build, create **one separate, editable test scene** for the campsite, reception, bend, gate and green. Run it directly with F6. Keep F5, the main menu and the working village intact. Use the existing player, HUD, pump, trough and Nigel encounter. Inspect their scene dependencies first. If shared behaviour must be extracted, preserve the existing test scene and verify both.
 

@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/daves_campervan.glb" id="van"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="inspect"]
+[ext_resource type="Script" path="res://scenes/world/vehicles/sliding_door.gd" id="door"]
+[ext_resource type="Script" path="res://scenes/world/vehicles/door_audio.gd" id="sound"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(2.06, 2.65, 4.48)
+
+[sub_resource type="BoxShape3D" id="panel"]
+size = Vector3(0.036, 1.52, 1.09)
+
+[node name="DavesCampervan" type="StaticBody3D"]
+collision_mask = 2
+
+[node name="Visual" parent="." instance=ExtResource("van")]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0.1, 1.325, 0)
+shape = SubResource("body")
+
+[node name="DoorTarget" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Opening" type="CollisionShape3D" parent="DoorTarget"]
+position = Vector3(1.146, 1.16, 0.01)
+shape = SubResource("panel")
+
+[node name="Parked" type="CollisionShape3D" parent="DoorTarget"]
+position = Vector3(1.146, 1.16, 1.165)
+shape = SubResource("panel")
+disabled = true
+
+[node name="Mechanism" type="AudioStreamPlayer3D" parent="DoorTarget"]
+position = Vector3(1, 1.16, 0.4)
+bus = &"SFX"
+volume_db = -11.0
+unit_size = 3.0
+max_distance = 14.0
+script = ExtResource("sound")
+
+[node name="Interactable" type="Node" parent="DoorTarget"]
+script = ExtResource("door")
+interaction_id = &"campervan_door"
+display_name = "Campervan"
+verb = "Open"
+
+[node name="FrontPlate" type="Label3D" parent="."]
+position = Vector3(0, 0.491, -2.251)
+rotation = Vector3(0, 3.141593, 0)
+text = "D4 VES"
+font_size = 96
+pixel_size = 0.00123
+outline_size = 0
+modulate = Color(0.055, 0.05, 0.048, 1)
+
+[node name="RearPlate" type="Label3D" parent="."]
+position = Vector3(0, 0.746, 2.171)
+text = "D4 VES"
+font_size = 96
+pixel_size = 0.00123
+outline_size = 0
+modulate = Color(0.055, 0.05, 0.048, 1)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="SlidingDoor" type="Marker3D" parent="Markers"]
+position = Vector3(0.905, 1.1, 0)
+
+[node name="DoorHandle" type="Marker3D" parent="Markers"]
+position = Vector3(0.93, 1.166, -0.42)
+
+[node name="OutsideDoor" type="Marker3D" parent="Markers"]
+position = Vector3(2.03647, 0.02, 0)
+rotation = Vector3(0, -0.004602, 0)
+
+[node name="InteriorCamera" type="Marker3D" parent="Markers"]
+position = Vector3(0.42, 1.64, 0.14)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="DriverSeat" type="Marker3D" parent="Markers"]
+position = Vector3(0.45, 0.95, -1.29)
+
+[node name="Front" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0.52, -2.25)
+
+[node name="Rear" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0.52, 2.25)
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inspect")
+interaction_id = &"campervan"
+display_name = "Campervan"
+observations = Array[String](["She's done 143,000 miles. Approximately twelve of them without incident.","Home sweet home.","Really ought to get that MOT sorted."])

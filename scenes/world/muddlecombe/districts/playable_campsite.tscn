@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/muddlecombe/districts/campsite_layout.tscn" id="layout"]
+[ext_resource type="PackedScene" path="res://scenes/world/vehicles/daves_campervan.tscn" id="van"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/camper_interior.glb" id="interior"]
+
+[ext_resource type="Script" path="res://scenes/world/vehicles/travel_journal.gd" id="journal"]
+
+[node name="Campsite" instance=ExtResource("layout")]
+
+[node name="Campervan" parent="." instance=ExtResource("van")]
+position = Vector3(-58.64, 4, 75.36)
+rotation = Vector3(0, -0.78539816, 0)
+
+[node name="Interior" parent="Campervan" instance=ExtResource("interior")]
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="TravelJournal" type="Node3D" parent="Campervan"]
+
+[node name="Interactable" type="Node" parent="Campervan/TravelJournal"]
+script = ExtResource("journal")

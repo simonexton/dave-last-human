@@ -10,11 +10,41 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
-### Directional shadow comparison
+### Save Game, travel journal and test adventures · 3.2d
 
-**[2.11.2a.2 · Results and screenshots](docs/SHADOW_OPTIMISATION.md) await Simon’s F5 review.** Original stays the default. In editor Play press J to cycle Original → Quality → Balanced → Performance → Original. F3 shows statistics, F4 toggles detail. Start a fresh Play session to reset.
+**[Combined F5 build and twelve review images](docs/SAVE_SYSTEM.md) await Simon’s visual and functional approval.** New Game retains the opening. Continue and Load Game use three manual slots and three rotating autosaves. Save through Escape or the brown journal inside the open door. [Shift+F7](docs/DEVELOPER_TOOLS.md) starts an isolated editor test copy or fresh Morning with named checkpoints, resets, locations and lighting.
 
-At 5120 × 2160, Balanced met the 120 Hz median budget in 32/32 standard stationary views and p95 in 31/32. On the Sunset walk it averaged 144 FPS versus 101 for Original, with 8.42 ms p95 and 8.73 ms p99. Check unblended transitions, clothing, boot contact and canopy shimmer before deciding. Quality keeps blended splits. Performance showed the most visible stippling. All four resolutions and profiles tested. No new visual approvals. Tree optimisation and asset production remain paused.
+Storage, recovery, restart, repair and companion persistence, controls, developer isolation and the Dev Village regression passed. Four display sizes checked. The Windows resource pack excluded the test menu. No standalone executable test. Mid-approach Nigel can restart his approach. Manual saves use thumbnails where available, autosaves use a sunrise sketch.
+
+### Environmental wind · 3.2c.1
+
+**[Stationary-camera evidence and measurements](docs/MUDDLECOMBE_WORLD.md#environmental-wind--32c1) await Simon’s review.** F5 New Game and direct F6 both animate grass, tufts, daisies and buttercups. The shorter, sparser planting and clear areas make the breeze less apparent than in the Dev Village meadow. Tree crowns were already static. Reduced Motion, Cancel, Apply, restart and all four graphics presets passed. No runtime changes.
+
+### Dave’s little home · 3.2c
+
+**Simon visually approved the 3.2a exterior, 3.2b sliding door and [3.2c furnished interior](docs/CAMPERVAN.md).** Commercial clearance remains open. The approved door checkpoint is in Art. F5 → New Game retains the original film vehicle until Morning. Turn left and left-click the curtained door.
+
+The removable gameplay interior adds a galley, shelf, bench, textiles and four separate props. Dave stays outside. The interior adds 21 whole-frame calls with similar Medium frame times. Slider clearance, closed seams, both cameras, four light profiles, intro handover, reception route, pump and Nigel passed.
+
+### The Night Before · 3.1a
+
+**Simon positively reviewed the [opening cinematic prototype](docs/OPENING_CINEMATIC.md).** F5 → New Game runs 21 real-time shots (81.8 s) and hands control to the Stage 3.1 campsite in Morning. Escape pauses, holding Space skips, and returning to the menu allows replay. Dev Village keeps the former Play route. Direct F6 access to both worlds remains available.
+
+Full playback, four skip and replay runs, controller input simulation, 16:9 and ultrawide, display and audio checks, the pump and Nigel route and the development regression passed. See the [storyboard](../Art/Environment/Muddlecombe/Review/Stage_3.1a/Storyboard.png) and [recording](../Art/Environment/Muddlecombe/Review/Stage_3.1a/The_Night_Before.avi). Dialogue, sets, acting and sound remain draft. Stage 3.1 and earlier asset reviews remain open.
+
+### Muddlecombe world foundation · 3.1
+
+**[The First Morning](docs/MUDDLECOMBE_WORLD.md) awaits Simon’s layout and gameplay review.** Open `res://scenes/world/muddlecombe/muddlecombe.tscn` with F6 for the campsite, winding lane and Green. F5 retains the existing menu and development village. Morning previews locally. Six future districts have markers only.
+
+The 113.98 m centreline took 42.8 s to walk from spawn to pump range and 42.6 s back to the pitch. Both walks, camera sweeps, repair, water, Nigel, bench, settings and the F5 regression passed. [Map and eight views](docs/MUDDLECOMBE_WORLD.md) accompany the measurements and limitations. Stage 3.1a adds New Game alongside the original route.
+
+### Graphics Quality · 2.11.2a.3
+
+**Settings → Display → Graphics Quality** is available from both menus. Low, Medium, High and Ultra map to Performance, Balanced, Quality and Original respectively. Only shadows change. Medium is the provisional default for missing or reset settings. Apply saves the preview and Cancel restores the saved choice. J retired. F3/F4 retain development statistics.
+
+Windows Godot 4.8 menu → Play tests passed all four presets across four lighting profiles, switching while paused, Apply, Cancel, defaults, Ultra after relaunch, movement, F3/F4 and the pump/Nigel regression. Save tests used an isolated copy of Simon’s preferences. Existing visual reviews remain open.
+
+The [2.11.2a.2 shadow investigation](docs/SHADOW_OPTIMISATION.md) is closed for this milestone. At 5120 × 2160, Medium met the 120 Hz median budget in 32/32 standard stationary views and p95 in 31/32. The Sunset walk averaged 144 FPS versus 101 for Ultra, with 8.42 ms p95 and 8.73 ms p99. Medium can show unblended transitions and Low more stippling. Defer resolution scaling, advanced graphics controls, tree LOD, streaming and further release or lower-end profiling to a later milestone.
 
 ### Environment performance audit
 
@@ -302,7 +332,7 @@ Godot 4.8 F5-path checks at 60 Hz covered movement, jump, idle orbit, stopping a
 ## Known Issues and Technical Debt
 
 - Temporary logo and standing Dave await final artwork, deckchair and tea.
-- Repair progress, trough fill and Nigel last for the current session. Save/load remains planned.
+- Repair progress, trough fill and Nigel now persist in Muddlecombe saves. Dev Village stays session-only.
 - Previously inaudible pump sounds now route through SFX to Master. Verify all six on speakers.
 - The final approach and Drink marker follow NigelDrinkPosition. Keep the drinking surface 300 mm above the apron. The reduced assembly retains 3.635 mm immersion at frame 32 and 9.19 mm sampled clearance. Recheck after placement changes.
 - **Nigel work deferred.** Player observations include visible foot sliding, insufficient locomotion speed and noticeable off-camera repositioning. Redesign companion catch-up and consider a future short-distance flight animation. Technical samples below do not resolve these concerns.
@@ -315,6 +345,10 @@ Godot 4.8 F5-path checks at 60 Hz covered movement, jump, idle orbit, stopping a
 Check menu framing, focus, fullscreen, VSync, ambient levels, HUD readability, hint timing, audio balance, foot contact, blends, jumps, grips, shoulder framing, repair exits and Nigel’s size. One automated run missed Nigel’s prompt. Subsequent checks passed.
 
 ## Next Planned Phase
+
+Await Simon’s save, journal and testing review. The wind review remains open. Interior access and home activities remain deferred. Reserve the first transmission for the return with water and tea.
+
+Review the F6 route in both directions. After layout approval, refine the campsite and reception. Further optimisation and later story mechanics remain deferred.
 
 Await F5 player approval for the telephone box, pump and duster. Check close-up materials, cleaning, spanner alignment, water flow and Nigel’s approach at normal play speed.
 

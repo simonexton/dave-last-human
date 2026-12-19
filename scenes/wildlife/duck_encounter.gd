@@ -132,3 +132,31 @@ func _in_view(camera: Camera3D) -> bool:
 		return false
 	var sight: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(camera.global_position, point, 1)
 	return get_world_3d().direct_space_state.intersect_ray(sight).is_empty()
+
+
+func restore_progress(saved: int, introduced: bool) -> void:
+	if saved == Stage.WAITING:
+		return
+	if saved <= Stage.APPROACH:
+		on_first_operation(&"village_pump")
+		return
+	duck = duck_scene.instantiate() as Nigel
+	add_child(duck)
+	duck.global_transform = $Route/Drink.global_transform
+	stage = saved as Stage
+	if stage < Stage.THANKS:
+		stage = Stage.BESIDE
+		set_physics_process(true)
+		return
+	_trail = NigelRoute.new(village, duck.global_position, duck.global_basis.z)
+	_trail.record(dave)
+	if stage < Stage.RESUME:
+		duck.watch(observer)
+		_remaining = 0.8
+		set_physics_process(true)
+		return
+	duck.companion.recruit(dave, ray, hud, pump, _trail)
+	duck.companion.set("_introduced", introduced)
+	duck.settle()
+	stage = Stage.DONE
+	set_physics_process(false)

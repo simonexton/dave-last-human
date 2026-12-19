@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Preferences="*res://scripts/autoload/preferences.gd"
 SceneFade="*res://scripts/autoload/scene_fade.gd"
+Adventure="*res://scripts/autoload/adventure.gd"
 
 [display]
 

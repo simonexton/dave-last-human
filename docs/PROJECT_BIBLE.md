@@ -59,11 +59,15 @@ Prefer deliberate input over precision demands, rapid clicking or complex physic
 
 ### Opening, pause and preferences
 
-F5 launches the live main menu. Use F6 on `scenes/main/main.tscn` for direct gameplay. The opening scene owns its camera, lighting, scenery, ambience, idle Dave and waypoint-driven mallard. Reuse presentation scenes without starting gameplay controllers. Replace the standing pose with the deckchair and tea presentation in a future art pass.
+F5 launches the live main menu. New Game runs the opening and enters Muddlecombe. F6 on `scenes/world/muddlecombe/muddlecombe.tscn` starts directly at camp. `scenes/main/main.tscn` remains the development village. The opening scene owns its camera, lighting, scenery, ambience, idle Dave and waypoint-driven mallard. Reuse presentation scenes without starting gameplay controllers. Replace the standing pose with the deckchair and tea presentation in a future art pass.
 
-The opening and pause menus share themed buttons, settings and confirmation controls. Play always starts fresh. Escape exits repair first, then pauses exploration. Pause freezes the scene tree and hides the HUD while menu input stays active. Resume restores capture. Confirm before quitting or abandoning a session and focus the safe choice first.
+The opening and pause menus share themed buttons, settings and confirmation controls. Continue and Load Game use validated player saves. New Game preserves manual saves and warns before autosave rotation. Escape exits repair first, then pauses exploration. Pause freezes the scene tree and hides the HUD while menu input stays active. Resume restores capture. Confirm before quitting or abandoning a session and focus the safe choice first.
 
-Two small autoloads serve both launch paths. `SceneFade` owns the transition overlay, input lock and window-close request. `Preferences` validates and applies `user://settings.cfg` independently of session state. Settings preview audio and save only on Apply. Cancel restores the applied mix. Master controls SFX, Ambience and UI. Reduced motion suppresses decorative movement and shortens transitions. Optional idle captions can be disabled. Retain all essential dialogue while it has no voice track.
+[Adventure](SAVE_SYSTEM.md) coordinates versioned progress, restores stable scene state and schedules background autosaves. The physical journal and pause menu use the same slot interface. [Editor test adventures](DEVELOPER_TOOLS.md) have separate storage.
+
+Every persistent puzzle, character encounter, inventory item and story event must consider save and load compatibility and development reset behaviour during implementation. Define stable identifiers, migration and reset rules, and verify them before handoff.
+
+Two other autoloads serve both launch paths. `SceneFade` owns the transition overlay, input lock and window-close request. `Preferences` validates and applies `user://settings.cfg` independently of session state. Settings preview audio and save only on Apply. Cancel restores the applied mix. Master controls SFX, Ambience and UI. Reduced motion suppresses decorative movement and shortens transitions. Optional idle captions can be disabled. Retain all essential dialogue while it has no voice track.
 
 ### Gameplay interface
 
@@ -128,12 +132,12 @@ Repairs provide local objectives and can reveal narrative clues. Track stable ID
 - Use `CharacterBody3D` and `_physics_process(delta)` for movement; `InputMap` actions rather than hard-coded keys. Capture/release mouse appropriately when entering menus.
 - Use reusable scenes and composition. Scene-local components own interaction and presentation; signals communicate outcomes. Avoid giant manager scripts, fragile absolute node paths and unnecessary per-frame polling.
 - Use custom `Resource` definitions (`ToolDefinition`, `RepairDefinition`, `RepairStepDefinition`, `UpgradeDefinition`) for shared authored data. Treat these as immutable at runtime; store player progress separately.
-- Keep autoloads minimal: proposed `GameState` for cross-scene progress and `SaveManager` for persistence. Add them only as needed. Player movement, repair presentation and local wildlife behaviour belong in scenes, not globals.
+- Keep autoloads minimal: `Adventure` owns the current story state and uses a separate `SaveStore` for persistence. Player movement, repair presentation and local wildlife behaviour belong in scenes, not globals.
 - UI observes gameplay state through signals; it does not directly award rewards or mutate repair state.
 
 ### Proposed scene contracts
 
-`Player` (`CharacterBody3D`) contains camera pivot, `Camera3D`, interaction `RayCast3D` and tool controller. `Interactable` is a reusable typed component with a prompt and interaction contract; repair-specific behaviour composes it. `Repairable` validates actions, advances steps and signals progress/completion. `GameState` records completion and unlocks once. `SaveManager` writes/loads state. Exact signatures should be defined during implementation, not duplicated speculatively.
+`Player` (`CharacterBody3D`) contains camera pivot, `Camera3D`, interaction `RayCast3D` and tool controller. `Interactable` is a reusable typed component with a prompt and interaction contract; repair-specific behaviour composes it. `Repairable` validates actions, advances steps and signals progress/completion. `Adventure` records completion and unlocks once. `SaveStore` writes and loads validated state. Exact signatures should be defined during implementation, not duplicated speculatively.
 
 Reserve collision layers for world geometry, player, interactables and optional dynamic props; name them in project settings and document masks. Keep interaction ray queries separate from movement collision as appropriate.
 
@@ -188,7 +192,7 @@ scenes/
   ui/
 scripts/
   core/                       # Cross-feature contracts/helpers
-  autoload/                   # GameState, SaveManager
+  autoload/                   # Adventure, Preferences, SceneFade
   components/                 # Reusable interaction/repair components
   resources/                  # Typed Resource class definitions
 data/                        # Authored .tres definitions (no runtime saves)

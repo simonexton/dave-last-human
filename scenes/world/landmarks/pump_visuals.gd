@@ -79,3 +79,14 @@ func set_stroke(angle: float) -> void:
 	collision.global_transform = handle.global_transform * Transform3D(
 		Basis(Vector3.BACK, -0.26), Vector3(0.365, -0.075, 0.0)
 	)
+
+
+func restore_progress(clean: float, turns: int) -> void:
+	if clean > 0.0:
+		_clean(clean)
+		dust.emitting = false
+		set_process(false)
+	var fraction: float = turns / 3.0
+	head.rotation.z = -deg_to_rad(126.0) * fraction
+	head.position.z = seated_z + 0.004 * (1.0 - fraction)
+	set_stroke(DROOP * (1.0 - fraction))

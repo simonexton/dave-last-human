@@ -2,9 +2,13 @@
 
 ## Milestone 1, Phase 1.5g — Main menu, pause and settings
 
-Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). **F5** launches the main menu. Choose Play for a fresh session or open `scenes/main/main.tscn` and press **F6** to bypass the menu. No plugins are required.
+Open `project.godot` in **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). **F5 → New Game** plays [The Night Before](docs/OPENING_CINEMATIC.md) and starts a fresh morning in Muddlecombe. Escape pauses the film. Hold Space for one second to skip. **Continue** resumes the newest valid save. **Load Game** offers three manual slots and three rotating autosaves. In the editor, **Shift+F7** opens the [test menu](docs/DEVELOPER_TOOLS.md), including Dev Village from the title screen. No plugins are required.
 
-Settings are available from both menus. Apply saves preferences to `user://settings.cfg`. Returning to the main menu or quitting discards session progress.
+Press **F6** on `scenes/world/muddlecombe/muddlecombe.tscn` for direct campsite gameplay or `scenes/main/main.tscn` for the development village.
+
+Settings are available from both menus. Apply saves preferences to `user://settings.cfg`. Use **Escape → Save Game** before leaving. At the campsite, open the sliding door and left-click the little brown journal on the right. **Write in journal** opens the same [manual saves](docs/SAVE_SYSTEM.md).
+
+**Settings → Display → Graphics Quality** changes shadows only. Select Low, Medium, High or Ultra in the main menu or while paused. Changes preview immediately. Apply saves the choice and Cancel restores the saved one. Medium is the provisional default, including after Restore Defaults. Choose Ultra for the original approved shadows. Time of Day is independent.
 
 Under Display, cycle **Time of Day** through Morning, Afternoon, Sunset and Night. Apply saves the selection across launches. Cancel restores the saved lighting. Restore Defaults selects Morning. Reduced motion skips the lighting fade. Old Night Mode preferences carry over to Night or Morning.
 
@@ -59,7 +63,7 @@ The animated primitive model lives under characters/dave. The earlier standalone
 
 After the final turn, let the camera return to third person. Dave puts away his tool, laughs once and brings the tool back. Orbit with the mouse, or move or jump to interrupt. A repair started in first-person exploration keeps that view and skips the gesture.
 
-After tightening the bolt, left-click the pump to make Dave pump three times. You can walk away while the trough fills. It stays full for the session. Later uses skip priming.
+After tightening the bolt, left-click the pump to make Dave pump three times. You can walk away while the trough fills. It stays full across Muddlecombe saves. Later uses skip priming.
 
 The pump's Interactable exposes stroke angle, duration and Dave's observation. Its `first_operated(pump_id)` signal fires once after the first sequence. Water controls stream radius. The [production assembly](../Art/Environment/WaterPump/INDEX.md) supplies the lever, bolt, outlet, overflow, fill and drinking markers. The main level reaches 490 mm before the channel feeds the 300 mm pool. Assign a stream to any of the six 3D players under Audio to override its generated sound.
 

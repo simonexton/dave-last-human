@@ -81,7 +81,10 @@ func current_target() -> Interactable:
 			return null
 		if body.is_in_group(&"repair_part"):
 			body = body.get_parent()
-		return body.get_node_or_null(^"Interactable") as Interactable
+		var target: Interactable = body.get_node_or_null(^"Interactable") as Interactable
+		if target and target.has_method("target_at"):
+			return target.call("target_at",global_position,get_collision_point()) as Interactable
+		return target
 	return null
 
 

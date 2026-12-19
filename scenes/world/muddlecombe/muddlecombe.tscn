@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cw4f3onr7mi1f" path="res://scenes/wildlife/duck_encounter.gd" id="encounter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scenes/world/muddlecombe/muddlecombe.gd" id="world"]
+[ext_resource type="PackedScene" path="res://scenes/world/muddlecombe/districts/village_green.tscn" id="green"]
+[ext_resource type="PackedScene" path="res://scenes/world/muddlecombe/districts/playable_campsite.tscn" id="camp"]
+[ext_resource type="PackedScene" path="res://scenes/world/muddlecombe/routes/country_lane.tscn" id="lane"]
+[ext_resource type="Script" path="res://scenes/world/environment_lighting.gd" id="lighting"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0"]
+sky_top_color = Color(0.23, 0.56, 0.88, 1)
+sky_horizon_color = Color(0.8627451, 0.9058824, 0.9215686, 1)
+sky_curve = 0.18
+ground_horizon_color = Color(0.8627451, 0.9058824, 0.9215686, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_0")
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_color = Color(0.7960784, 0.8666667, 0.9411765, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.6
+tonemap_mode = 2
+tonemap_exposure = 0.84
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 0.8
+ssao_power = 1.2
+ssao_detail = 0.5
+fog_enabled = true
+fog_light_color = Color(0.8470588, 0.8901961, 0.9098039, 1)
+fog_density = 0.002
+fog_sky_affect = 0.12
+
+[node name="Muddlecombe" type="Node3D"]
+script = ExtResource("world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." node_paths=PackedStringArray("sun")]
+environment = SubResource("Environment_2")
+script = ExtResource("lighting")
+sun = NodePath("../MorningSun")
+
+[node name="MorningSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5570225, -0.4340904, 0.7080194, 0, 0.8525245, 0.52268726, -0.8304974, -0.29114857, 0.47487536, 0, 10, 0)
+light_color = Color(1, 0.945098, 0.8627451, 1)
+light_energy = 1.3
+light_angular_distance = 0.8
+shadow_enabled = true
+shadow_normal_bias = 1.25
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 65.0
+
+[node name="ReservedDistricts" type="Node3D" parent="."]
+
+[node name="HighStreetTelephone" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(74, 1, -6)
+
+[node name="AllotmentsGreenhouse" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(90, 3, 67)
+
+[node name="OldMillWheel" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(-96, -3, -12)
+
+[node name="WoodlandWorkshop" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(-97, 10, -91)
+
+[node name="StationTicketOffice" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(103, 7, -91)
+
+[node name="ObservatoryEntrance" parent="ReservedDistricts" type="Marker3D"]
+position = Vector3(6, 25, -157)
+
+[node name="Village" parent="." instance=ExtResource("green")]
+
+[node name="Campsite" parent="." instance=ExtResource("camp")]
+
+[node name="CountryLane" parent="." instance=ExtResource("lane")]
+
+[node name="OutsideDoor" parent="." type="Marker3D"]
+position = Vector3(-57.2, 4.02, 76.8)
+rotation = Vector3(0, -0.79, 0)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(-57.2, 4.02, 76.8)
+rotation = Vector3(0, -0.79, 0)
+
+[node name="DuckEncounter" type="Node3D" parent="." node_paths=PackedStringArray("dave", "ray", "village", "pump", "hud", "observer")]
+script = ExtResource("encounter")
+dave = NodePath("../Player")
+ray = NodePath("../Player/CameraPivot/Camera3D/InteractionRay")
+village = NodePath("../Village")
+pump = NodePath("../Village/VillagePump/Interactable")
+hud = NodePath("../Player/Hud")
+observer = NodePath("../Player/Listener")
+
+[node name="Route" type="Node3D" parent="DuckEncounter"]
+position = Vector3(0, 0, 6)
+
+[node name="Hidden" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -17)
+
+[node name="Corner" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -16.95)
+
+[node name="GreenEdge" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.827, 0.007, -16.58)
+
+[node name="Gap" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.007, -15.75)
+
+[node name="Green" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.007, -10.5)
+
+[node name="Pause" type="Marker3D" parent="DuckEncounter/Route" groups=["curious_pause"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.007, -7.4)
+
+[node name="Turn" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.87, 0.007, -6.45)
+
+[node name="ApronEdge" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.015, -6.22)
+
+[node name="Approach" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.159, 0.015, -5.933)
+
+[node name="Drink" type="Marker3D" parent="DuckEncounter/Route"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87993, 0.015, -5.2372)
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("hud") instance=ExtResource("pause")]
+hud = NodePath("../Player/Hud")
+
+[connection signal="pause_requested" from="Player" to="PauseMenu" method="pause_game"]
+[connection signal="first_operated" from="Village/VillagePump/Interactable" to="DuckEncounter" method="on_first_operation"]
+[connection signal="observation_requested" from="Village/VillagePump/Interactable" to="Player/Hud" method="show_observation"]

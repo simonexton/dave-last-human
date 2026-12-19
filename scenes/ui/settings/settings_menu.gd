@@ -26,6 +26,8 @@ func _ready() -> void:
 	_section(left, "Display")
 	_field(left, "fullscreen", "Fullscreen")
 	_field(left, "vsync", "VSync")
+	_field(left, "graphics_quality", "Graphics Quality")
+	left.add_child(_label("Adjusts shadow quality only.", 14))
 	_field(left, "time_of_day", "Time of Day")
 	_field(left, "hud", "HUD scale")
 	_section(right, "Controls")
@@ -76,7 +78,7 @@ func _field(column: VBoxContainer, key: String, title: String) -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(caption)
 	var limits: Vector2i = Preferences.bounds(key)
-	if limits.y > 2 and key != "time_of_day":
+	if limits.y > 2 and key not in ["time_of_day", "graphics_quality"]:
 		var slider: HSlider = HSlider.new()
 		slider.min_value = limits.x
 		slider.max_value = limits.y
@@ -113,6 +115,7 @@ func _populate(source: Dictionary[String, int]) -> void:
 	Preferences.preview_audio(draft)
 	Preferences.preview_camera(draft["camera_distance"])
 	Preferences.preview_time(draft["time_of_day"])
+	Preferences.shadows.apply(draft["graphics_quality"])
 
 
 func _refresh(key: String) -> void:
@@ -126,9 +129,10 @@ func _refresh(key: String) -> void:
 		var button: Button = field as Button
 		match key:
 			"time_of_day": button.text = Preferences.TIMES[draft[key]]
+			"graphics_quality": button.text = Preferences.ShadowSettings.LABELS[draft[key]]
 			"size": button.text = SIZES[draft[key]]
 			_: button.text = "On" if draft[key] else "Off"
-		button.theme_type_variation = &"Pine" if draft[key] or key in ["size", "time_of_day"] else &"Choice"
+		button.theme_type_variation = &"Pine" if draft[key] or Preferences.bounds(key).y > 1 else &"Choice"
 
 
 func _slide(value: float, key: String) -> void:
@@ -173,6 +177,8 @@ func _cycle(key: String) -> void:
 	_refresh(key)
 	if key == "time_of_day":
 		Preferences.preview_time(draft[key])
+	elif key == "graphics_quality":
+		Preferences.shadows.apply(draft[key])
 	clicked.emit()
 
 
@@ -186,6 +192,7 @@ func cancel() -> void:
 	Preferences.preview_audio(Preferences.values)
 	Preferences.preview_camera(Preferences.values["camera_distance"])
 	Preferences.preview_time(Preferences.values["time_of_day"])
+	Preferences.shadows.apply(Preferences.values["graphics_quality"])
 	closed.emit()
 
 

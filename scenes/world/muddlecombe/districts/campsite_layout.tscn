@@ -1,0 +1,732 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/street_lamp.tscn" id="street_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/barrel_planter.tscn" id="barrel_planter"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/english_oak_hero.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://scenes/world/village/silver_birch_full.tscn" id="birch_full"]
+
+[sub_resource type="StandardMaterial3D" id="Mffe2ac"]
+albedo_color = Color(1.0, 0.8863, 0.6745, 1)
+
+[sub_resource type="StandardMaterial3D" id="M29424a"]
+albedo_color = Color(0.1608, 0.2588, 0.2902, 1)
+
+[sub_resource type="StandardMaterial3D" id="M805131"]
+albedo_color = Color(0.502, 0.3176, 0.1922, 1)
+
+[sub_resource type="BoxMesh" id="Block6"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block7"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="StandardMaterial3D" id="Mb34532"]
+albedo_color = Color(0.702, 0.2706, 0.1961, 1)
+
+[sub_resource type="BoxMesh" id="Block8"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block10"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block11"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block12"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block13"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block14"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block15"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block16"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block17"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block18"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block19"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block20"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block21"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block22"]
+material = SubResource("Mb34532")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block23"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.47)
+
+[sub_resource type="BoxMesh" id="Block24"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.064, 0.035, 0.89)
+
+[sub_resource type="BoxMesh" id="Block25"]
+material = SubResource("M805131")
+size = Vector3(0.052, 0.94, 0.052)
+
+[sub_resource type="BoxMesh" id="Block26"]
+material = SubResource("M805131")
+size = Vector3(0.052, 0.94, 0.052)
+
+[sub_resource type="BoxMesh" id="Block27"]
+material = SubResource("M805131")
+size = Vector3(0.052, 0.94, 0.052)
+
+[sub_resource type="BoxMesh" id="Block28"]
+material = SubResource("M805131")
+size = Vector3(0.052, 0.94, 0.052)
+
+[sub_resource type="BoxMesh" id="Block29"]
+material = SubResource("M805131")
+size = Vector3(0.055, 0.055, 0.95)
+
+[sub_resource type="BoxMesh" id="Block30"]
+material = SubResource("M805131")
+size = Vector3(0.055, 0.055, 0.95)
+
+[sub_resource type="BoxShape3D" id="chair"]
+size = Vector3(0.69,1,0.72)
+
+[sub_resource type="BoxMesh" id="Block32"]
+material = SubResource("M805131")
+size = Vector3(3.55, 2.64, 2.65)
+
+[sub_resource type="BoxShape3D" id="Block32s"]
+size = Vector3(3.55, 2.64, 2.65)
+
+[sub_resource type="StandardMaterial3D" id="Mc0945c"]
+albedo_color = Color(0.7529, 0.5804, 0.3608, 1)
+
+[sub_resource type="BoxMesh" id="Block34"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block36"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block37"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block38"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block39"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block40"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block41"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block42"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block43"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block44"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block45"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block46"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block47"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block48"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block49"]
+material = SubResource("Mc0945c")
+size = Vector3(0.224, 2.58, 0.045)
+
+[sub_resource type="BoxMesh" id="Block50"]
+material = SubResource("M29424a")
+size = Vector3(2.63, 1.41, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="M367068"]
+albedo_color = Color(0.2118, 0.4392, 0.4078, 1)
+
+[sub_resource type="BoxMesh" id="Block51"]
+material = SubResource("M367068")
+size = Vector3(2.9, 0.13, 0.49)
+
+[sub_resource type="BoxShape3D" id="Block51s"]
+size = Vector3(2.9, 0.13, 0.49)
+
+[sub_resource type="StandardMaterial3D" id="M624d45"]
+albedo_color = Color(0.3843, 0.302, 0.2706, 1)
+
+[sub_resource type="BoxMesh" id="Block54"]
+material = SubResource("M624d45")
+size = Vector3(2.31, 0.17, 3.55)
+
+[sub_resource type="BoxMesh" id="Block56"]
+material = SubResource("Mffe2ac")
+size = Vector3(2.31, 0.18, 0.13)
+
+[sub_resource type="BoxMesh" id="Block57"]
+material = SubResource("M367068")
+size = Vector3(0.12, 1.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Block58"]
+material = SubResource("M624d45")
+size = Vector3(2.31, 0.17, 3.55)
+
+[sub_resource type="BoxMesh" id="Block59"]
+material = SubResource("Mffe2ac")
+size = Vector3(2.31, 0.18, 0.13)
+
+[sub_resource type="BoxMesh" id="Block60"]
+material = SubResource("M367068")
+size = Vector3(0.12, 1.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Block61"]
+material = SubResource("M805131")
+size = Vector3(3.54, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block62"]
+material = SubResource("M805131")
+size = Vector3(2.95, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block63"]
+material = SubResource("M805131")
+size = Vector3(2.36, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block64"]
+material = SubResource("M805131")
+size = Vector3(1.77, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block65"]
+material = SubResource("M805131")
+size = Vector3(1.18, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block66"]
+material = SubResource("M805131")
+size = Vector3(0.59, 0.12, 2.65)
+
+[sub_resource type="BoxMesh" id="Block67"]
+material = SubResource("Mffe2ac")
+size = Vector3(2.47, 0.4, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Mfff3cd"]
+albedo_color = Color(1.0, 0.9529, 0.8039, 1)
+
+[sub_resource type="BoxMesh" id="Block68"]
+material = SubResource("Mfff3cd")
+size = Vector3(0.97, 0.71, 0.05)
+
+[sub_resource type="BoxMesh" id="Block70"]
+material = SubResource("M367068")
+size = Vector3(0.23, 1.13, 0.23)
+
+[sub_resource type="BoxShape3D" id="Block70s"]
+size = Vector3(0.23, 1.13, 0.23)
+
+[sub_resource type="StandardMaterial3D" id="Mcc9633"]
+albedo_color = Color(0.8, 0.5882, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="Block72"]
+material = SubResource("Mcc9633")
+size = Vector3(0.08, 0.08, 0.4)
+
+[sub_resource type="BoxMesh" id="Block74"]
+material = SubResource("Mcc9633")
+size = Vector3(0.08, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="Block75"]
+material = SubResource("Mb34532")
+size = Vector3(0.22, 0.07, 0.06)
+
+[sub_resource type="BoxMesh" id="Block76"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxShape3D" id="Block76s"]
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxMesh" id="Block78"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxShape3D" id="Block78s"]
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxMesh" id="Block80"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxShape3D" id="Block80s"]
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxMesh" id="Block82"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxShape3D" id="Block82s"]
+size = Vector3(0.16, 0.67, 0.16)
+
+[sub_resource type="BoxMesh" id="Block84"]
+material = SubResource("M805131")
+size = Vector3(0.32, 1.56, 0.32)
+
+[sub_resource type="BoxShape3D" id="Block84s"]
+size = Vector3(0.32, 1.56, 0.32)
+
+[sub_resource type="BoxMesh" id="Block86"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.39, 0.14, 0.39)
+
+[sub_resource type="BoxMesh" id="Block87"]
+material = SubResource("M805131")
+size = Vector3(0.32, 1.56, 0.32)
+
+[sub_resource type="BoxShape3D" id="Block87s"]
+size = Vector3(0.32, 1.56, 0.32)
+
+[sub_resource type="BoxMesh" id="Block89"]
+material = SubResource("Mffe2ac")
+size = Vector3(0.39, 0.14, 0.39)
+
+[node name="Campsite" type="Node3D"]
+
+[node name="VanDoor" parent="." type="Marker3D"]
+position = Vector3(-58, 4, 76)
+
+[node name="Deckchair" parent="." type="StaticBody3D"]
+position = Vector3(-55, 4, 79)
+rotation = Vector3(0, 2.78, 0)
+
+[node name="Seat0" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.256, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block6")
+
+[node name="Back0" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.256, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block7")
+
+[node name="Seat1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.192, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block8")
+
+[node name="Back1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.192, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block10")
+
+[node name="Seat2" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.128, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block11")
+
+[node name="Back2" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.128, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block12")
+
+[node name="Seat3" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.064, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block13")
+
+[node name="Back3" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.064, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block14")
+
+[node name="Seat4" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.0, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block15")
+
+[node name="Back4" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.0, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block16")
+
+[node name="Seat5" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.064, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block17")
+
+[node name="Back5" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.064, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block18")
+
+[node name="Seat6" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.128, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block19")
+
+[node name="Back6" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.128, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block20")
+
+[node name="Seat7" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.192, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block21")
+
+[node name="Back7" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.192, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block22")
+
+[node name="Seat8" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.256, 0.38, 0.17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Block23")
+
+[node name="Back8" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.256, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block24")
+
+[node name="Rail-1_-1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.31, 0.34, 0.05)
+rotation = Vector3(-0.76, 0, 0)
+mesh = SubResource("Block25")
+
+[node name="Rail-1_1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.31, 0.34, 0.05)
+rotation = Vector3(0.76, 0, 0)
+mesh = SubResource("Block26")
+
+[node name="Rail1_-1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.31, 0.34, 0.05)
+rotation = Vector3(-0.76, 0, 0)
+mesh = SubResource("Block27")
+
+[node name="Rail1_1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.31, 0.34, 0.05)
+rotation = Vector3(0.76, 0, 0)
+mesh = SubResource("Block28")
+
+[node name="BackRail-1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(-0.31, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block29")
+
+[node name="BackRail1" parent="Deckchair" type="MeshInstance3D"]
+position = Vector3(0.31, 0.77, -0.18)
+rotation = Vector3(1.89, 0, 0)
+mesh = SubResource("Block30")
+
+[node name="SeatCollision" parent="Deckchair" type="CollisionShape3D"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair")
+
+[node name="Reception" parent="." type="StaticBody3D"]
+position = Vector3(-38.6, 3, 62.2)
+rotation = Vector3(0, -0.92, 0)
+
+[node name="Hut" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 1.3, 0)
+mesh = SubResource("Block32")
+
+[node name="HutCollision" parent="Reception" type="CollisionShape3D"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Block32s")
+
+[node name="Board0" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.63, 1.29, 1.34)
+mesh = SubResource("Block34")
+
+[node name="Board1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.397, 1.29, 1.34)
+mesh = SubResource("Block36")
+
+[node name="Board2" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.164, 1.29, 1.34)
+mesh = SubResource("Block37")
+
+[node name="Board3" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-0.931, 1.29, 1.34)
+mesh = SubResource("Block38")
+
+[node name="Board4" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-0.698, 1.29, 1.34)
+mesh = SubResource("Block39")
+
+[node name="Board5" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-0.465, 1.29, 1.34)
+mesh = SubResource("Block40")
+
+[node name="Board6" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-0.232, 1.29, 1.34)
+mesh = SubResource("Block41")
+
+[node name="Board7" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0.001, 1.29, 1.34)
+mesh = SubResource("Block42")
+
+[node name="Board8" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0.234, 1.29, 1.34)
+mesh = SubResource("Block43")
+
+[node name="Board9" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0.467, 1.29, 1.34)
+mesh = SubResource("Block44")
+
+[node name="Board10" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0.7, 1.29, 1.34)
+mesh = SubResource("Block45")
+
+[node name="Board11" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0.933, 1.29, 1.34)
+mesh = SubResource("Block46")
+
+[node name="Board12" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.166, 1.29, 1.34)
+mesh = SubResource("Block47")
+
+[node name="Board13" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.399, 1.29, 1.34)
+mesh = SubResource("Block48")
+
+[node name="Board14" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.632, 1.29, 1.34)
+mesh = SubResource("Block49")
+
+[node name="Shutter" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 1.54, 1.38)
+mesh = SubResource("Block50")
+
+[node name="Counter" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 0.85, 1.54)
+mesh = SubResource("Block51")
+
+[node name="CounterCollision" parent="Reception" type="CollisionShape3D"]
+position = Vector3(0, 0.85, 1.54)
+shape = SubResource("Block51s")
+
+[node name="Eave-1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.03, 2.88, 0)
+rotation = Vector3(0, 0, 0.34)
+mesh = SubResource("Block54")
+
+[node name="Trim-1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.03, 2.88, 1.79)
+rotation = Vector3(0, 0, 0.34)
+mesh = SubResource("Block56")
+
+[node name="Post-1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-1.32, 1.52, 1.42)
+mesh = SubResource("Block57")
+
+[node name="Eave1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.03, 2.88, 0)
+rotation = Vector3(0, 0, -0.34)
+mesh = SubResource("Block58")
+
+[node name="Trim1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.03, 2.88, 1.79)
+rotation = Vector3(0, 0, -0.34)
+mesh = SubResource("Block59")
+
+[node name="Post1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.32, 1.52, 1.42)
+mesh = SubResource("Block60")
+
+[node name="Gable0" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 2.62, 0)
+mesh = SubResource("Block61")
+
+[node name="Gable1" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 2.72, 0)
+mesh = SubResource("Block62")
+
+[node name="Gable2" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 2.82, 0)
+mesh = SubResource("Block63")
+
+[node name="Gable3" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 2.92, 0)
+mesh = SubResource("Block64")
+
+[node name="Gable4" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 3.02, 0)
+mesh = SubResource("Block65")
+
+[node name="Gable5" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 3.12, 0)
+mesh = SubResource("Block66")
+
+[node name="Sign" parent="Reception" type="MeshInstance3D"]
+position = Vector3(0, 2.39, 1.46)
+mesh = SubResource("Block67")
+
+[node name="Name" parent="Reception" type="Label3D"]
+position = Vector3(0, 2.39, 1.531)
+pixel_size = 0.0052
+font_size = 48
+outline_size = 0
+modulate = Color(0.14, 0.20, 0.16, 1)
+text = "R E C E P T I O N"
+
+[node name="Paper" parent="Reception" type="MeshInstance3D"]
+position = Vector3(-0.67, 1.48, 1.435)
+mesh = SubResource("Block68")
+
+[node name="Notice" parent="Reception" type="Label3D"]
+position = Vector3(-0.67, 1.48, 1.466)
+pixel_size = 0.00183
+font_size = 48
+outline_size = 0
+modulate = Color(0.14, 0.20, 0.16, 1)
+text = "Tap out of order\nWater at the pump\nVillage Green"
+
+[node name="WaterPost" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.74, 0.54, 1.81)
+mesh = SubResource("Block70")
+
+[node name="WaterPostCollision" parent="Reception" type="CollisionShape3D"]
+position = Vector3(1.74, 0.54, 1.81)
+shape = SubResource("Block70s")
+
+[node name="Spout" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.74, 0.91, 2.06)
+mesh = SubResource("Block72")
+
+[node name="Outlet" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.74, 0.87, 2.24)
+mesh = SubResource("Block74")
+
+[node name="Valve" parent="Reception" type="MeshInstance3D"]
+position = Vector3(1.74, 1.02, 2.12)
+mesh = SubResource("Block75")
+
+[node name="Pitch2" parent="." type="StaticBody3D"]
+position = Vector3(-51, 4, 82)
+
+[node name="Peg-1" parent="Pitch2" type="MeshInstance3D"]
+position = Vector3(-3, 0.32, -3)
+mesh = SubResource("Block76")
+
+[node name="Peg-1Collision" parent="Pitch2" type="CollisionShape3D"]
+position = Vector3(-3, 0.32, -3)
+shape = SubResource("Block76s")
+
+[node name="Peg1" parent="Pitch2" type="MeshInstance3D"]
+position = Vector3(3, 0.32, -3)
+mesh = SubResource("Block78")
+
+[node name="Peg1Collision" parent="Pitch2" type="CollisionShape3D"]
+position = Vector3(3, 0.32, -3)
+shape = SubResource("Block78s")
+
+[node name="Pitch3" parent="." type="StaticBody3D"]
+position = Vector3(-43, 4, 82)
+
+[node name="Peg-1" parent="Pitch3" type="MeshInstance3D"]
+position = Vector3(-3, 0.32, -3)
+mesh = SubResource("Block80")
+
+[node name="Peg-1Collision" parent="Pitch3" type="CollisionShape3D"]
+position = Vector3(-3, 0.32, -3)
+shape = SubResource("Block80s")
+
+[node name="Peg1" parent="Pitch3" type="MeshInstance3D"]
+position = Vector3(3, 0.32, -3)
+mesh = SubResource("Block82")
+
+[node name="Peg1Collision" parent="Pitch3" type="CollisionShape3D"]
+position = Vector3(3, 0.32, -3)
+shape = SubResource("Block82s")
+
+[node name="Entrance0" parent="." type="StaticBody3D"]
+position = Vector3(-45, 3, 60)
+
+[node name="Gatepost" parent="Entrance0" type="MeshInstance3D"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("Block84")
+
+[node name="GatepostCollision" parent="Entrance0" type="CollisionShape3D"]
+position = Vector3(0, 0.78, 0)
+shape = SubResource("Block84s")
+
+[node name="Cap" parent="Entrance0" type="MeshInstance3D"]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("Block86")
+
+[node name="Entrance1" parent="." type="StaticBody3D"]
+position = Vector3(-41.1, 3, 63.05)
+
+[node name="Gatepost" parent="Entrance1" type="MeshInstance3D"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("Block87")
+
+[node name="GatepostCollision" parent="Entrance1" type="CollisionShape3D"]
+position = Vector3(0, 0.78, 0)
+shape = SubResource("Block87s")
+
+[node name="Cap" parent="Entrance1" type="MeshInstance3D"]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("Block89")
+
+[node name="Flowers" parent="." instance=ExtResource("barrel_planter")]
+position = Vector3(-40.5, 3, 64)
+
+[node name="Welcome" parent="." instance=ExtResource("street_lamp")]
+position = Vector3(-45.6, 3, 60)
+
+[node name="PitchOak" parent="." instance=ExtResource("hero")]
+position = Vector3(-64, 4, 71)
+
+[node name="Silver" parent="." instance=ExtResource("birch_full")]
+position = Vector3(-48, 4, 75)
+
+[node name="Orchard" parent="." instance=ExtResource("tree")]
+position = Vector3(-36, 4, 73)

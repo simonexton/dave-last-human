@@ -176,3 +176,10 @@ func _sync() -> void:
 	tools.ray.third_person = orbit.third_person
 	tools.ray.suspended = orbit.transitioning or _exit_pending
 	tools.presentation.visible = not orbit.third_person and not orbit.transitioning
+
+
+func restore_exploration(first: bool) -> void:
+	_exploration_view = View.FIRST_PERSON if first else View.THIRD_PERSON
+	if first:
+		orbit.change_view(false, Vector2(player.rotation.y, orbit.rotation.x))
+	_sync()

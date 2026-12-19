@@ -1,21 +1,21 @@
 # 2.11.2a.2 · Directional shadow comparison
 
-18–19 December 2026 · Development builds · **Original remains the default.** Simon authorised the optimisation investigation. Quality, Balanced and Performance await his visual review.
+18–19 December 2026 · Development builds · **Investigation concluded in 2.11.2a.3.** The measurements and screenshots below retain the original test names. Ultra preserves the approved Original appearance.
 
 [Compare screenshots](../../Art/Environment/Skies/Review/Shadow_2.11.2a.2/index.html) · [Full measurements](shadow_benchmarks.csv) · [Baseline audit](PERFORMANCE_AUDIT.md) · [Walking route](../tests/performance/shadow_route.gd)
 
-## What to try
+## Player settings · 2.11.2a.3
 
-1. Press **F5 → Play**. Look right at the campsite wall. Press **J** while playing to cycle Original → Quality → Balanced → Performance → Original. The brief HUD notice works with statistics hidden. No restart is required.
+1. Open **Settings → Display → Graphics Quality** from the main menu or pause menu. Cycle Low (Performance), Medium (Balanced), High (Quality) and Ultra (Original). Only shadows change. The preview is immediate and independent of Time of Day.
 2. **F3** shows or hides statistics. **F4** switches between compact and detailed. Detail includes current mode, lighting profile, FPS, half-second average and maximum frame interval, most recent available viewport GPU time, physical 3D resolution and scene counters. Wait for counters to settle after switching. The GPU field reads N/A until a usable sample is available.
 3. Use the existing Display → Time of Day control. Compare Dave’s boots and the lamp plinth, walk up the lane with WASD, rotate the mouse across the wall and watch the dappled edges under OakApproach at Sunset. Try the pump, bench, meadow and Night spawn. Look for a line moving across the ground as the camera passes between shadow maps.
-4. **Rollback** — press J until Original, or leave gameplay and start a fresh Play session. The comparison lives only in the editor game process. The controller restores the project filter and the sun’s original blending on gameplay exit. No preference key, project quality override or new graphics menu. The normal menu uses its own lighting.
+4. **Apply** saves the choice. **Cancel** restores the saved preview. Choose **Ultra** and Apply to restore the approved shadows. New settings and Restore Defaults select Medium provisionally. Explicit values persist across sessions. J no longer changes graphics.
 
-**Review Balanced first.** At native resolution it brought all 32 standard stationary medians within 8.33 ms, including Sunset Oak at 6.39 ms. Its Night spawn p95 still crossed the limit with both arm lengths. Quality keeps blended transitions if Simon sees a seam. Performance leaves more headroom but samples much less of each soft edge. A consistent 120 FPS with approved visuals is still an open decision.
+At native resolution Medium brought all 32 standard stationary medians within 8.33 ms, including Sunset Oak at 6.39 ms. Its Night spawn p95 still crossed the limit with both arm lengths. High keeps blended transitions. Low leaves more headroom but samples less of each soft edge. Resolution scaling, advanced graphics controls, tree LOD and further optimisation are deferred.
 
 ## What changes in Play
 
-[Shadow settings](../scenes/world/shadow_settings.gd) owns the mode names, reference capture and live application. The [existing debug overlay](../scenes/ui/hud/performance_overlay.gd) owns the editor-only shortcut and session lifetime. Filtering is renderer-wide, blending is on the gameplay sun. Neither setting touches the profile tween. The controller reads the actual project override on construction and only sets values after a mode change.
+[Preferences](../scripts/autoload/preferences.gd) owns the live [shadow settings](../scenes/world/shadow_settings.gd) and saves `graphics_quality` as 0–3 from Low to Ultra. Filtering is renderer-wide. Each gameplay sun binds its authored split blending at startup. Neither setting touches the profile tween. The [debug overlay](../scenes/ui/hud/performance_overlay.gd) reads the live choice. The standalone route restores the loaded preset before exit and keeps the original CSV order.
 
 | Mode | Directional filter | Penumbra / soft samples | Blend adjacent cascades | Review point |
 |---|---|---:|---|---|
@@ -201,7 +201,7 @@ At each native pose, pause gameplay and rotate the camera about a fixed origin i
 
 Performance showed the largest change under the oak. This is a screening measurement that includes raster sampling, fine textures, screen-space effects and sky drift. It cannot isolate shadow shimmer or prove there is no visible split during translation. Simon’s moving comparison remains decisive.
 
-## Regression and scope
+## Historical regression and scope · 2.11.2a.2
 
 - Rendered menu → Play. J notified with statistics hidden. F3/F4 displayed current profile, mode, GPU ms, FPS, interval, resolution and counters. J cycled all modes and restored the original filter choice and blending. Changed mode during a 2.5 s Morning → Sunset transition. The light reached 1.65° and lamp weight 0.42. Reduced Motion applied immediate changes. Verified all four profiles and lamp energies.
 - Walked Dave, switched into first person and back, selected and put away all four tools. The interaction ray acquired Limestone3 and E returned the existing wall observation. Bench approach, sit and stand passed. Repair tests called the existing cleaning and three bolt steps directly and operated the pump. Nigel reached stage 10. Full manual repair input and player visual sign-off remain open.

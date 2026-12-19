@@ -6,6 +6,7 @@ signal night_mode_previewed(enabled: bool)
 signal time_of_day_previewed(profile: int)
 
 enum TimeOfDay { MORNING, AFTERNOON, SUNSET, NIGHT }
+const ShadowSettings = preload("res://scenes/world/shadow_settings.gd")
 const TIMES: Array[String] = ["Morning", "Afternoon", "Sunset", "Night"]
 
 const PATH: String = "user://settings.cfg"
@@ -13,12 +14,14 @@ const BUSES: Array[StringName] = [&"Master", &"SFX", &"Ambience", &"UI"]
 const DEFAULTS: Dictionary[String, int] = {
 	"Master": 100, "SFX": 100, "Ambience": 100, "UI": 100,
 	"fullscreen": 0, "vsync": 1, "hud": 100, "time_of_day": TimeOfDay.MORNING,
+	"graphics_quality": ShadowSettings.Quality.MEDIUM,
 	"sensitivity": 100, "camera_distance": 35, "invert": 0, "hints": 1,
 	"reduced": 0, "size": 1, "subtitles": 1
 }
 const FONT_SIZES: Array[int] = [19, 23, 27]
 
 var values: Dictionary[String, int] = DEFAULTS.duplicate()
+var shadows: ShadowSettings = ShadowSettings.new()
 var _camera_save: Timer = Timer.new()
 
 
@@ -39,6 +42,7 @@ func bounds(key: String) -> Vector2i:
 		"camera_distance": return Vector2i(25, 55) # Decimetres
 		"size": return Vector2i(0, 2)
 		"time_of_day": return Vector2i(0, TIMES.size() - 1)
+		"graphics_quality": return Vector2i(0, ShadowSettings.LABELS.size() - 1)
 		_: return Vector2i(0, 1)
 
 
@@ -76,6 +80,7 @@ func commit(draft: Dictionary[String, int]) -> bool:
 
 
 func _apply() -> void:
+	shadows.apply(values["graphics_quality"])
 	preview_audio(values)
 	preview_camera(values["camera_distance"])
 	preview_time(values["time_of_day"])

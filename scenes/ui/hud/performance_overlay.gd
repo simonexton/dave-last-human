@@ -4,11 +4,8 @@ extends PanelContainer
 const INTERVAL_US: int = 500000
 const TOGGLE: StringName = &"debug_performance"
 const DETAIL: StringName = &"debug_performance_detail"
-const SHADOWS: StringName = &"debug_cycle_shadows"
-const ShadowSettings = preload("res://scenes/world/shadow_settings.gd")
 
 var _lighting: EnvironmentLighting
-var _shadows: ShadowSettings
 var _measuring: bool = false
 
 var _fps: Label = Label.new()
@@ -29,9 +26,6 @@ func _ready() -> void:
 	_bind(TOGGLE, KEY_F3)
 	_bind(DETAIL, KEY_F4)
 	_lighting = get_tree().get_first_node_in_group(EnvironmentLighting.GROUP) as EnvironmentLighting
-	if OS.has_feature("editor") and _lighting and _lighting.sun:
-		_bind(SHADOWS, KEY_J)
-		_shadows = ShadowSettings.new(_lighting.sun)
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	position = Vector2(12, 12)
 	var background: StyleBoxFlat = StyleBoxFlat.new()
@@ -63,11 +57,7 @@ func place_beside(help: Control) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _shadows and event.is_action_pressed(SHADOWS) and not get_tree().paused:
-		(get_parent() as InspectionHud).show_notice("Shadows  ·  " + _shadows.cycle())
-		if is_visible_in_tree():
-			_reset_window()
-	elif event.is_action_pressed(TOGGLE):
+	if event.is_action_pressed(TOGGLE):
 		visible = not visible
 	elif event.is_action_pressed(DETAIL):
 		_detailed = not _detailed
@@ -80,8 +70,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _exit_tree() -> void:
-	if _shadows:
-		_shadows.apply(ShadowSettings.Mode.ORIGINAL)
 	if _measuring:
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), false)
 
@@ -154,7 +142,7 @@ func _refresh() -> void:
 	var gpu: float = RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()) if _measuring else 0.0
 	var profile: String = Preferences.TIMES[_lighting.current_profile] if _lighting and _lighting.current_profile >= 0 else "N/A"
 	_stats.text = "\n".join([
-		"Shadows  " + (ShadowSettings.LABELS[_shadows.mode] if _shadows else "Original"),
+		"Graphics  " + Preferences.ShadowSettings.LABELS[Preferences.shadows.quality],
 		"Lighting  " + profile,
 		"GPU  " + ("%.2f ms" % gpu if gpu > 0.0 and is_finite(gpu) else "N/A"),
 		"Average  " + average, "Recent max  " + peak,
