@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/deckchair_v2.glb" id="model"]
+[ext_resource type="Script" path="res://scenes/world/landmarks/deckchair.gd" id="action"]
+
+[sub_resource type="BoxShape3D" id="base"]
+size = Vector3(0.68, 0.45, 1.02)
+
+[sub_resource type="BoxShape3D" id="back"]
+size = Vector3(0.62, 0.73, 0.12)
+
+[node name="CampChair" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Frame" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.225, 0)
+shape = SubResource("base")
+
+[node name="Sling" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.75, -0.22)
+rotation = Vector3(-0.41, 0, 0)
+shape = SubResource("back")
+
+[node name="SeatPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.432, 0.15)
+rotation = Vector3(0.15, 0, 0)
+
+[node name="ApproachPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.94)
+
+[node name="FacingPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.38, 1.08)
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("action")
+display_name = "Deckchair"
+verb = "Sit down"
+repeat_cooldown = 0.0

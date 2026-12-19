@@ -24,6 +24,7 @@ var _stand: bool
 var _turn_from: float
 var _turn_angle: float
 var _steps: int
+var _recline: float = 0.0
 
 
 func _ready() -> void:
@@ -65,6 +66,7 @@ func begin(bench: BenchSeat) -> void:
 
 func _phase(next: Phase) -> void:
 	if next == Phase.LOWER:
+		_recline = _bench.seat.rotation.x
 		orbit.set_occupied_bench(_bench.get_parent() as StaticBody3D)
 		inventory_visibility_changed.emit(false)
 	elif next == Phase.FREE and phase >= Phase.LOWER:
@@ -134,6 +136,9 @@ func advance(delta: float, walk: float, sprint: float) -> void:
 	var seat: Vector3 = _bench.seat.global_position
 	var origin: Vector3 = seat + _bench.outward() * STANDING_OFFSET - Vector3.UP * SEAT_HEIGHT
 	dave.global_position = body.global_position.lerp(origin, weight)
+	# SeatPoint pitch reclines the existing pose into a sling. Flat seats keep their clip.
+	if _recline != 0.0:
+		dave.rotation.x = _recline * weight
 	var offset: Vector3 = (seat - body.global_position).slide(Vector3.UP)
 	orbit.seat_offset = (offset * 0.8 + Vector3.DOWN * 0.28) * weight
 
@@ -158,6 +163,9 @@ func _walk(delta: float, walk: float, sprint: float) -> void:
 
 func _finish() -> void:
 	body.velocity = Vector3.ZERO
+	if _recline != 0.0:
+		dave.rotation.x = 0.0
+		_recline = 0.0
 	dave.global_position = body.global_position
 	orbit.seat_offset = Vector3.ZERO
 	_phase(Phase.FREE)

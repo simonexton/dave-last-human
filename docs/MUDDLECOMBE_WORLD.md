@@ -6,6 +6,16 @@
 
 Open `res://scenes/world/muddlecombe/muddlecombe.tscn` and press **F6**. Walk with WASD and steer with the mouse. Look for the empty reception window, follow the gravel to the clock and inspect the pump with left click. Use 2 to clean, then 1 for three turns on the bolt. Operate the pump and watch the small trough. Return past the lamp and the hut.
 
+## Deckchair V2
+
+[Seated side view](../../Art/Environment/Daves_Deckchair_V2/Review/profile.png) · [Gameplay](../../Art/Environment/Daves_Deckchair_V2/Review/gameplay.png) · [Blender and source notes](../../Art/Environment/Daves_Deckchair_V2/INDEX.md)
+
+At Morning turn right from spawn and walk towards the striped chair. Left-click **Sit down**, look around, then left-click **Stand up** in any direction. The chair faces northeast at (−56, 4, 79.2), clear of the adjacent peg. The 0.15 radian pitch on its SeatPoint reclines Dave during the shared bench animation. The standing capsule reserves the front exit or a grounded side alternative. Saving retains the standing location and exploration perspective. No new persistent state.
+
+Godot 4.8 automated checks used isolated user data. The title through New Game and full opening reached camp. The slider and journal opened and closed. Checks covered approach interruption, pause, seated load, first-person return with Reduced Motion, a blocked front exit, the Green bench and a seated developer reset. The shortest camera arm sampled over 36 seated headings was 3.39 m. Rendered clicks from the pitch restored the HUD and mouse capture, followed by a walk to reception. Visual approval pending.
+
+To roll back, remove the chair resource declaration, inherited Deckchair overrides and CampChair instance in [playable_campsite.tscn](../scenes/world/muddlecombe/districts/playable_campsite.tscn). The original layout and opening remain intact.
+
 ## Environmental wind · 3.2c.1
 
 [Nine-second fixed-camera recording](../../Art/Environment/LivingGrass/Review/Stage_3.2c.1/Campsite_Breeze.avi) · F5 → New Game. On the way to reception, stop at the silver birch on the right and look down at the longer grass beside the gravel.

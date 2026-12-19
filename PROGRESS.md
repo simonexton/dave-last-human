@@ -10,6 +10,10 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
+### Dave’s deckchair V2 · A quiet sit down
+
+**[Playable candidate and review views](docs/MUDDLECOMBE_WORLD.md#deckchair-v2) awaiting Simon’s visual approval.** At Morning turn right and approach the striped chair beside the van. Left-click to sit or stand. The gameplay pitch alone replaces the placeholder. Seated loads return Dave to his feet. The intro handover, journal, slider, repeated sits, exit fallback, pause, Reduced Motion, camera, seated reload, test reset, Green bench and walk to reception passed. Check sling and shoe contact in motion.
+
 ### Save Game, travel journal and test adventures · 3.2d
 
 **[Combined F5 build and twelve review images](docs/SAVE_SYSTEM.md) await Simon’s visual and functional approval.** New Game retains the opening. Continue and Load Game use three manual slots and three rotating autosaves. Save through Escape or the brown journal inside the open door. [Shift+F7](docs/DEVELOPER_TOOLS.md) starts an isolated editor test copy or fresh Morning with named checkpoints, resets, locations and lighting.
