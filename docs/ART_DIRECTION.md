@@ -48,6 +48,8 @@ The oak spreads sideways. The willow branches from knuckles. The apple tree lean
 
 ![Stone boundaries, timber fencing, stile and four hinged gate designs](concepts/06_boundaries.png)
 
+Simon approved [Traditional A · 2.11.1b](../../Art/Environment/Boundaries/Wall_2.11.1_V2/INDEX.md) in all four F5 lighting profiles. Use its honey tones, mineral variation, sheltered growth and lime mortar as Muddlecombe’s limestone material benchmark for the [straight wall family](../../Art/Environment/Boundaries/Wall_2.11.2a/INDEX.md).
+
 Honey limestone ties the village together. Put lichen on sheltered joints and wear on top stones. Vary the middle of each modular piece while keeping compatible ends. Hinges should make the direction of swing obvious. Keep a step-free way around the stile.
 
 ## Materials, colour and light

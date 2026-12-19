@@ -11,6 +11,7 @@
 [ext_resource type="Material" path="res://assets/materials/hill.tres" id="hill"]
 [ext_resource type="Material" path="res://assets/materials/leaf.tres" id="leaf"]
 [ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall.tscn" id="stone_wall"]
+[ext_resource type="Script" path="res://scenes/world/village/campsite_wall_trial.gd" id="wall_trial"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/telephone_box.tscn" id="telephone_box"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/postbox.tscn" id="postbox"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/street_lamp.tscn" id="street_lamp"]
@@ -140,6 +141,7 @@ radial_segments = 12
 rings = 6
 
 [node name="Village" type="Node3D" unique_id=132445255]
+script = ExtResource("wall_trial")
 
 [node name="LivingGrass" type="Node3D" parent="."]
 script = ExtResource("grass")

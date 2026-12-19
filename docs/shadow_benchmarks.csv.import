@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cxivkgxd1644g"
+
+[deps]
+
+files=["res://docs/shadow_benchmarks.height.translation", "res://docs/shadow_benchmarks.profile.translation", "res://docs/shadow_benchmarks.view.translation", "res://docs/shadow_benchmarks.mode.translation", "res://docs/shadow_benchmarks.frames.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.p95.translation", "res://docs/shadow_benchmarks.p99.translation", "res://docs/shadow_benchmarks.mean.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.frame.translation", "res://docs/shadow_benchmarks.frame.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.camera.translation"]
+
+source_file="res://docs/shadow_benchmarks.csv"
+dest_files=["res://docs/shadow_benchmarks.height.translation", "res://docs/shadow_benchmarks.profile.translation", "res://docs/shadow_benchmarks.view.translation", "res://docs/shadow_benchmarks.mode.translation", "res://docs/shadow_benchmarks.frames.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.p95.translation", "res://docs/shadow_benchmarks.p99.translation", "res://docs/shadow_benchmarks.mean.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.median.translation", "res://docs/shadow_benchmarks.frame.translation", "res://docs/shadow_benchmarks.frame.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.gpu.translation", "res://docs/shadow_benchmarks.camera.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

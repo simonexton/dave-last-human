@@ -10,6 +10,30 @@ Dave V3 is planned as a later visual mesh replacement. [Dave V2’s rig](../Art/
 
 ## Completed Phases
 
+### Directional shadow comparison
+
+**[2.11.2a.2 · Results and screenshots](docs/SHADOW_OPTIMISATION.md) await Simon’s F5 review.** Original stays the default. In editor Play press J to cycle Original → Quality → Balanced → Performance → Original. F3 shows statistics, F4 toggles detail. Start a fresh Play session to reset.
+
+At 5120 × 2160, Balanced met the 120 Hz median budget in 32/32 standard stationary views and p95 in 31/32. On the Sunset walk it averaged 144 FPS versus 101 for Original, with 8.42 ms p95 and 8.73 ms p99. Check unblended transitions, clothing, boot contact and canopy shimmer before deciding. Quality keeps blended splits. Performance showed the most visible stippling. All four resolutions and profiles tested. No new visual approvals. Tree optimisation and asset production remain paused.
+
+### Environment performance audit
+
+**[2.11.2a.1 · Audit and recommendations](docs/PERFORMANCE_AUDIT.md) informed Simon’s approval to begin the shadow investigation.** At 5120 × 2160 the saved Night spawn measured 10.43 ms median (about 96 FPS), 11.00 ms p95 and 11.10 ms p99 with VSync. In the uncapped 4.5 m sweep, 13 of 32 native views exceeded the 120 Hz frame budget. Sunset Oak reached 11.00 ms median. GPU timing and controlled tests point to directional shadow softness, resolution and canopy coverage. Mixed limestone and repeated A cost virtually the same.
+
+All four resolutions and profiles tested in the Windows editor executable via menu → Play. Release and moving-route profiling remain open. Restored normal gameplay and verified unchanged settings. No optimisation or new visual approvals.
+
+### Somerset limestone wall
+
+**Simon visually approved [Traditional A · 2.11.1b](../Art/Environment/Boundaries/Wall_2.11.1_V2/INDEX.md) across all four profiles.** Its material is the Muddlecombe limestone benchmark. Studio records the approval and links Plate 06. [2.11.2a · Rustic B, Weathered C and Repaired D](../Art/Environment/Boundaries/Wall_2.11.2a/INDEX.md) await Simon’s F5 review for repetition, colour and seam visibility in motion. Approved sources and exports remain in place with an archived copy.
+
+F5 → Play. Look right past the campsite lamp towards the crates. The editor-only 10 m run follows XZ (5.10, 35.00) to (7.68, 25.34). On the Village root enable **Meadow Review** for 24 m from (9, 34) to (33, 34) around the near end. Clear **Mixed Limestone** to compare repeated A or **Trial Enabled** to remove both and restore Wall5–7. Save and restart Play after changes. All states tested. [StoneWallRun](scenes/world/village/stone_wall_run.gd) assembles once with optional reversal and seeded layouts.
+
+Blender checks passed for stone contact, normals, UVs and repeatable B–D geometry and bakes. Imported unit-scale modules measure 2 × 0.45 × 0.90 m with snaps at ±1 m and one World box. At rotated seams a ray could slip between exact boxes. Assembled boxes now extend 0.2 mm only at outgoing internal joins. All 640 rays across 64 oriented pairs hit. Both layouts passed lane and meadow ray sweeps. Matched snaps gave 10.000003 m overall.
+
+Rendered menu → Play covered both sides in all four profiles, walking both ways, five inspection targets, 432 camera samples at 4.5 m and 480 clear meadow path points. The pump bolt was blocked behind stone and selectable above it. Direct repair, pump operation, Nigel recruitment and bench sit/stand checks passed. Prior 2.11.1b testing saw an isolated input stall and six leaked objects at one headless shutdown. Rendered repeats passed.
+
+Windows RTX 3080 Ti, Godot 4.8 Forward+ D3D12, Morning 1920 × 1080, 4.5 m arm at village XZ (2, 32), yaw −1.25 and pitch −0.21 rad. Repeated A → mixed lane over 240 settled frames each gave median frame 8.526 → 8.527 ms, p95 8.814 → 8.791 ms, median GPU 2.955 → 2.962 ms and median scene draw calls 292 → 303. Scene texture allocation 1,323.2 → 1,371.6 MiB. Twelve compressed 2K maps including mips measured 64 MiB across the family, shared by instances. One surface each, 111,780 → 105,636 lane triangles. Single runs include timing noise. No release or Mac test.
+
 ### Silver birches
 
 **Stage 2.5 integrated for F5 creative review.** Seven temporary instances replace five placeholders and add two companions. All four approved oaks remain. [Tree records, Tripo sources, Blender candidates and LOD counts](../Art/Environment/Trees/INDEX.md). Check Thin side-on (59% minimum to maximum crown span), bark, leaf contact, transitions and shadows. Compare against 1.75 m Dave, the 3.51 m lamp, Apple Cottage at 6.66 m and the 6.20/8.07 m oaks. Rights evidence pending.

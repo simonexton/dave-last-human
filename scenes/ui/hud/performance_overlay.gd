@@ -4,6 +4,12 @@ extends PanelContainer
 const INTERVAL_US: int = 500000
 const TOGGLE: StringName = &"debug_performance"
 const DETAIL: StringName = &"debug_performance_detail"
+const SHADOWS: StringName = &"debug_cycle_shadows"
+const ShadowSettings = preload("res://scenes/world/shadow_settings.gd")
+
+var _lighting: EnvironmentLighting
+var _shadows: ShadowSettings
+var _measuring: bool = false
 
 var _fps: Label = Label.new()
 var _stats: Label = Label.new()
@@ -22,6 +28,10 @@ func _ready() -> void:
 	set_process(false)
 	_bind(TOGGLE, KEY_F3)
 	_bind(DETAIL, KEY_F4)
+	_lighting = get_tree().get_first_node_in_group(EnvironmentLighting.GROUP) as EnvironmentLighting
+	if OS.has_feature("editor") and _lighting and _lighting.sun:
+		_bind(SHADOWS, KEY_J)
+		_shadows = ShadowSettings.new(_lighting.sun)
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	position = Vector2(12, 12)
 	var background: StyleBoxFlat = StyleBoxFlat.new()
@@ -53,10 +63,15 @@ func place_beside(help: Control) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed(TOGGLE):
+	if _shadows and event.is_action_pressed(SHADOWS) and not get_tree().paused:
+		(get_parent() as InspectionHud).show_notice("Shadows  ·  " + _shadows.cycle())
+		if is_visible_in_tree():
+			_reset_window()
+	elif event.is_action_pressed(TOGGLE):
 		visible = not visible
 	elif event.is_action_pressed(DETAIL):
 		_detailed = not _detailed
+		_update_measurement()
 		if is_visible_in_tree():
 			_refresh()
 	else:
@@ -64,7 +79,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func _exit_tree() -> void:
+	if _shadows:
+		_shadows.apply(ShadowSettings.Mode.ORIGINAL)
+	if _measuring:
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), false)
+
+
+func _update_measurement() -> void:
+	var enabled: bool = _detailed and is_visible_in_tree() and DisplayServer.get_name() != "headless"
+	if enabled != _measuring:
+		_measuring = enabled
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), enabled)
+
+
 func _reset_window() -> void:
+	_update_measurement()
 	set_process(is_visible_in_tree())
 	_last = Time.get_ticks_usec()
 	_elapsed = 0
@@ -121,7 +151,12 @@ func _refresh() -> void:
 			DisplayServer.VSYNC_ENABLED: sync = "On"
 			DisplayServer.VSYNC_ADAPTIVE: sync = "Adaptive"
 			DisplayServer.VSYNC_MAILBOX: sync = "Mailbox"
+	var gpu: float = RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()) if _measuring else 0.0
+	var profile: String = Preferences.TIMES[_lighting.current_profile] if _lighting and _lighting.current_profile >= 0 else "N/A"
 	_stats.text = "\n".join([
+		"Shadows  " + (ShadowSettings.LABELS[_shadows.mode] if _shadows else "Original"),
+		"Lighting  " + profile,
+		"GPU  " + ("%.2f ms" % gpu if gpu > 0.0 and is_finite(gpu) else "N/A"),
 		"Average  " + average, "Recent max  " + peak,
 		"Draw calls  " + _monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		"Primitives  " + _monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),

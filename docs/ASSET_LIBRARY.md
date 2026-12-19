@@ -18,7 +18,8 @@ Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an
 
 ### 2 · Straight wall — modular fit
 
-- [ ] `wall_stone_straight_a` · Plate 06, top left · First boundary module
+- [x] `wall_stone_straight_a` · Plate 06, top left · Approved limestone benchmark
+- [ ] Straight walls B–D · Rustic, Weathered and Repaired · F5 review
 
 **Reference brief.** One level, straight section of rounded honey limestone with a slightly uneven cap and sparse golden lichen. Both ends visible. Leave flowers, grass and ground separate.
 
@@ -136,6 +137,7 @@ Follow the [end-to-end workflow](../../Art/Docs/Workflow.md). For playable reque
 | Vintage bicycle | [2.9.10 Tripo bicycle](../../Art/Environment/Bicycle/INDEX.md) | 20,107 triangles, 3 × 2K maps | West Green, 28 spokes per wheel, parked contact, folding stand, day/night and collision checks | Pending | Awaiting player approval |
 | Village stocks | [2.9.11 Tripo stocks](../../Art/Environment/VillageStocks/INDEX.md) | 4,648 triangles, 3 × 2K maps | North Green, level feet, clear openings, static collision and inspection markers | Pending | Awaiting player approval |
 | Village memorial | [2.9.12 Tripo memorial](../../Art/Environment/Memorial/INDEX.md) | 8,571 triangles, 2 × 4K and 1 × 1K | West verge, 290 × 230 mm lettering area, static collision and inspection markers | Pending | Awaiting player approval |
-| Straight wall A | Pending | — | Five-piece lane | Pending | Planned |
+| Straight wall A | [2.11.1b limestone refinement and 2.11.1 comparison](../../Art/Environment/Boundaries/Wall_2.11.1_V2/INDEX.md) | 22,356 triangles, one surface, three 2K maps | [Editor Play · campsite lane](../PROGRESS.md#somerset-limestone-wall) | Pending | Simon visually approved all four profiles |
+| Straight walls B–D | [2.11.2a limestone variations](../../Art/Environment/Boundaries/Wall_2.11.2a/INDEX.md) | 17,748 / 21,588 / 21,588 triangles, one surface and three 2K maps each | [10 m and 24 m trials](../PROGRESS.md#somerset-limestone-wall) | Pending | Awaiting Simon’s F5 review |
 | English oaks | [2.10.6b Hero and Thin](../../Art/Environment/Trees/INDEX.md) | 209,896 / 164,936 triangles, three 4K maps each | Two of each in Play, fitted root capsules, [1080p audit](../PROGRESS.md#village-green-benchmark). Twenty-tree trial outstanding. | Pending | Visually approved and accepted for this stage. Minor shallow-root foot clipping deferred to polish. |
 | Silver birches | [Stage 2.5 Tripo variants](../../Art/Environment/Trees/INDEX.md) | Full 229,990, Leaning 244,952, Thin 195,000, Young 204,848 triangles. Three 2K maps each | [Seven placements and PC audit](../PROGRESS.md#silver-birches), fitted collision and individual observations | Pending | Awaiting creative review, especially Thin's crown depth |

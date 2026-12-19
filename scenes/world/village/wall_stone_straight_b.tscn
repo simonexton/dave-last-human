@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/village/stone_wall_module.tscn" id="module"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/wall_stone_straight_b.glb" id="model"]
+
+[node name="WallStoneStraightB" instance=ExtResource("module")]
+
+[node name="Model" parent="." instance=ExtResource("model")]
