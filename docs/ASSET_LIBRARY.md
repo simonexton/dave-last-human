@@ -4,6 +4,25 @@
 
 Use the [visual atlas](ART_DIRECTION.md) for art reviews. Each box represents an asset or a small related set. Tick it once the intended version passes an in-game review. An existing placeholder can stay in use until its replacement passes. The order below is a production proposal, not a request to change the build.
 
+## GLB texture storage
+
+Godot 4.8 stable, Stage 3.5. The live import contract includes the texture source files. The project uses 35 GLBs. Of these, 32 contain images that also appear as 101 individual maps (66 PNG and 35 JPEG, 305,729,108 bytes). These copies match the embedded payloads exactly. No direct reference by path or texture UID was found in authored scenes, scripts or materials. Godot generates external material dependencies during import.
+
+1. Preserve the original model and artwork in Art. Inspect each exported runtime GLB's image list and names before importing. For a new textured model, use a stable name and an isolated folder. Avoid exporting a second set of loose maps by hand alongside embedded images. Share existing external materials where that is already the asset's design.
+2. For the established Extract workflow, keep `gltf/embedded_image_handling=1` in the model's import settings. Let Godot create the maps once. Track the GLB, generated maps, their matching `.import` files and required UIDs together. Preserve normal-map handling, channel packing, mipmaps and VRAM compression. Leave `.godot/` local. Check for stale outputs when a model or material changes name.
+3. Validate a disposable checkout without a cache, using a separate profile and the pinned editor. Run the headless import from outside Game. Inspect diagnostics even when the process exits successfully. Check actual material texture paths, texture dimensions and formats, UIDs and the imported texture data. Compare representative rendered views and texture memory before removing any input.
+4. Treat storage alternatives as experiments. A new external-image glTF export with one explicitly managed texture set is a possible pilot if the owner approves a change from GLB. Test path portability and export packaging first. Do not convert approved assets automatically.
+
+### Why the matching maps stay
+
+In the Stage 3.5 cold import with the 101 files omitted and their metadata present, Godot regenerated **zero** of the maps. The import logged 202 errors. The 35 imported model scenes grew from 106,931,688 to 1,105,002,467 bytes on disk. This measures cache storage only. All 101 paths appeared in the baseline models' imported material dependencies.
+
+The narrower cleanup removed three retired van map pairs and 12 generated translations from the index. All 12 translations reproduced byte-for-byte from the benchmark CSV. The clean import retained identical texture cache files for all 130 remaining images and identical import and UID metadata. All 82 mesh surfaces matched in geometry, transforms, material settings and map bindings.
+
+The [Godot glTF importer](https://github.com/godotengine/godot/blob/master/modules/gltf/gltf_document.cpp) compares decoded image data with the generator checksum in the import metadata. A matching checksum can suppress writing a missing file. In the local postbox trial, retaining only the sidecars led to missing-resource errors and uncompressed fallback. Two imports without either maps or sidecars recreated the same images and agreed with each other, but all three texture UIDs differed from the tracked UIDs. The new imports used compression mode 0 in place of 2.
+
+Embedding uncompressed images produced ImageTexture resources. The compressed embedding option produced PortableCompressedTexture2D resources. Neither preserved the existing external CompressedTexture2D contract. The approved Nigel configuration remains unchanged. Do not infer the suitability of a setting for other assets from a single model.
+
 ## Stage 2.5 | First three tests
 
 ### 1 · Nigel V2 — character and animation

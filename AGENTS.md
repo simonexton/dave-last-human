@@ -142,6 +142,15 @@ does not authorise implementation or changes to the existing village.
   import, integration and verification without intermediate approval unless
   genuinely blocked. Preserve existing architecture and functionality. Test
   scale, collisions, interactions and appearance in normal F5 gameplay.
+- **GLB textures.** Follow the [verified import workflow](docs/ASSET_LIBRARY.md#glb-texture-storage).
+  Keep each Extract-mode GLB, its extracted maps and their Godot import
+  metadata together. Matching embedded bytes alone do not establish that
+  removal is safe. In Godot 4.8, retaining the import checksum without its
+  image can suppress regeneration and cause uncompressed fallback. Removing
+  both can change resource UIDs and compression. Never blanket-ignore maps.
+  For new assets, decide on a single texture source during export. Verify
+  portable paths, clean-import UIDs, materials, colour, normal maps, mipmaps
+  and texture memory before adopting any alternative. Keep original Art intact.
 - Keep runtime resources portable and self-contained in Game. Use res://
   references without dependencies on Art, Downloads or local absolute paths.
   Maintain reusable utilities and avoid duplicate assets, temporary files

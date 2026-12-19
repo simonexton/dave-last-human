@@ -2,6 +2,8 @@
 
 ## Current Development Status
 
+**Stage 3.5 storage review.** Untracked three retired campervan JPEGs, their import metadata and 12 regenerated benchmark translations. Local copies preserved. Kept all 101 Extract-mode textures and the original limestone wall. A fresh Godot 4.8 checkout loaded 286 resources without failures. All 130 retained imported textures, 270 import/UID files and 82 model surfaces matched the baseline. Save, restart, first morning, prologue, campsite and pump/Nigel checks passed. Render and GPU comparisons pending playtest completion. [Import guidance](docs/ASSET_LIBRARY.md#glb-texture-storage) · [LFS proposal for review](docs/GIT_LFS_PROPOSAL.md).
+
 Playable Milestone 1 greybox. [Art](../Art/START_HERE.md) · [Workspace](../Dave%20Last%20Human.code-workspace) **Godot 4.8 stable** (`4.8.stable.official.6b1d9928d`). No plugins required.
 
 Player-approved 1.1–1.5c and 1.5f.1. **1.5d–1.5e, 1.5f.2 and 1.5g await review.**

@@ -1,3 +1,80 @@
-# Godot 4+ specific ignores
-.godot/
-/android/
+# Godot 4 editor state, imported resources, shader cache and local credentials.
+# Keep project.godot, export_presets.cfg, *.uid and *.import in Git.
+/.godot/
+/export_credentials.cfg
+/override.cfg
+
+# Godot reads this particular benchmark CSV as a translation table.
+# Keep the measurements, import metadata and real localisation resources.
+/docs/shadow_benchmarks.*.translation
+
+# Retired van maps from the pre-Marigold GLB, kept in older local checkouts.
+# The active Marigold textures and their import metadata stay tracked.
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_basecolor.jpg
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_basecolor.jpg.import
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_normal.jpg
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_normal.jpg.import
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_rm.jpg
+/assets/models/vehicles/daves_campervan_Daves_Campervan_Original-Ret_rm.jpg.import
+
+# Local desktop exports. Keep custom templates and build scripts visible.
+/*.exe
+/*.pck
+/build/**/*.exe
+/build/**/*.pck
+/build/**/*.pdb
+/build/**/*.zip
+/builds/**/*.exe
+/builds/**/*.pck
+/builds/**/*.pdb
+/builds/**/*.zip
+/exports/**/*.exe
+/exports/**/*.pck
+/exports/**/*.pdb
+/exports/**/*.zip
+/android/build/.gradle/
+/android/build/build/
+/android/build/local.properties
+
+# Disposable local runs only. Keep tests, fixtures and published reports.
+/tests/results/**/*.log
+/tests/results/**/*.xml
+/tests/results/**/*.json
+/tests/performance/results/**/*.csv
+/tests/performance/results/**/*.log
+/captures/**/*.png
+/captures/**/*.avi
+/captures/**/*.mp4
+/captures/**/*.webm
+/crashes/**/*.dmp
+/crashes/**/*.log
+/godot*.log
+/*.dmp
+
+# Editor swap files, interrupted saves and numbered Blender backups.
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.blend[0-9]
+*.blend[0-9][0-9]
+
+# Machine-specific state. Leave shared editor and workspace files visible.
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.idea/workspace.xml
+/.vs/**/*.suo
+/.vscode/*.local.json
+
+# Local environment and signing material. Keep .env.example shareable.
+/.env
+/.env.local
+/.env.*.local
+/*.keystore
+/*.jks
+/*.pfx
+/*.p12
+/android/build/*.keystore
+/android/build/*.jks
